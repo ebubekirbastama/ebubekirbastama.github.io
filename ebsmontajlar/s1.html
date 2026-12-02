@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUMHA Haber Görseli Editörü</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #15171b;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+header {
+    padding: 20px;
+    background: #22252b;
+    font-size: 22px;
+    font-weight: bold;
+}
+main {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+aside {
+    background: #22252b;
+    padding: 18px;
+    border-radius: 10px;
+}
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 13px;
+}
+input, textarea, select, button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #444;
+    background: #30343b;
+    color: white;
+}
+button {
+    cursor: pointer;
+    margin-top: 8px;
+}
+button:hover { background: #454952; }
+.primary { background: #b51220; }
+textarea { resize: vertical; }
+canvas {
+    width: 100%;
+    height: auto;
+    background: #333;
+    cursor: grab;
+    touch-action: none;
+}
+canvas:active { cursor: grabbing; }
+.colors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+input[type=color] {
+    padding: 3px;
+    height: 38px;
+}
+p { font-size: 13px; color: #aaa; }
+@media(max-width:800px) {
+    main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>CUMHA | Haber Görseli Editörü</header>
+
+<main>
+<aside>
+    <label>6 fotoğraf yükle</label>
+    <input type="file" id="files"
+           accept="image/*" multiple>
+
+    <label>Düzenlenecek fotoğraf</label>
+    <select id="selected">
+        <option value="0">Sol üst</option>
+        <option value="1">Orta üst</option>
+        <option value="2">Sağ üst</option>
+        <option value="3">Sol alt</option>
+        <option value="4">Orta alt</option>
+        <option value="5">Sağ alt</option>
+    </select>
+
+    <label>Seçili fotoğrafı değiştir</label>
+    <input type="file" id="replace"
+           accept="image/*">
+
+    <label>Yakınlaştırma</label>
+    <input type="range" id="zoom"
+           min="1" max="4" step="0.01" value="1">
+
+    <button onclick="resetPhoto()">
+        Fotoğraf konumunu sıfırla
+    </button>
+    <button onclick="swapPhoto(-1)">
+        Önceki kareyle değiştir
+    </button>
+    <button onclick="swapPhoto(1)">
+        Sonraki kareyle değiştir
+    </button>
+
+    <label>Üst başlık</label>
+    <textarea id="headline" rows="2">MHP BEYKOZ İLÇE BAŞKANLIĞINDAN</textarea>
+
+    <label>Ana manşet</label>
+    <textarea id="subhead" rows="2">EĞİTİM YÖNETİCİLERİNE ZİYARET</textarea>
+
+    <label>Haber açıklaması</label>
+    <textarea id="description" rows="4">24 Kasım Öğretmenler Günü dolayısıyla okul müdürleri ve millî eğitim yöneticileri ziyaret edildi.</textarea>
+
+    <div class="colors">
+        <div>
+            <label>Şerit</label>
+            <input type="color" id="bg" value="#b00816">
+        </div>
+        <div>
+            <label>Başlık</label>
+            <input type="color" id="fg" value="#ffffff">
+        </div>
+        <div>
+            <label>Vurgu</label>
+            <input type="color" id="accent" value="#ffdb59">
+        </div>
+    </div>
+
+    <label>Logo yükle (isteğe bağlı)</label>
+    <input type="file" id="logoFile" accept="image/*">
+
+    <button onclick="logo=null;draw()">
+        Logoyu kaldır
+    </button>
+
+    <button class="primary" onclick="download('png')">
+        PNG olarak dışarı aktar
+    </button>
+
+    <button onclick="download('jpg')">
+        JPG olarak dışarı aktar
+    </button>
+</aside>
+
+<section>
+    <canvas id="canvas" width="1920" height="1080"></canvas>
+    <p>Fotoğrafları fareyle veya dokunarak sürükleyebilirsin.
+    Yakınlaştırmak için kaydırma çubuğunu veya fare tekerleğini kullan.</p>
+    <p>Çıktı çözünürlüğü: 1920 × 1080 piksel</p>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $("canvas");
+const ctx = canvas.getContext("2d");
+
+let selected = 0;
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+let logo = null;
+
+const photos = Array.from({length: 6}, () => ({
+    img: null,
+    x: 0,
+    y: 0,
+    zoom: 1
+}));
+
+const boxes = Array.from({length: 6}, (_, i) => ({
+    x: (i % 3) * 640,
+    y: i < 3 ? 0 : 720,
+    w: 640,
+    h: 360
+}));
+
+async function loadImage(file) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    try {
+        img.src = url;
+        await img.decode();
+        return img;
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+$("files").onchange = async function() {
+    const files = Array.from(this.files).slice(0, 6);
+    try {
+        await Promise.all(files.map(async (file, i) => {
+            photos[i] = {
+                img: await loadImage(file),
+                x: 0, y: 0, zoom: 1
+            };
+        }));
+        selectPhoto(0);
+    } catch {
+        alert("Fotoğraflardan biri açılamadı.");
+    }
+};
+
+$("replace").onchange = async function() {
+    if (!this.files[0]) return;
+    try {
+        photos[selected] = {
+            img: await loadImage(this.files[0]),
+            x: 0, y: 0, zoom: 1
+        };
+        selectPhoto(selected);
+    } catch {
+        alert("Fotoğraf açılamadı.");
+    }
+};
+
+$("logoFile").onchange = async function() {
+    if (!this.files[0]) return;
+    try {
+        logo = await loadImage(this.files[0]);
+        draw();
+    } catch {
+        alert("Logo açılamadı.");
+    }
+};
+
+function selectPhoto(i) {
+    selected = i;
+    $("selected").value = i;
+    $("zoom").value = photos[i].zoom;
+    draw();
+}
+
+$("selected").onchange = function() {
+    selectPhoto(Number(this.value));
+};
+
+$("zoom").oninput = function() {
+    photos[selected].zoom = Number(this.value);
+    draw();
+};
+
+function resetPhoto() {
+    Object.assign(photos[selected], {
+        x: 0, y: 0, zoom: 1
+    });
+    selectPhoto(selected);
+}
+
+function swapPhoto(direction) {
+    const target = selected + direction;
+    if (target < 0 || target > 5) return;
+
+    [photos[selected], photos[target]] =
+        [photos[target], photos[selected]];
+
+    selectPhoto(target);
+}
+
+function drawPhoto(photo, box, index, exporting) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(box.x + 3, box.y + 3,
+             box.w - 6, box.h - 6);
+    ctx.clip();
+
+    ctx.fillStyle = "#383c43";
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+
+    if (photo.img) {
+        const scale = Math.max(
+            box.w / photo.img.width,
+            box.h / photo.img.height
+        ) * photo.zoom;
+
+        const w = photo.img.width * scale;
+        const h = photo.img.height * scale;
+
+        const maxX = Math.max(0, (w - box.w) / 2);
+        const maxY = Math.max(0, (h - box.h) / 2);
+
+        photo.x = Math.max(-maxX, Math.min(maxX, photo.x));
+        photo.y = Math.max(-maxY, Math.min(maxY, photo.y));
+
+        ctx.drawImage(
+            photo.img,
+            box.x + (box.w - w) / 2 + photo.x,
+            box.y + (box.h - h) / 2 + photo.y,
+            w, h
+        );
+    } else {
+        ctx.fillStyle = "#aaa";
+        ctx.font = "bold 30px Arial";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(
+            "+ FOTOĞRAF " + (index + 1),
+            box.x + box.w / 2,
+            box.y + box.h / 2
+        );
+    }
+
+    ctx.restore();
+
+    if (!exporting && index === selected) {
+        ctx.strokeStyle = "#ffda43";
+        ctx.lineWidth = 8;
+        ctx.strokeRect(
+            box.x + 5, box.y + 5,
+            box.w - 10, box.h - 10
+        );
+    }
+}
+
+function fitText(text, x, y, maxWidth, size, color) {
+    ctx.font = `italic 900 ${size}px Arial`;
+
+    while (ctx.measureText(text).width > maxWidth && size > 12) {
+        size--;
+        ctx.font = `italic 900 ${size}px Arial`;
+    }
+
+    ctx.fillStyle = color;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y);
+}
+
+function draw(exporting = false) {
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, 1920, 1080);
+
+    photos.forEach((photo, i) => {
+        drawPhoto(photo, boxes[i], i, exporting);
+    });
+
+    // Ortadaki kırmızı haber şeridi
+    const gradient = ctx.createLinearGradient(
+        0, 360, 1920, 720
+    );
+
+    gradient.addColorStop(0, $("bg").value);
+    gradient.addColorStop(0.65, $("bg").value);
+    gradient.addColorStop(1, "#350007");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 360, 1920, 360);
+
+    // Dekoratif çapraz şerit
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.beginPath();
+    ctx.moveTo(1700, 360);
+    ctx.lineTo(1920, 360);
+    ctx.lineTo(1680, 720);
+    ctx.lineTo(1460, 720);
+    ctx.closePath();
+    ctx.fill();
+
+    // Beyaz ayırıcılar
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 360, 1920, 6);
+    ctx.fillRect(0, 714, 1920, 6);
+
+    let center = logo ? 1080 : 960;
+    let maxWidth = logo ? 1570 : 1810;
+
+    // İsteğe bağlı kurum logosu
+    if (logo) {
+        const scale = Math.min(
+            190 / logo.width,
+            190 / logo.height
+        );
+        const w = logo.width * scale;
+        const h = logo.height * scale;
+        ctx.drawImage(logo, 125 - w / 2, 510 - h / 2, w, h);
+    }
+
+    fitText(
+        $("headline").value.replace(/\n/g, " "),
+        center, 430, maxWidth, 83, $("fg").value
+    );
+
+    fitText(
+        $("subhead").value.replace(/\n/g, " "),
+        center, 523, maxWidth, 76, $("accent").value
+    );
+
+    // Açıklama alanı
+    ctx.fillStyle = "#f7f7f7";
+    ctx.beginPath();
+    ctx.moveTo(logo ? 260 : 60, 582);
+    ctx.lineTo(1860, 582);
+    ctx.lineTo(1800, 694);
+    ctx.lineTo(logo ? 200 : 20, 694);
+    ctx.closePath();
+    ctx.fill();
+
+    const words = $("description").value.split(/\s+/);
+    const lines = [];
+    let line = "";
+
+    ctx.font = "bold 35px Arial";
+    const descWidth = logo ? 1460 : 1700;
+
+    words.forEach(word => {
+        const test = line + " " + word;
+        if (ctx.measureText(test).width > descWidth && line) {
+            lines.push(line);
+            line = word;
+        } else {
+            line += (line ? " " : "") + word;
+        }
+    });
+
+    if (line) lines.push(line);
+
+    const size = Math.min(35, 96 / Math.max(1, lines.length));
+
+    lines.forEach((text, i) => {
+        fitText(
+            text,
+            logo ? 1030 : 960,
+            638 + (i - (lines.length - 1) / 2) * (size + 5),
+            descWidth,
+            size,
+            "#151515"
+        );
+    });
+}
+
+// Fare ve dokunmatik ekran koordinatları
+function getPosition(e) {
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+        x: (e.clientX - rect.left) * canvas.width / rect.width,
+        y: (e.clientY - rect.top) * canvas.height / rect.height
+    };
+}
+
+function findPhoto(p) {
+    return boxes.findIndex(box =>
+        p.x >= box.x && p.x < box.x + box.w &&
+        p.y >= box.y && p.y < box.y + box.h
+    );
+}
+
+canvas.addEventListener("pointerdown", e => {
+    const p = getPosition(e);
+    const index = findPhoto(p);
+
+    if (index < 0) return;
+
+    selectPhoto(index);
+    dragging = true;
+    lastX = p.x;
+    lastY = p.y;
+
+    canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+
+    const p = getPosition(e);
+
+    photos[selected].x += p.x - lastX;
+    photos[selected].y += p.y - lastY;
+
+    lastX = p.x;
+    lastY = p.y;
+
+    draw();
+});
+
+canvas.addEventListener("pointerup", () => {
+    dragging = false;
+});
+
+canvas.addEventListener("pointercancel", () => {
+    dragging = false;
+});
+
+// Fare tekerleği ile yakınlaştırma
+canvas.addEventListener("wheel", e => {
+    const index = findPhoto(getPosition(e));
+    if (index < 0) return;
+
+    e.preventDefault();
+
+    photos[index].zoom = Math.max(
+        1,
+        Math.min(4, photos[index].zoom - e.deltaY * 0.002)
+    );
+
+    selectPhoto(index);
+}, {passive: false});
+
+// Yazı ve renkleri anlık güncelle
+[
+    "headline", "subhead", "description",
+    "bg", "fg", "accent"
+].forEach(id => {
+    $(id).addEventListener("input", () => draw());
+});
+
+// Yüksek çözünürlüklü dışarı aktarma
+function download(format) {
+    draw(true);
+
+    const mime = format === "png"
+        ? "image/png"
+        : "image/jpeg";
+
+    canvas.toBlob(blob => {
+        if (!blob) {
+            alert("Görsel dışarı aktarılamadı.");
+            return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "cumha-haber-gorseli." + format;
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }, mime, 0.98);
+
+    draw();
+}
+
+draw();
+</script>
+</body>
+</html>
