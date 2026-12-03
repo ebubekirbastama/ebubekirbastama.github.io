@@ -1,0 +1,155 @@
+{
+  "projectName": "Örnek haber",
+  "sections": [
+    {
+      "start": 0,
+      "end": 45,
+      "type": "analysis",
+      "panelTitle": "Gündemin detayları",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Gündemin detayları",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 45,
+      "end": 90,
+      "type": "questions",
+      "panelTitle": "Yanıt bekleyen sorular",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Yanıt bekleyen sorular",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 90,
+      "end": 135,
+      "type": "stats",
+      "panelTitle": "Rakamlarla gündem",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Rakamlarla gündem",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 135,
+      "end": 180,
+      "type": "quotes",
+      "panelTitle": "Öne çıkan açıklamalar",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Öne çıkan açıklamalar",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 180,
+      "end": 225,
+      "type": "chronology",
+      "panelTitle": "Gelişmelerin kronolojisi",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Gelişmelerin kronolojisi",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 225,
+      "end": 270,
+      "type": "expected",
+      "panelTitle": "Beklenen gelişmeler",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Beklenen gelişmeler",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 270,
+      "end": 315,
+      "type": "comparison",
+      "panelTitle": "Karşılaştırma",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Karşılaştırma",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 315,
+      "end": 360,
+      "type": "image",
+      "panelTitle": "Görselli haber paneli",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Görselli haber paneli",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 360,
+      "end": 405,
+      "type": "speaker",
+      "panelTitle": "Konuşmacı bilgileri",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Konuşmacı bilgileri",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    },
+    {
+      "start": 405,
+      "end": 450,
+      "type": "custom",
+      "panelTitle": "Özel panel",
+      "items": [
+        "Birinci bilgi",
+        "İkinci bilgi"
+      ],
+      "headline": "Özel panel",
+      "subtitle": "Haber ayrıntıları",
+      "tickerLabel": "GÜNDEM",
+      "ticker": "Gelişmeler takip ediliyor",
+      "transition": "fade"
+    }
+  ]
+}

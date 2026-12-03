@@ -67,14 +67,14 @@ footer{max-width:980px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid
 .vu{height:10px;border-radius:5px;background:var(--i);border:1px solid var(--b);overflow:hidden;margin-bottom:4px}.vu i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ee59d 0%,#f2c14e 70%,#e3121b 100%);transition:width .06s}
 #au .f,#vf .f{margin:4px 0;flex-wrap:nowrap;gap:6px}#au .f span,#vf .f span{font-size:12px;flex:1;min-width:0;line-height:1.25}#au .f input[type=range],#vf .f input[type=range]{width:38%!important;flex:none}#au .f b,#vf .f b{flex:none;min-width:52px!important}#au .g .b,#vf .g .b{font-size:12px;padding:6px 4px}
 #wide .card{padding:4px;min-width:0}#wide .card canvas{display:block;aspect-ratio:16/9;width:100%;height:auto}#wide .card span{display:block;font-size:11px;line-height:1.3;margin:5px 0;color:var(--t)}#wide .card:focus-visible{outline:2px solid var(--a)}
-</style></head><body>
+</style><style>#dnControls .b{margin:3px 0}#dnList{max-height:180px;overflow:auto;margin:8px 0}#dnList button{display:block;width:100%;text-align:left}#dnList button.active{border-color:var(--a);color:var(--a)}#dnEdit label{display:block;color:var(--m);margin:8px 0 3px}#dnEdit input,#dnEdit textarea,#dnEdit select{width:100%;box-sizing:border-box;background:var(--i);border:1px solid var(--b);border-radius:7px;padding:7px}#dnEdit textarea{min-height:75px;resize:vertical}#dnTimeline{border:1px solid var(--b);border-radius:10px;padding:8px;background:var(--p)}.dnTrack{position:relative;height:24px;background:var(--i);margin:4px 0;overflow:hidden;border-radius:4px}.dnBlock{position:absolute;height:100%;overflow:hidden;white-space:nowrap;font-size:10px;background:#29466b;color:white;border:1px solid #6386a8;cursor:pointer}.dnBlock.active{background:#b8892b;color:#111}.dnCursor{position:absolute;top:0;bottom:0;width:2px;background:#fff;pointer-events:none}</style></head><body>
 <header><h1><b>REELS</b> STUDIO<span class="sr"> – Online Reels, Shorts ve Haber Videosu Oluşturucu</span></h1>
 <button class="b pr" id="bm">📁 Video / Görsel</button><button class="b" id="bmu">🎵 Müzik</button><button class="b" id="bu">↶ Geri al</button><select class="b" id="fm" title="Çıktı formatı"></select><span style="flex:1"></span>
 <button class="b" id="ti" title="Tema aktar (JSON veya PNG çerçeve)">⬆ Aktar</button><button class="b" id="te" title="Temayı JSON olarak kaydet">⬇ Kaydet</button><button class="b" id="bp">🖼 PNG kare</button><button class="b pr" id="bx">⏺ Dışa aktar</button><button class="b pr" id="pw" hidden title="Uygulamayı cihaza yükle">⬇ Yükle</button><button class="b" id="th" title="Açık / koyu tema">◐</button></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rsf" color-interpolation-filters="sRGB"><feColorMatrix id="rsm" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR id="rsr" type="table" tableValues="0 .25 .5 .75 1"/><feFuncG id="rsg" type="table" tableValues="0 .25 .5 .75 1"/><feFuncB id="rsb" type="table" tableValues="0 .25 .5 .75 1"/></feComponentTransfer></filter></svg>
 
 <main><aside id="Lf">
-<section class="ac" data-k="pk"><h3 class="ach">Profesyonel paket</h3><div class="acb" id="pk"></div></section>
+<section class="ac" data-k="dynamicNews"><h3 class="ach">Dinamik haber stüdyosu</h3><div class="acb" id="dn"><p class="h">Tek video, zamanla değişen haber panelleri.</p><button class="b pr" id="dnStart" style="width:100%">Dinamik haber tasarımı</button><details style="margin:8px 0;border:1px solid var(--b);border-radius:10px;padding:8px"><summary style="cursor:pointer;color:var(--a)">MSB örnek haber paketi · 05:00</summary><p class="h">7 bölüm · Örnek zamanlamalar · Temsili içerik, gerçek haber değildir.</p><div class="g"><button class="b pr" id="dnExample">Örneği yükle</button><button class="b" id="dnExampleSave">JSON indir</button></div><button class="b" id="dnExampleCopy" style="width:100%;margin:5px 0">JSON kopyala</button><textarea id="dnExampleText" readonly aria-label="Örnek JSON" style="width:100%;box-sizing:border-box;height:150px;background:var(--i);border:1px solid var(--b);border-radius:6px;font:11px monospace"></textarea><p class="h" id="dnExampleStatus" aria-live="polite"></p></details><div id="dnControls" hidden><div class="g"><button class="b" id="dnAdd">+ Bölüm</button><button class="b" id="dnImport">JSON aktar</button></div><div id="dnList"></div><div id="dnEdit"></div></div></div></section><section class="ac" data-k="pk"><h3 class="ach">Profesyonel paket</h3><div class="acb" id="pk"></div></section>
 <section class="ac" data-k="wide"><h3 class="ach">📺 Geniş habercilik · 16:9</h3><div class="acb"><p class="h">Full HD yayın tasarımları. Seçince sahne 1920 × 1080 olur.</p><input id="wideSearch" class="sq" placeholder="Tasarım veya kanal ara…" aria-label="Tasarım ara"><select id="wideCat" class="b" style="width:100%;margin-bottom:8px" aria-label="Tasarım kategorisi"></select><p id="wideCount" class="h"></p><div id="wide" class="g"></div></div></section>
 <section class="ac" data-k="pt"><h3 class="ach">Siyasi parti taslakları</h3><div class="acb"><p class="h" style="margin:0 0 8px">Partiyi açın, stil seçin. Resmî logolar hazır; isterseniz logoyu seçip değiştirebilirsiniz.</p><div id="pt"></div></div></section>
 <section class="ac" data-k="qk"><h3 class="ach">Tek tuş röportaj</h3><div class="acb" id="qk"></div></section>
@@ -83,7 +83,7 @@ footer{max-width:980px;margin:0 auto;padding:18px 20px 40px;border-top:1px solid
 <section class="ac" data-k="tp" data-c="1"><h3 class="ach">Hazır taslaklar</h3><div class="acb"><div class="g" id="tp"></div></div></section>
 <section class="ac" data-k="ly"><h3 class="ach">Katmanlar</h3><div class="acb"><div class="g"><button class="b" id="a1">+ Metin</button><button class="b" id="a2">+ Şekil kütüphanesi</button><button class="b" id="a3">+ Logo/Görsel</button><button class="b" id="a4">+ Video alanı</button></div><div id="ll" style="margin-top:8px"></div></div></section>
 </aside>
-<div class="st"><div class="cw" id="cw"><canvas id="cv" width="1080" height="1920"></canvas><div class="ft" id="ft" hidden></div><textarea id="ed" hidden spellcheck="false" lang="tr" aria-label="Metni düzenle"></textarea></div><div class="tr"><button class="b" id="pl">▶</button><input type="range" id="sk" min="0" max="1" step="0.01" value="0"><span id="tm">0:00</span></div><div class="h">Sürükle: taşı • Çift tık (yazı): sahnede yaz • Çift tık (video): içeriği kaydır • Tutamaçlar: boyut/döndürme • Tekerlek: yakınlaştır • Ok tuşları: ince ayar • Ctrl+Z: geri al</div><div id="ms" class="h"></div></div>
+<div class="st"><div class="cw" id="cw"><canvas id="cv" width="1080" height="1920"></canvas><div class="ft" id="ft" hidden></div><textarea id="ed" hidden spellcheck="false" lang="tr" aria-label="Metni düzenle"></textarea></div><div class="tr"><button class="b" id="pl">▶</button><input type="range" id="sk" min="0" max="1" step="0.01" value="0"><span id="tm">0:00</span></div><div class="h">Sürükle: taşı • Çift tık (yazı): sahnede yaz • Çift tık (video): içeriği kaydır • Tutamaçlar: boyut/döndürme • Tekerlek: yakınlaştır • Ok tuşları: ince ayar • Ctrl+Z: geri al</div><div id="dnTimeline" hidden></div><div id="ms" class="h"></div></div>
 <aside id="R"></aside></main>
 <noscript><p style="padding:20px">Reels Studio'yu kullanmak için tarayıcınızda JavaScript'in açık olması gerekir.</p></noscript>
 <section id="seo" aria-label="Reels Studio hakkında">
@@ -100,6 +100,216 @@ let W=1080,H=1920,cx;const $=i=>document.getElementById(i),cv=$('cv');cx=cv.getC
 const FONTS=['Arial','Georgia','Impact','Trebuchet MS','Verdana','Tahoma','Times New Roman','Courier New'];
 let L=[],S={vv:1,mv:.3,per:4},A={},IM={},sel=null,vid=null,imgs=[],mus=null,T=0,run=0,c0=0,rec=null,drag=null,G=[],hist=[],n=0,ac,dst,gv,gm,wt;
 const R=(x,y,w,h,o)=>({k:'rect',x,y,w,h,c1:'#ffffff',...o}),X=(t,x,y,w,h,o)=>({k:'text',t,x,y,w,h,s:60,c:'#ffffff',f:'Arial',b:1,a:'left',lh:1.2,...o}),M=(x,y,w,h,o)=>({k:'media',x,y,w,h,r:0,fit:'cover',...o});
+
+const DN_TYPES={analysis:'Gündemin detayları',questions:'Yanıt bekleyen sorular',stats:'Rakamlarla gündem',quotes:'Öne çıkan açıklamalar',chronology:'Gelişmelerin kronolojisi',expected:'Beklenen gelişmeler',comparison:'Karşılaştırma',image:'Görselli haber paneli',speaker:'Konuşmacı bilgileri',custom:'Özel panel'};
+let dnSelected=0,dnSignature='';
+const dnDefault=(start=0,end=45)=>({start,end,type:'analysis',panelTitle:'GÜNDEMİN DETAYLARI',items:['Haberin ayrıntılarını yazın'],headline:'Ana manşet',subtitle:'Alt manşet',tickerLabel:'GÜNDEM',ticker:'Gündemdeki gelişmeler',transition:'fade',enabled:true});
+function dnSections(){return Array.isArray(S.newsSections)?S.newsSections:[]}
+function dnAt(t,field){return dnSections().filter(q=>q.enabled!==false&&t>=Number(q[field+'Start']??q.start)&&t<Number(q[field+'End']??q.end)&&q[field]!==undefined).sort((a,b)=>Number(a[field+'Start']??a.start)-Number(b[field+'Start']??b.start)).at(-1)}
+function dnLayer(l,t){if(!l.newsField||!S.newsSections)return l;const field=l.newsField, q=dnAt(t,field==='items'?'panelTitle':field);if(!q)return {...l,hide:true};let txt=q[field];if(field==='items'){const a=q.items||[];txt=a.map((v,i)=>q.type==='questions'?'?  '+v:q.type==='quotes'?'“'+v+'”':q.type==='custom'?v:(i+1)+'.  '+v).join('\n\n')}const x={...l,t:String(txt??'')};if(q.transition==='fade'&&field!=='ticker'&&(run||rec))x.o=(l.o??1)*Math.min(1,Math.max(0,(t-Number(q[field+'Start']??q.start))/.4));return x}
+function dnDesign(sections){const old=slots()[0];setSize(1920,1080,0);syncFm();const text=(field,x,y,w,h,o)=>X('',x,y,w,h,{af:1,newsField:field,...o});setT({d:[1920,1080],S:{bg:'#101827',newsSections:sections},L:[M(0,0,1152,810,{fit:'contain',...(old?.srcId?{srcId:old.srcId,srcName:old.srcName}:{})}),R(1152,0,768,810,{c1:'#192d49'}),R(1152,0,768,100,{c1:'#e5b33b'}),text('panelTitle',1180,12,710,76,{s:42,c:'#101827'}),text('items',1190,130,680,650,{s:42,b:0,v:'top',lh:1.15}),R(0,810,1920,210,{c1:'#101827'}),R(0,810,1920,5,{c1:'#e5b33b'}),text('headline',45,830,1830,105,{s:72}),text('subtitle',48,935,1824,72,{s:40,b:0,c:'#bfc9d8'}),R(0,1020,1920,60,{c1:'#192d49'}),R(0,1020,300,60,{c1:'#b50917'}),text('tickerLabel',10,1020,280,60,{s:30,a:'center'}),text('ticker',320,1020,1600,60,{s:32,mq:1,mqs:160})]});dnSelected=0;dnUI()}
+function dnUI(){const a=dnSections(), enabled=Array.isArray(S.newsSections);$('dnControls').hidden=!enabled;$('dnTimeline').hidden=!enabled;if(!enabled)return;dnSelected=Math.max(0,Math.min(dnSelected,a.length-1));const list=$('dnList'),ed=$('dnEdit');list.replaceChildren();a.forEach((q,i)=>{const b=document.createElement('button');b.className='b'+(i===dnSelected?' active':'');b.textContent=`${fm(q.start)} – ${fm(q.end)} · ${q.panelTitle}`;b.onclick=()=>{if(rec)return;dnSelected=i;seek(q.start);dnUI()};list.append(b)});ed.replaceChildren();const q=a[dnSelected];if(!q){dnTimeline();return}function field(k,label,type='text',opts){const lab=document.createElement('label');lab.textContent=label;const e=document.createElement(type==='textarea'?'textarea':type==='select'?'select':'input');if(type==='select')Object.entries(opts).forEach(([v,n])=>e.add(new Option(n,v)));else if(type!=='textarea')e.type=type;e.value=k==='items'?(q.items||[]).join('\n'):q[k]??'';if(type==='number'){e.min=0;e.step=.1}e.onchange=()=>{if(rec)return;let v=type==='number'?(e.value===''?undefined:Number(e.value)):k==='items'?e.value.split('\n').filter(Boolean):e.value;if(type==='number'&&v!==undefined&&(!Number.isFinite(v)||v<0)){alert('Geçersiz zaman');dnUI();return}if((k==='start'||k==='end')&&v===undefined||k==='start'&&v>=q.end||k==='end'&&v<=q.start){alert('Bitiş başlangıçtan büyük olmalı');dnUI();return}q[k]=v;if(k==='type')q.panelTitle=DN_TYPES[v].toLocaleUpperCase('tr');commit();dnUI()};ed.append(lab,e)}field('start','Başlangıç (s)','number');field('end','Bitiş (s)','number');field('type','Panel türü','select',DN_TYPES);field('panelTitle','Panel başlığı');field('items','Panel maddeleri (her satır bir madde)','textarea');field('headline','Ana manşet');field('subtitle','Alt manşet');field('tickerLabel','Bant etiketi');field('ticker','Kayan bant','textarea');field('transition','Geçiş','select',{none:'Anında',fade:'Yumuşak'});for(const [k,n] of [['headline','Manşet'],['subtitle','Alt manşet'],['ticker','Kayan bant'],['tickerLabel','Bant etiketi']]){field(k+'Start',n+' başlangıç (boş = bölüm)','number');field(k+'End',n+' bitiş (boş = bölüm)','number')}for(const [label,fn] of [['Çoğalt',()=>{const c=JSON.parse(JSON.stringify(q));c.start=q.end;c.end=c.start+(q.end-q.start);for(const k of Object.keys(c))if(/(Start|End)$/.test(k))delete c[k];a.push(c);dnSelected=a.length-1}], [q.enabled===false?'Etkinleştir':'Devre dışı bırak',()=>q.enabled=q.enabled===false],['Sil',()=>a.splice(dnSelected,1)]]){const b=document.createElement('button');b.className='b';b.textContent=label;b.onclick=()=>{if(rec)return;fn();commit();dnUI()};ed.append(b)}dnTimeline()}
+function dnTimeline(){const el=$('dnTimeline'),a=dnSections();if(el.hidden)return;const d=Math.max(1,D(),...a.flatMap(q=>[q.end,...Object.keys(q).filter(k=>k.endsWith('End')).map(k=>Number(q[k])||0)]));el.replaceChildren();for(const [k,n] of [['panelTitle','Haber paneli'],['headline','Ana manşet'],['subtitle','Alt manşet'],['ticker','Kayan bant']]){const lab=document.createElement('div');lab.className='h';lab.textContent=n;const tr=document.createElement('div');tr.className='dnTrack';a.forEach((q,i)=>{if(q.enabled===false)return;const b=document.createElement('button');b.className='dnBlock';b.dataset.index=i;b.dataset.field=k;b.style.left=(100*(q[k+'Start']??q.start)/d)+'%';b.style.width=(100*Math.max(0,(q[k+'End']??q.end)-(q[k+'Start']??q.start))/d)+'%';b.textContent=q[k]||q.panelTitle;b.onclick=()=>{if(rec)return;dnSelected=i;seek(q[k+'Start']??q.start);dnUI()};tr.append(b)});const cursor=document.createElement('i');cursor.className='dnCursor';tr.append(cursor);tr.onclick=e=>{if(e.target===tr&&!rec)seek((e.clientX-tr.getBoundingClientRect().left)/tr.clientWidth*d)};el.append(lab,tr)}el.dataset.duration=d;dnSignature=JSON.stringify(a)}
+function dnTick(){if(!Array.isArray(S.newsSections)){if(!$('dnTimeline').hidden)dnUI();return}if($('dnTimeline').hidden||dnSignature!==JSON.stringify(dnSections()))dnUI();const d=Number($('dnTimeline').dataset.duration)||1;document.querySelectorAll('.dnCursor').forEach(e=>e.style.left=Math.min(100,100*T/d)+'%');document.querySelectorAll('.dnBlock').forEach(e=>e.classList.toggle('active',dnAt(T,e.dataset.field)===dnSections()[Number(e.dataset.index)]))}
+function dnParse(o){if(!Array.isArray(o.sections)||!o.sections.length)throw Error('sections listesi gerekli');return o.sections.map((q,i)=>{if(!q||!Number.isFinite(q.start)||!Number.isFinite(q.end)||q.start<0||q.end<=q.start||!Array.isArray(q.items)||q.items.some(x=>typeof x!=='string'))throw Error((i+1)+'. bölüm geçersiz');const v={...dnDefault(q.start,q.end)};for(const k of ['type','panelTitle','headline','subtitle','tickerLabel','ticker','transition'])if(typeof q[k]==='string')v[k]=q[k];v.items=q.items;for(const k of ['headline','subtitle','ticker','tickerLabel'])for(const suffix of ['Start','End'])if(Number.isFinite(q[k+suffix])&&q[k+suffix]>=0)v[k+suffix]=q[k+suffix];return v})}
+const DN_MSB_EXAMPLE={
+  "projectName": "MSB – Örnek haber paketi (temsili)",
+  "width": 1920,
+  "height": 1080,
+  "sections": [
+    {
+      "start": 0,
+      "end": 45,
+      "type": "analysis",
+      "panelTitle": "GÜNDEMİN DETAYLARI",
+      "items": [
+        "Haftalık basın bilgilendirmesi",
+        "Sınır güvenliği gündemi",
+        "Savunma ve güvenlik faaliyetleri",
+        "Uluslararası gelişmeler"
+      ],
+      "headline": "MSB gündeminde savunma ve güvenlik",
+      "subtitle": "Haftalık bilgilendirme örnek yayın akışı",
+      "tickerLabel": "ÖRNEK",
+      "ticker": "MSB gündemi • GÜNDEMİN DETAYLARI • Temsili yayın paketi",
+      "transition": "fade",
+      "enabled": true,
+      "headlineStart": 0,
+      "headlineEnd": 50,
+      "tickerStart": 0,
+      "tickerEnd": 55,
+      "tickerLabelStart": 0,
+      "tickerLabelEnd": 55,
+      "subtitleStart": 0,
+      "subtitleEnd": 45
+    },
+    {
+      "start": 45,
+      "end": 90,
+      "type": "questions",
+      "panelTitle": "YANIT BEKLEYEN SORULAR",
+      "items": [
+        "Güvenlik gündeminde hangi başlıklar var?",
+        "Sınır güvenliğine ilişkin hangi bilgiler paylaşılacak?",
+        "Savunma projelerinde hangi aşamalar değerlendirilecek?",
+        "Uluslararası temasların gündemi ne?",
+        "Yeni açıklamalar ne zaman yapılacak?",
+        "Hangi konular takip edilecek?"
+      ],
+      "headline": "Güvenlik gündeminde öne çıkan sorular",
+      "subtitle": "Yanıtlar resmî açıklamalardan takip edilmeli",
+      "tickerLabel": "ÖRNEK",
+      "ticker": "MSB gündemi • YANIT BEKLEYEN SORULAR • Temsili yayın paketi",
+      "transition": "fade",
+      "enabled": true,
+      "headlineStart": 50,
+      "headlineEnd": 95,
+      "tickerStart": 55,
+      "tickerEnd": 100,
+      "tickerLabelStart": 55,
+      "tickerLabelEnd": 100,
+      "subtitleStart": 45,
+      "subtitleEnd": 90
+    },
+    {
+      "start": 90,
+      "end": 135,
+      "type": "stats",
+      "panelTitle": "RAKAMLARLA GÜNDEM",
+      "items": [
+        "Haftalık faaliyet verileri: resmî veri eklenecek",
+        "Personel bilgileri: resmî veri eklenecek",
+        "Proje ilerleme verileri: resmî veri eklenecek"
+      ],
+      "headline": "Savunma gündeminde veriler",
+      "subtitle": "Doğrulanmış sayısal bilgiler için ayrılmış alan",
+      "tickerLabel": "ÖRNEK",
+      "ticker": "MSB gündemi • RAKAMLARLA GÜNDEM • Temsili yayın paketi",
+      "transition": "fade",
+      "enabled": true,
+      "headlineStart": 95,
+      "headlineEnd": 140,
+      "tickerStart": 100,
+      "tickerEnd": 145,
+      "tickerLabelStart": 100,
+      "tickerLabelEnd": 145,
+      "subtitleStart": 90,
+      "subtitleEnd": 135
+    },
+    {
+      "start": 135,
+      "end": 180,
+      "type": "custom",
+      "panelTitle": "AÇIKLAMA BAŞLIKLARI",
+      "items": [
+        "Sınır güvenliği",
+        "Savunma sanayii",
+        "Askerî iş birliği",
+        "Eğitim ve tatbikat gündemi"
+      ],
+      "headline": "Basın bilgilendirmesinin konu başlıkları",
+      "subtitle": "Doğrudan alıntılar kaynak metinle doldurulabilir",
+      "tickerLabel": "ÖRNEK",
+      "ticker": "MSB gündemi • AÇIKLAMA BAŞLIKLARI • Temsili yayın paketi",
+      "transition": "fade",
+      "enabled": true,
+      "headlineStart": 140,
+      "headlineEnd": 185,
+      "tickerStart": 145,
+      "tickerEnd": 190,
+      "tickerLabelStart": 145,
+      "tickerLabelEnd": 190,
+      "subtitleStart": 135,
+      "subtitleEnd": 180
+    },
+    {
+      "start": 180,
+      "end": 225,
+      "type": "chronology",
+      "panelTitle": "YAYIN KRONOLOJİSİ",
+      "items": [
+        "00:00 – Gündeme giriş",
+        "00:45 – Sorular",
+        "01:30 – Veriler",
+        "02:15 – Açıklama başlıkları",
+        "03:00 – Kronoloji"
+      ],
+      "headline": "Gündemin yayın akışı",
+      "subtitle": "Bu saatler örnek videonun bölüm zamanlarıdır",
+      "tickerLabel": "ÖRNEK",
+      "ticker": "MSB gündemi • YAYIN KRONOLOJİSİ • Temsili yayın paketi",
+      "transition": "fade",
+      "enabled": true,
+      "headlineStart": 185,
+      "headlineEnd": 230,
+      "tickerStart": 190,
+      "tickerEnd": 235,
+      "tickerLabelStart": 190,
+      "tickerLabelEnd": 235,
+      "subtitleStart": 180,
+      "subtitleEnd": 225
+    },
+    {
+      "start": 225,
+      "end": 270,
+      "type": "expected",
+      "panelTitle": "BEKLENEN GELİŞMELER",
+      "items": [
+        "Yeni resmî duyurular",
+        "Güncel faaliyet bilgileri",
+        "Savunma projelerine ilişkin açıklamalar",
+        "Uluslararası temasların sonuçları"
+      ],
+      "headline": "Takip edilecek gelişmeler",
+      "subtitle": "Güncel bilgiler resmî kaynaklardan doğrulanmalı",
+      "tickerLabel": "ÖRNEK",
+      "ticker": "MSB gündemi • BEKLENEN GELİŞMELER • Temsili yayın paketi",
+      "transition": "fade",
+      "enabled": true,
+      "headlineStart": 230,
+      "headlineEnd": 275,
+      "tickerStart": 235,
+      "tickerEnd": 280,
+      "tickerLabelStart": 235,
+      "tickerLabelEnd": 280,
+      "subtitleStart": 225,
+      "subtitleEnd": 270
+    },
+    {
+      "start": 270,
+      "end": 300,
+      "type": "custom",
+      "panelTitle": "GENEL DEĞERLENDİRME",
+      "items": [
+        "Güvenlik gündemi",
+        "Resmî açıklamaların takibi",
+        "Yeni gelişmelerin değerlendirilmesi"
+      ],
+      "headline": "MSB gündemi: genel değerlendirme",
+      "subtitle": "Örnek yayın paketinin kapanış bölümü",
+      "tickerLabel": "ÖRNEK",
+      "ticker": "MSB gündemi • GENEL DEĞERLENDİRME • Temsili yayın paketi",
+      "transition": "fade",
+      "enabled": true,
+      "headlineStart": 275,
+      "headlineEnd": 300,
+      "tickerStart": 280,
+      "tickerEnd": 300,
+      "tickerLabelStart": 280,
+      "tickerLabelEnd": 300,
+      "subtitleStart": 270,
+      "subtitleEnd": 300
+    }
+  ]
+};
+const dnExampleText=$('dnExampleText');dnExampleText.value=JSON.stringify(DN_MSB_EXAMPLE,null,2);
+$('dnExample').onclick=()=>{if(rec)return;if(!confirm('Örnek MSB tasarımı mevcut sahne ve haber bölümlerinin yerini alacak. Ana video korunur. Devam edilsin mi?'))return;const a=dnParse(JSON.parse(dnExampleText.value));dnDesign(a);seek(0);dnUI();$('dnExampleStatus').textContent='7 örnek bölüm yüklendi. 5 dakikalık video için hazırlanmıştır; süreleri düzenleyebilirsiniz.'};
+$('dnExampleSave').onclick=()=>save(new Blob([dnExampleText.value],{type:'application/json;charset=utf-8'}),'ornek-msb.json');
+$('dnExampleCopy').onclick=async()=>{try{await navigator.clipboard.writeText(dnExampleText.value);$('dnExampleStatus').textContent='JSON kopyalandı.'}catch(e){dnExampleText.focus();dnExampleText.select();$('dnExampleStatus').textContent='JSON seçildi. Ctrl+C ile kopyalayın.'}};
+$('dnStart').onclick=()=>{if(rec)return;if(Array.isArray(S.newsSections)&&!confirm('Mevcut haber bölümleri sıfırlansın mı?'))return;dnDesign([dnDefault(0,Math.max(45,D()))])};
+$('dnAdd').onclick=()=>{if(rec)return;const a=dnSections();const start=T;const end=Math.max(start+1,Math.min(start+45,D()>start?D():start+45));a.push(dnDefault(start,end));dnSelected=a.length-1;commit();dnUI()};
+$('dnImport').onclick=()=>{if(rec)return;pick('.json',false,async fs=>{try{const a=dnParse(JSON.parse(await fs[0].text()));dnDesign(a)}catch(e){alert('Haber paketi: '+e.message)}})};
+
 const TP={
 '📰 Haber':()=>({S:{bg:'#0b2a7a',gr:1,bg2:'#050b26'},L:[R(40,110,420,90,{c1:'#e3121b',sk:26,shd:1,an:'left'}),X('HABER',50,110,380,90,{s:44,a:'center',an:'left'}),X('››››',60,220,300,110,{s:120}),M(50,350,1030,780),R(70,960,1010,190,{c1:'#e3121b',sk:34,shd:1,an:'right',ad:.3}),X('BAŞLIK BURAYA YAZILIR',130,965,890,180,{s:66,a:'center',up:1,af:1,an:'right',ad:.3}),R(120,1250,6,260,{c1:'#e3121b'}),X('Haber metni burada yer alır. Ekranda istediğiniz gibi taşıyıp boyutlandırın.',165,1240,820,300,{s:46,b:0,i:1,v:'top',lh:1.35,an:'fade',ad:.8}),R(790,1640,560,560,{c1:'#8b1f3c',r:280,o:.7})]}),
 '🚨 Son Dakika':()=>({S:{bg:'#000'},L:[M(0,0,1080,1920),R(0,900,1080,1020,{c1:'#000000',fade:1,rv:1,o:.92}),R(0,1200,560,100,{c1:'#e3121b',sk:24,an:'left'}),X('SON DAKİKA',20,1200,500,100,{s:54,a:'center',an:'left'}),X('Haber başlığı buraya',60,1320,960,300,{s:78,up:1,af:1,v:'top',an:'up',ad:.3}),R(0,1760,1080,160,{c1:'#c4000a'}),X('CANLI • SON DAKİKA • GÜNCEL',40,1760,1000,160,{s:46,a:'center'})]}),
@@ -162,7 +372,7 @@ function dl(l,t,preview=false){if(l.hide||l===edL)return;const a=an(l,t);cx.save
  if(l.k=='rect'){cx.beginPath();if(l.pts){l.pts.forEach(([a,b],i)=>cx[i?'lineTo':'moveTo'](a*l.w,b*l.h));cx.closePath()}else if(l.sk){const k=l.sk;cx.moveTo(k,0);cx.lineTo(l.w,0);cx.lineTo(l.w-k,l.h);cx.lineTo(0,l.h);cx.closePath()}else rr(0,0,l.w,l.h,l.r);
   let f=l.c1;if(l.fade||l.gr){const g=l.gd?cx.createLinearGradient(0,0,l.w,0):cx.createLinearGradient(0,0,0,l.h);if(l.fade){g.addColorStop(0,l.rv?l.c1+'00':l.c1);g.addColorStop(1,l.rv?l.c1:l.c1+'00')}else{g.addColorStop(0,l.c1);g.addColorStop(1,l.c2||l.c1)}f=g}
   if(l.glow){cx.shadowColor=l.sc||l.c1;cx.shadowBlur=36}else if(l.shd){cx.shadowColor='#0008';cx.shadowBlur=30;cx.shadowOffsetY=10}if(!l.nf){cx.fillStyle=f;cx.fill()}if(l.sw){if(!l.glow)cx.shadowColor='transparent';if(l.dash)cx.setLineDash([l.sw*2.5,l.sw*2]);cx.lineJoin='round';cx.lineWidth=l.sw;cx.strokeStyle=l.sc||'#fff';cx.stroke()}}
- else if(l.k=='text'){const tx=l.up?(l.t||'').toLocaleUpperCase('tr-TR'):(l.t||''),fx=l.fx||'',tp=(t>=90||(!run&&!rec))?99:t,tm=t>=90?0:t;
+ else if(l.k=='text'){if(l.newsField){cx.beginPath();cx.rect(0,0,l.w,l.h);cx.clip()}const tx=l.up?(l.t||'').toLocaleUpperCase('tr-TR'):(l.t||''),fx=l.fx||'',tp=(t>=90||(!run&&!rec))?99:t,tm=t>=90?0:t;
   if(l.mq){const s=l.af?Math.min(l.s,l.h*.82):l.s;cx.font=fnt(l,s);const txt=tx.replace(/\n+/g,'   '),tw=cx.measureText(txt).width,per=Math.max(40,tw+(l.mqg??120)),speed=Math.max(1,Number(l.mqs)||160),elapsed=preview?0:Math.max(0,t),off=(elapsed*speed)%per;cx.save();cx.beginPath();cx.rect(0,0,l.w,l.h);cx.clip();cx.textBaseline='middle';cx.textAlign='left';cx.fillStyle=fxFill(l,l.h);if(l.sh){cx.shadowColor='#000a';cx.shadowBlur=14;cx.shadowOffsetY=3}
    if(l.mqloop!==false){for(let x=l.mqd=='r'?off-per:-off;x<l.w;x+=per)fxDraw(l,txt,x,l.h/2,elapsed)}else{const x=l.mqd=='r'?-tw+elapsed*speed:l.w-elapsed*speed;if(preview)fxDraw(l,txt,0,l.h/2,0);else if(x<l.w&&x+tw>0)fxDraw(l,txt,x,l.h/2,elapsed)}cx.restore()}
   else{let s=l.s,ln=lines(l,s,tx);if(l.af)while(s>14&&ln.length*s*(l.lh||1.2)>l.h){s-=2;ln=lines(l,s,tx)}
@@ -186,9 +396,9 @@ function ov(){if(!sel||sel.hide)return;const k=sc(),q=14*k,l=sel;cx.save();cx.st
 function draw(t,clean){cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);const i=IMG(S.bgi);
  if(i){const f=Math.max(W/i.naturalWidth,H/i.naturalHeight);cx.drawImage(i,(W-i.naturalWidth*f)/2,(H-i.naturalHeight*f)/2,i.naturalWidth*f,i.naturalHeight*f)}
  else{let f=S.bg||'#000';if(S.gr){f=cx.createLinearGradient(0,0,0,H);f.addColorStop(0,S.bg);f.addColorStop(1,S.bg2||'#000')}cx.fillStyle=f;cx.fillRect(0,0,W,H)}
- L.forEach(l=>dl(l,t));if(!clean&&!rec)ov()}
+ L.forEach(l=>dl(dnLayer(l,t),t));if(!clean&&!rec)ov()}
 function tick(){if(run){T=(performance.now()-c0)/1e3;if(T>=D()){T=Math.max(0,D()-.01);end()}}
- audApply();vfApply();vuUpd();const d=D();$('sk').max=d||1;if(document.activeElement!=$('sk'))$('sk').value=T;$('tm').textContent=fm(T)+' / '+fm(d);$('pl').textContent=run?'⏸':'▶';ftPos();cv.style.cursor=drag&&drag.m=='p'?'grabbing':panL?'grab':'move';draw(T);requestAnimationFrame(tick)}
+ audApply();vfApply();vuUpd();const d=D();$('sk').max=d||1;if(document.activeElement!=$('sk'))$('sk').value=T;$('tm').textContent=fm(T)+' / '+fm(d);$('pl').textContent=run?'⏸':'▶';ftPos();cv.style.cursor=drag&&drag.m=='p'?'grabbing':panL?'grab':'move';draw(T);dnTick();requestAnimationFrame(tick)}
 function fit(){const w=$('cw'),k=Math.min(w.clientWidth/W,w.clientHeight/H);cv.style.width=W*k+'px';cv.style.height=H*k+'px';if(edL)edPos()}
 new ResizeObserver(fit).observe($('cw'));addEventListener('resize',fit);
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.width]};
@@ -236,7 +446,7 @@ function list(){const u=$('ll');u.innerHTML='';for(const l of groupPick)if(!L.in
  for(let k=L.length-1;k>=0;k--){const l=L[k],d=document.createElement('div'),sp=document.createElement('span');d.className='li'+(l===sel?' on':'');sp.textContent=ic[l.k]+' '+(l.n||(l.k=='text'?l.t:{rect:'Şekil',img:'Görsel',media:'Video alanı'}[l.k]));const chk=document.createElement('input');chk.type='checkbox';chk.title='Gruplamak için seç';chk.checked=groupPick.has(l);chk.onclick=e=>e.stopPropagation();chk.onchange=()=>{if(chk.checked)groupPick.add(l);else groupPick.delete(l);list()};d.append(chk,sp);if(l.g)sp.textContent='🔗 '+sp.textContent;if(l.k==='media'){const mb=document.createElement('i');mb.textContent='📁';mb.title='Bu alana ayrı video / görsel seç';mb.onclick=e=>{e.stopPropagation();pick('video/*,image/*',0,f=>assignSource(l,f[0]))};d.append(mb)}d.onclick=()=>{sel=l;ui()};
   [['👁',()=>l.hide=!l.hide],['🔒',()=>l.lock=!l.lock],['↑',()=>mv(k,1)],['↓',()=>mv(k,-1)]].forEach(([t,f])=>{const b=document.createElement('i');b.textContent=t;b.style.opacity=(t=='👁'?!l.hide:t=='🔒'?!!l.lock:1)?1:.35;b.onclick=e=>{e.stopPropagation();f();commit();list()};d.append(b)});u.append(d)}}
 function mv(k,d){const j=k+d;if(j<0||j>=L.length)return;[L[k],L[j]]=[L[j],L[k]]}
-const ui=()=>{if(panL&&panL!==sel)panL=null;list();insp();ftBuild();buildAu();buildVf()};
+const ui=()=>{if(panL&&panL!==sel)panL=null;list();insp();ftBuild();buildAu();buildVf();dnUI()};
 const st=(n,ri)=>{const p=[];for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,r=i%2?ri:1;p.push([.5+.5*r*Math.cos(a),.5+.5*r*Math.sin(a)])}return p},PO=(pts,x,y,w,h,o)=>R(x,y,w,h,{pts,...o}),
 HX=[[.25,0],[.75,0],[1,.5],[.75,1],[.25,1],[0,.5]],AR=[[0,.3],[.6,.3],[.6,0],[1,.5],[.6,1],[.6,.7],[0,.7]],CH=[[0,0],[.7,0],[1,.5],[.7,1],[0,1],[.3,.5]],RB=[[0,0],[.85,0],[1,.5],[.85,1],[0,1]],
 bd=(t,c,tc)=>[R(0,0,1000,120,{c1:c,sk:30,shd:1}),X(t,40,0,920,120,{s:56,a:'center',c:tc||'#ffffff'})],
