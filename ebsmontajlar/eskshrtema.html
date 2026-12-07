@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CUMHA Pro Haber Görseli Editörü</title>
+<title>EBS Pro Haber Görseli Editörü</title>
 
 <style>
 * {
@@ -234,7 +234,7 @@ hr {
 <body>
 
 <header>
-    <h2>CUMHA PRO — Haber Görseli Editörü</h2>
+    <h2>EBS PRO — Haber Görseli Editörü</h2>
     <small>1920 × 1080 | 16:9 | Orijinal fotoğraf düzenleme</small>
 </header>
 
@@ -1243,7 +1243,7 @@ function saveProject() {
         {type:"application/json"}
     );
 
-    downloadBlob(blob,"cumha-haber-projesi.json");
+    downloadBlob(blob,"ebs-haber-projesi.json");
 }
 
 /* PROJEYİ YENİDEN AÇMA */
@@ -1312,7 +1312,7 @@ function exportImage(format) {
 
         downloadBlob(
             blob,
-            "cumha-haber-1920x1080." + ext
+            "ebs-haber-1920x1080." + ext
         );
 
     },"image/" + format,0.98);
