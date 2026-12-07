@@ -1,0 +1,1331 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUMHA Pro Haber Görseli Editörü</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0b1120;
+    --panel: #151e2e;
+    --border: #2c394e;
+    --blue: #38bdf8;
+    --text: #f1f5f9;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+header h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+header small {
+    color: #94a3b8;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px;
+    background: #101827;
+    border-bottom: 1px solid var(--border);
+}
+
+button {
+    border: 1px solid var(--border);
+    background: #26354b;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button:hover {
+    background: #3c506e;
+}
+
+button.primary {
+    background: #dc1628;
+    border-color: #dc1628;
+}
+
+button.active {
+    background: #0369a1;
+    border-color: var(--blue);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) 250px;
+    min-height: 75vh;
+}
+
+.sidebar {
+    background: var(--panel);
+    padding: 15px;
+    border-right: 1px solid var(--border);
+}
+
+.rightbar {
+    border-right: 0;
+    border-left: 1px solid var(--border);
+}
+
+.sidebar h3 {
+    font-size: 12px;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    margin: 8px 0 18px;
+}
+
+.stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow: auto;
+    background-color: #0b1220;
+    background-image: radial-gradient(
+        #263448 1px, transparent 1px
+    );
+    background-size: 18px 18px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 1920px;
+    box-shadow: 0 10px 40px #0008;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+canvas.dragging {
+    cursor: grabbing;
+}
+
+.layer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #1e293b;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.layer.selected {
+    border-color: var(--blue);
+    background: #12354c;
+}
+
+.layer img,
+.thumbnail {
+    width: 42px;
+    height: 42px;
+    border-radius: 4px;
+    object-fit: cover;
+    background: #334155;
+}
+
+.control {
+    margin-bottom: 18px;
+}
+
+.control label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 9px;
+    color: #cbd5e1;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--blue);
+}
+
+input[type="color"] {
+    width: 100%;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.full {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.status {
+    padding: 12px 20px;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid var(--border);
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+@media(max-width: 1000px) {
+    .workspace {
+        grid-template-columns: 150px minmax(0, 1fr);
+    }
+
+    .rightbar {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 600px) {
+    .workspace {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stage {
+        order: -1;
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>CUMHA PRO — Haber Görseli Editörü</h2>
+    <small>1920 × 1080 | 16:9 | Orijinal fotoğraf düzenleme</small>
+</header>
+
+<div class="toolbar">
+
+    <button onclick="multiInput.click()">
+        📁 Fotoğrafları Yükle
+    </button>
+
+    <button onclick="singleInput.click()">
+        🖼 Fotoğraf Değiştir
+    </button>
+
+    <button onclick="undo()">↶ Geri Al</button>
+    <button onclick="redo()">↷ Yinele</button>
+
+    <button onclick="resetPhoto()">
+        Konumu Sıfırla
+    </button>
+
+    <button onclick="saveProject()">
+        Projeyi Kaydet
+    </button>
+
+    <button onclick="projectInput.click()">
+        Proje Aç
+    </button>
+
+    <button class="primary" onclick="exportImage('png')">
+        PNG Kaydet
+    </button>
+
+    <button onclick="exportImage('jpeg')">
+        JPG Kaydet
+    </button>
+
+</div>
+
+<input id="multiInput" type="file" accept="image/*" multiple>
+<input id="singleInput" type="file" accept="image/*">
+<input id="projectInput" type="file" accept=".json">
+
+<div class="workspace">
+
+    <aside class="sidebar">
+        <h3>FOTOĞRAF KATMANLARI</h3>
+        <div id="layers"></div>
+
+        <hr>
+
+        <button class="full" onclick="changeLayer(1)">
+            ↑ Öne Getir
+        </button>
+
+        <button class="full" onclick="changeLayer(-1)">
+            ↓ Arkaya Gönder
+        </button>
+
+        <button class="full" onclick="removePhoto()">
+            Fotoğrafı Kaldır
+        </button>
+    </aside>
+
+    <main class="stage">
+
+        <canvas id="canvas"
+                width="1920"
+                height="1080"></canvas>
+
+    </main>
+
+    <aside class="sidebar rightbar">
+
+        <h3>FOTOĞRAF AYARLARI</h3>
+
+        <strong id="selectedName">Ana fotoğraf</strong>
+
+        <br><br>
+
+        <div class="control">
+            <label>
+                Yakınlaştırma
+                <span id="zoomValue">100%</span>
+            </label>
+            <input id="zoom" type="range"
+                   min="0.5" max="5"
+                   step="0.01" value="1">
+        </div>
+
+        <div class="control">
+            <label>Yatay Konum</label>
+            <input id="x" type="range"
+                   min="-2500" max="2500" value="0">
+        </div>
+
+        <div class="control">
+            <label>Dikey Konum</label>
+            <input id="y" type="range"
+                   min="-2500" max="2500" value="0">
+        </div>
+
+        <div class="control">
+            <label>
+                Döndürme
+                <span id="rotationValue">0°</span>
+            </label>
+            <input id="rotation" type="range"
+                   min="-180" max="180" value="0">
+        </div>
+
+        <div class="buttons">
+            <button onclick="rotatePhoto(-90)">↶ 90°</button>
+            <button onclick="rotatePhoto(90)">↷ 90°</button>
+            <button onclick="flipPhoto('flipX')">Yatay Çevir</button>
+            <button onclick="flipPhoto('flipY')">Dikey Çevir</button>
+        </div>
+
+        <hr>
+
+        <h3>TASARIM AYARLARI</h3>
+
+        <div class="control">
+            <label>Çerçeve Rengi</label>
+            <input id="borderColor" type="color" value="#ffffff">
+        </div>
+
+        <div class="control">
+            <label>Çerçeve Kalınlığı</label>
+            <input id="borderWidth" type="range"
+                   min="0" max="25" value="7">
+        </div>
+
+        <div class="control">
+            <label>Arka Plan Rengi</label>
+            <input id="background" type="color" value="#09254a">
+        </div>
+
+        <div class="control">
+            <label>Alt Şerit Rengi</label>
+            <input id="ribbonColor" type="color" value="#d90019">
+        </div>
+
+        <label style="font-size:13px">
+            <input id="ribbonVisible" type="checkbox" checked>
+            Alt dekoratif şerit
+        </label>
+
+    </aside>
+
+</div>
+
+<div class="status" id="status">
+    Sürükle: Konum değiştir |
+    Mouse tekerleği: Yakınlaştır / uzaklaştır |
+    Çift tık: Fotoğraf değiştir |
+    Ctrl+Z: Geri al
+</div>
+
+<script>
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const $ = id => document.getElementById(id);
+
+const multiInput = $("multiInput");
+const singleInput = $("singleInput");
+const projectInput = $("projectInput");
+
+const W = 1920;
+const H = 1080;
+
+let selected = 0;
+let dragging = false;
+let dragStart = null;
+
+let history = [];
+let historyIndex = -1;
+
+const settings = {
+    borderColor: "#ffffff",
+    borderWidth: 7,
+    background: "#09254a",
+    ribbonColor: "#d90019",
+    ribbonVisible: true
+};
+
+let slots = [
+
+    {
+        name: "Orta ana fotoğraf",
+        points: [
+            [780,0],[1250,0],
+            [1190,1080],[460,1080]
+        ]
+    },
+
+    {
+        name: "Sol üst",
+        points: [
+            [100,0],[780,0],
+            [665,350],[0,320]
+        ]
+    },
+
+    {
+        name: "Sol orta",
+        points: [
+            [65,345],[655,375],
+            [555,740],[0,700]
+        ]
+    },
+
+    {
+        name: "Sol alt",
+        points: [
+            [0,725],[545,765],
+            [460,1080],[0,1080]
+        ]
+    },
+
+    {
+        name: "Sağ üst",
+        points: [
+            [1250,0],[1920,0],
+            [1920,350],[1230,350]
+        ]
+    },
+
+    {
+        name: "Sağ orta",
+        points: [
+            [1230,375],[1920,375],
+            [1920,715],[1210,745]
+        ]
+    },
+
+    {
+        name: "Sağ alt",
+        points: [
+            [1210,770],[1920,740],
+            [1920,1080],[1190,1080]
+        ]
+    }
+
+].map((slot, index) => ({
+
+    ...slot,
+    id: index,
+    image: null,
+    src: "",
+    zoom: 1,
+    x: 0,
+    y: 0,
+    rotation: 0,
+    flipX: 1,
+    flipY: 1,
+    z: index
+
+}));
+
+function path(points) {
+
+    ctx.beginPath();
+
+    points.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(...p);
+        else ctx.lineTo(...p);
+    });
+
+    ctx.closePath();
+}
+
+function bounds(points) {
+
+    const xs = points.map(p => p[0]);
+    const ys = points.map(p => p[1]);
+
+    return {
+        x: Math.min(...xs),
+        y: Math.min(...ys),
+        w: Math.max(...xs) - Math.min(...xs),
+        h: Math.max(...ys) - Math.min(...ys)
+    };
+}
+
+function current() {
+    return slots.find(s => s.id === selected);
+}
+
+function orderedSlots() {
+    return [...slots].sort((a,b) => a.z - b.z);
+}
+
+function drawPhoto(slot, exporting) {
+
+    const b = bounds(slot.points);
+
+    ctx.save();
+
+    path(slot.points);
+    ctx.clip();
+
+    ctx.fillStyle = "#20354f";
+    ctx.fillRect(b.x,b.y,b.w,b.h);
+
+    if (slot.image) {
+
+        const img = slot.image;
+
+        const scale = Math.max(
+            b.w / img.naturalWidth,
+            b.h / img.naturalHeight
+        ) * slot.zoom;
+
+        const iw = img.naturalWidth * scale;
+        const ih = img.naturalHeight * scale;
+
+        ctx.translate(
+            b.x + b.w / 2 + slot.x,
+            b.y + b.h / 2 + slot.y
+        );
+
+        ctx.rotate(slot.rotation * Math.PI / 180);
+        ctx.scale(slot.flipX, slot.flipY);
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        ctx.drawImage(
+            img,
+            -iw / 2,
+            -ih / 2,
+            iw,
+            ih
+        );
+
+    } else if (!exporting) {
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.font = "bold 25px Arial";
+
+        ctx.fillText(
+            slot.name,
+            b.x + b.w / 2,
+            b.y + b.h / 2
+        );
+
+        ctx.font = "18px Arial";
+
+        ctx.fillText(
+            "Çift tıklayarak fotoğraf yükleyin",
+            b.x + b.w / 2,
+            b.y + b.h / 2 + 35
+        );
+    }
+
+    ctx.restore();
+
+    if (settings.borderWidth > 0) {
+
+        path(slot.points);
+
+        ctx.strokeStyle = settings.borderColor;
+        ctx.lineWidth = settings.borderWidth;
+        ctx.stroke();
+    }
+}
+
+function drawRibbon() {
+
+    if (!settings.ribbonVisible) return;
+
+    const gradient = ctx.createLinearGradient(
+        0, 930, 0, 1080
+    );
+
+    gradient.addColorStop(0, settings.ribbonColor);
+    gradient.addColorStop(1, "#43000b");
+
+    ctx.beginPath();
+    ctx.moveTo(0, 970);
+
+    ctx.bezierCurveTo(
+        340,1130,700,900,1230,1030
+    );
+
+    ctx.bezierCurveTo(
+        1450,1090,1700,1040,1920,990
+    );
+
+    ctx.lineTo(1920,1080);
+    ctx.lineTo(0,1080);
+    ctx.closePath();
+
+    ctx.fillStyle = gradient;
+    ctx.fill();
+}
+
+function draw(exporting = false) {
+
+    ctx.clearRect(0,0,W,H);
+
+    ctx.fillStyle = settings.background;
+    ctx.fillRect(0,0,W,H);
+
+    orderedSlots().forEach(slot => {
+        drawPhoto(slot, exporting);
+    });
+
+    drawRibbon();
+
+    if (!exporting && current()) {
+
+        path(current().points);
+
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+    }
+}
+
+function updateControls() {
+
+    const s = current();
+
+    if (!s) return;
+
+    $("selectedName").textContent = s.name;
+
+    $("zoom").value = s.zoom;
+    $("x").value = s.x;
+    $("y").value = s.y;
+    $("rotation").value = s.rotation;
+
+    $("zoomValue").textContent =
+        Math.round(s.zoom * 100) + "%";
+
+    $("rotationValue").textContent =
+        Math.round(s.rotation) + "°";
+}
+
+function updateLayers() {
+
+    const list = $("layers");
+
+    list.innerHTML = "";
+
+    [...orderedSlots()].reverse().forEach(slot => {
+
+        const item = document.createElement("div");
+
+        item.className =
+            "layer" + (slot.id === selected ? " selected" : "");
+
+        const thumb = document.createElement(
+            slot.src ? "img" : "div"
+        );
+
+        thumb.className = "thumbnail";
+
+        if (slot.src) thumb.src = slot.src;
+
+        const label = document.createElement("span");
+
+        label.textContent = slot.name;
+
+        item.append(thumb,label);
+
+        item.onclick = () => selectSlot(slot.id);
+
+        list.appendChild(item);
+    });
+}
+
+function selectSlot(id) {
+
+    selected = id;
+
+    updateControls();
+    updateLayers();
+    draw();
+}
+
+function mousePosition(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+        x: (event.clientX - rect.left) * W / rect.width,
+        y: (event.clientY - rect.top) * H / rect.height
+    };
+}
+
+function hitTest(p) {
+
+    const ordered = orderedSlots().reverse();
+
+    for (const slot of ordered) {
+
+        path(slot.points);
+
+        if (ctx.isPointInPath(p.x,p.y)) {
+            return slot;
+        }
+    }
+
+    return null;
+}
+
+/* MOUSE İLE FOTOĞRAF TAŞIMA */
+
+canvas.addEventListener("pointerdown", event => {
+
+    if (event.button !== 0) return;
+
+    const p = mousePosition(event);
+    const slot = hitTest(p);
+
+    if (!slot) return;
+
+    selectSlot(slot.id);
+
+    if (!slot.image) return;
+
+    dragging = true;
+
+    dragStart = {
+        mouseX: p.x,
+        mouseY: p.y,
+        photoX: slot.x,
+        photoY: slot.y
+    };
+
+    canvas.setPointerCapture(event.pointerId);
+    canvas.classList.add("dragging");
+});
+
+canvas.addEventListener("pointermove", event => {
+
+    if (!dragging) return;
+
+    const p = mousePosition(event);
+    const s = current();
+
+    s.x = dragStart.photoX + p.x - dragStart.mouseX;
+    s.y = dragStart.photoY + p.y - dragStart.mouseY;
+
+    updateControls();
+    draw();
+});
+
+function stopDrag() {
+
+    if (!dragging) return;
+
+    dragging = false;
+    canvas.classList.remove("dragging");
+
+    commitHistory();
+}
+
+canvas.addEventListener("pointerup", stopDrag);
+canvas.addEventListener("pointercancel", stopDrag);
+canvas.addEventListener("lostpointercapture", stopDrag);
+
+/* MOUSE TEKERLEĞİ İLE ZOOM */
+
+let wheelTimer;
+
+canvas.addEventListener("wheel", event => {
+
+    event.preventDefault();
+
+    const p = mousePosition(event);
+    const s = hitTest(p);
+
+    if (!s || !s.image) return;
+
+    if (selected !== s.id) selectSlot(s.id);
+
+    const oldZoom = s.zoom;
+
+    const factor = Math.exp(-event.deltaY * 0.0015);
+
+    s.zoom = Math.max(
+        0.5,
+        Math.min(5, oldZoom * factor)
+    );
+
+    const ratio = s.zoom / oldZoom;
+    const b = bounds(s.points);
+
+    const centerX = b.x + b.w / 2 + s.x;
+    const centerY = b.y + b.h / 2 + s.y;
+
+    s.x += (p.x - centerX) * (1 - ratio);
+    s.y += (p.y - centerY) * (1 - ratio);
+
+    updateControls();
+    draw();
+
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(commitHistory, 250);
+
+}, { passive: false });
+
+/* ÇİFT TIK İLE FOTOĞRAF DEĞİŞTİRME */
+
+canvas.addEventListener("dblclick", event => {
+
+    const slot = hitTest(mousePosition(event));
+
+    if (!slot) return;
+
+    selectSlot(slot.id);
+    singleInput.click();
+});
+
+/* FOTOĞRAF YÜKLEME */
+
+function readFile(file) {
+
+    return new Promise((resolve,reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+
+        reader.readAsDataURL(file);
+    });
+}
+
+function createImage(src) {
+
+    return new Promise((resolve,reject) => {
+
+        const img = new Image();
+
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+    });
+}
+
+async function loadPhoto(file,id) {
+
+    const s = slots.find(slot => slot.id === id);
+
+    const src = await readFile(file);
+    const image = await createImage(src);
+
+    Object.assign(s,{
+        src,
+        image,
+        zoom: 1,
+        x: 0,
+        y: 0,
+        rotation: 0,
+        flipX: 1,
+        flipY: 1
+    });
+}
+
+multiInput.onchange = async event => {
+
+    const files = [...event.target.files].slice(0,7);
+
+    try {
+
+        for (let i = 0; i < files.length; i++) {
+            await loadPhoto(files[i],i);
+        }
+
+        selectSlot(0);
+        commitHistory();
+
+    } catch(error) {
+        alert("Fotoğraflardan biri yüklenemedi.");
+    }
+
+    multiInput.value = "";
+};
+
+singleInput.onchange = async event => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    const targetId = selected;
+
+    try {
+
+        await loadPhoto(file,targetId);
+
+        selectSlot(targetId);
+        commitHistory();
+
+    } catch(error) {
+        alert("Fotoğraf yüklenemedi.");
+    }
+
+    singleInput.value = "";
+};
+
+/* SÜRÜKLE BIRAK DESTEĞİ */
+
+canvas.addEventListener("dragover", event => {
+    event.preventDefault();
+});
+
+canvas.addEventListener("drop", async event => {
+
+    event.preventDefault();
+
+    const slot = hitTest(mousePosition(event));
+
+    const file = event.dataTransfer.files[0];
+
+    if (!slot || !file) return;
+
+    try {
+
+        await loadPhoto(file,slot.id);
+        selectSlot(slot.id);
+        commitHistory();
+
+    } catch(error) {
+        alert("Geçerli bir fotoğraf seçin.");
+    }
+});
+
+/* FOTOĞRAF AYARLARI */
+
+["zoom","x","y","rotation"].forEach(key => {
+
+    $(key).addEventListener("input", event => {
+
+        current()[key] = Number(event.target.value);
+
+        updateControls();
+        draw();
+    });
+
+    $(key).addEventListener("change", commitHistory);
+});
+
+function resetPhoto() {
+
+    Object.assign(current(),{
+        zoom: 1,
+        x: 0,
+        y: 0,
+        rotation: 0,
+        flipX: 1,
+        flipY: 1
+    });
+
+    updateControls();
+    draw();
+    commitHistory();
+}
+
+function rotatePhoto(degree) {
+
+    const s = current();
+
+    s.rotation =
+        ((s.rotation + degree + 180) % 360 + 360) % 360 - 180;
+
+    updateControls();
+    draw();
+    commitHistory();
+}
+
+function flipPhoto(key) {
+
+    current()[key] *= -1;
+
+    draw();
+    commitHistory();
+}
+
+function removePhoto() {
+
+    current().image = null;
+    current().src = "";
+
+    updateLayers();
+    draw();
+    commitHistory();
+}
+
+/* KATMAN SIRALAMASI */
+
+function changeLayer(direction) {
+
+    const ordered = orderedSlots();
+
+    const index = ordered.findIndex(
+        slot => slot.id === selected
+    );
+
+    const target = index + direction;
+
+    if (target < 0 || target >= ordered.length) return;
+
+    const oldZ = ordered[index].z;
+
+    ordered[index].z = ordered[target].z;
+    ordered[target].z = oldZ;
+
+    updateLayers();
+    draw();
+    commitHistory();
+}
+
+/* TASARIM AYARLARI */
+
+Object.keys(settings).forEach(key => {
+
+    $(key).addEventListener("input", event => {
+
+        const input = event.target;
+
+        settings[key] =
+            input.type === "checkbox" ? input.checked :
+            input.type === "range" ? Number(input.value) :
+            input.value;
+
+        draw();
+    });
+
+    $(key).addEventListener("change", commitHistory);
+});
+
+/* GERİ AL VE YİNELE */
+
+function snapshot() {
+
+    return {
+        slots: slots.map(slot => ({...slot})),
+        settings: {...settings},
+        selected
+    };
+}
+
+function commitHistory() {
+
+    history = history.slice(0,historyIndex + 1);
+
+    history.push(snapshot());
+
+    if (history.length > 50) history.shift();
+
+    historyIndex = history.length - 1;
+}
+
+function restore(state) {
+
+    slots = state.slots.map(slot => ({...slot}));
+
+    Object.assign(settings,state.settings);
+
+    selected = state.selected;
+
+    Object.keys(settings).forEach(key => {
+
+        const input = $(key);
+
+        if (input.type === "checkbox") {
+            input.checked = settings[key];
+        } else {
+            input.value = settings[key];
+        }
+    });
+
+    selectSlot(selected);
+}
+
+function undo() {
+
+    if (historyIndex <= 0) return;
+
+    historyIndex--;
+
+    restore(history[historyIndex]);
+}
+
+function redo() {
+
+    if (historyIndex >= history.length - 1) return;
+
+    historyIndex++;
+
+    restore(history[historyIndex]);
+}
+
+/* KLAVYE KISAYOLLARI */
+
+document.addEventListener("keydown", event => {
+
+    if (
+        ["INPUT","TEXTAREA","SELECT"]
+        .includes(event.target.tagName)
+    ) return;
+
+    const key = event.key.toLowerCase();
+
+    if (event.ctrlKey || event.metaKey) {
+
+        if (key === "z") {
+
+            event.preventDefault();
+
+            if (event.shiftKey) redo();
+            else undo();
+
+            return;
+        }
+
+        if (key === "y") {
+
+            event.preventDefault();
+            redo();
+
+            return;
+        }
+    }
+
+    const s = current();
+
+    const step = event.shiftKey ? 20 : 5;
+
+    const movement = {
+        ArrowLeft: [-step,0],
+        ArrowRight: [step,0],
+        ArrowUp: [0,-step],
+        ArrowDown: [0,step]
+    };
+
+    if (movement[event.key]) {
+
+        event.preventDefault();
+
+        const [dx,dy] = movement[event.key];
+
+        s.x += dx;
+        s.y += dy;
+
+        updateControls();
+        draw();
+        commitHistory();
+    }
+
+    if (key === "+" || key === "=") {
+
+        s.zoom = Math.min(5,s.zoom + 0.05);
+
+        updateControls();
+        draw();
+        commitHistory();
+    }
+
+    if (key === "-") {
+
+        s.zoom = Math.max(0.5,s.zoom - 0.05);
+
+        updateControls();
+        draw();
+        commitHistory();
+    }
+});
+
+/* PROJE KAYDETME */
+
+function downloadBlob(blob,filename) {
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = filename;
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function saveProject() {
+
+    const project = {
+        version: 1,
+        width: W,
+        height: H,
+        selected,
+        settings,
+        slots: slots.map(({image,...data}) => data)
+    };
+
+    const blob = new Blob(
+        [JSON.stringify(project)],
+        {type:"application/json"}
+    );
+
+    downloadBlob(blob,"cumha-haber-projesi.json");
+}
+
+/* PROJEYİ YENİDEN AÇMA */
+
+projectInput.onchange = async event => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    try {
+
+        const data = JSON.parse(await file.text());
+
+        if (
+            data.version !== 1 ||
+            !Array.isArray(data.slots) ||
+            data.slots.length !== 7
+        ) {
+            throw new Error("Geçersiz proje");
+        }
+
+        const loadedSlots = await Promise.all(
+
+            data.slots.map(async slot => ({
+
+                ...slot,
+
+                image: slot.src
+                    ? await createImage(slot.src)
+                    : null
+
+            }))
+
+        );
+
+        restore({
+            slots: loadedSlots,
+            settings: data.settings,
+            selected: data.selected
+        });
+
+        commitHistory();
+
+    } catch(error) {
+        alert("Proje dosyası açılamadı.");
+    }
+
+    projectInput.value = "";
+};
+
+/* PNG VE JPG ÇIKTISI */
+
+function exportImage(format) {
+
+    draw(true);
+
+    canvas.toBlob(blob => {
+
+        if (!blob) {
+            alert("Görsel oluşturulamadı.");
+            return;
+        }
+
+        const ext = format === "jpeg" ? "jpg" : "png";
+
+        downloadBlob(
+            blob,
+            "cumha-haber-1920x1080." + ext
+        );
+
+    },"image/" + format,0.98);
+
+    draw();
+}
+
+/* BAŞLAT */
+
+selectSlot(0);
+commitHistory();
+
+</script>
+
+</body>
+</html>
