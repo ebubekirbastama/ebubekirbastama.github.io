@@ -198,6 +198,7 @@ function startVoice() {
   r.lang = 'tr-TR'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
   r.onresult = e => {
     if (!listening || rec !== r) return;
+    clearTimeout(r.watch);
     const res = e.results[e.results.length - 1]; if (!res) return;
     // Sadece son sonucun kuyruğu: Android’deki tekrar eden sonuçlar eşleşmeyi bozmaz
     const heard = res[0].transcript.trim().split(/\s+/).map(norm).filter(Boolean).slice(-6);
@@ -210,6 +211,17 @@ function startVoice() {
     if (e.error === 'not-allowed' || e.error === 'service-not-allowed') fail('Mikrofon izni verilmedi. Tarayıcı ayarlarından bu site için mikrofona izin verin.');
     else if (e.error === 'audio-capture') fail('Mikrofon bulunamadı veya başka bir uygulama kullanıyor.');
     else if (e.error === 'network') $('voiceInfo').textContent = 'Ağ hatası: ses tanıma internet ister. Yeniden deneniyor…';
+    else if (e.error !== 'no-speech' && e.error !== 'aborted') $('voiceInfo').textContent = 'Ses tanıma hatası: ' + e.error;
+  };
+  // Tanı: hangi aşamada takıldığını ekranda göster
+  r.onaudiostart = () => { if (rec === r) $('voiceInfo').textContent = '🎙 Mikrofon açıldı, konuşun…'; };
+  r.onspeechstart = () => {
+    if (rec !== r) return;
+    $('voiceInfo').textContent = '🎙 Ses algılandı, metne çevriliyor…';
+    clearTimeout(r.watch);
+    r.watch = setTimeout(() => {
+      if (rec === r) $('voiceInfo').textContent = '⚠ Tarayıcı sesi alıyor ama metne çeviremiyor. Bu tarayıcıda/cihazda Google ses tanıma servisi olmayabilir. Sabit hız modunu kullanın.';
+    }, 8000);
   };
   r.onend = () => {                                    // Android/Chrome sessizlikte kendiliğinden kapanır: yeniden başlat
     if (rec !== r) return; rec = null;
