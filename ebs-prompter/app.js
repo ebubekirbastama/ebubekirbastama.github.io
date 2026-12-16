@@ -410,7 +410,7 @@ function offlineUI() {
       await EBSVosk.download((g, t) => {
         if (t) pr.value = g / t * 100;
         st.textContent = t ? `İndiriliyor… %${Math.round(g / t * 100)} (${mb(g)}/${mb(t)} MB)` : `İndiriliyor… ${mb(g)} MB`;
-      });
+      }, msg => { st.textContent = msg; pr.removeAttribute('value'); });
       status('Çevrimdışı model indirildi ve bu cihaza kaydedildi.');
     } catch (e) { status('Model indirilemedi: ' + e.message, true); }
     finally { b.disabled = false; pr.hidden = true; await refresh(); }
