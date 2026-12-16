@@ -383,3 +383,8 @@ button,select,input[type=range]{touch-action:manipulation}
 body.fullscreen .screen-wrap{flex:1 1 auto;height:auto}
 .mini{bottom:calc(14px + env(safe-area-inset-bottom));right:calc(14px + env(safe-area-inset-right));opacity:.8}
 .mini button{min-height:48px;min-width:48px}
+
+/* ===== v4: çevrimdışı ses motoru ===== */
+[hidden]{display:none!important}
+.offline-box{margin-top:12px;padding-top:12px;border-top:1px solid #35547e}
+.offline-box progress{width:100%;height:10px;accent-color:#7da5ff;margin:6px 0}

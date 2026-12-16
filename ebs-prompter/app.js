@@ -16,6 +16,8 @@ let rec = null, listening = false, retryTimer = 0, quickFails = 0, startedAt = 0
 let matched = -1, words = [], drag = null, lastAdvance = 0, wakeLock = null;
 
 const bound = (n, a, b) => Math.max(a, Math.min(b, n));
+const isVoice = () => ['voice', 'offline'].includes($('mode').value);
+let offlineReady = false;
 
 // ---------- Yardımcılar ----------
 function norm(s) {
@@ -114,7 +116,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && ru
 function stop() {
   running = false; listening = false; clearTimeout(retryTimer); quickFails = 0;
   if (rec) { const r = rec; rec = null; try { r.abort(); } catch {} }
-  cancelAnimationFrame(raf); last = null; releaseAwake(); updateButtons();
+  cancelAnimationFrame(raf); last = null; releaseAwake(); window.EBSVosk?.stop(); updateButtons();
 }
 function reset() {
   stop(); matched = -1; target = offset = seconds = 0;
@@ -125,7 +127,7 @@ function tick(t) {
   if (last !== null) {
     const dt = Math.min(.1, (t - last) / 1000);
     seconds += dt;
-    if ($('mode').value === 'voice') {
+    if (isVoice()) {
       const d = target - offset;
       if (d > 0) offset += Math.min(d, Math.max(1, Math.min(900, d * 5)) * dt);
       if (Math.abs(target - offset) < 1) offset = target;
@@ -183,6 +185,12 @@ function match(heard) {
 }
 
 function voiceSupport() {
+  if ($('mode').value === 'offline') {
+    if (!window.EBSVosk) return 'Çevrimdışı motor yükleniyor, birkaç saniye sonra tekrar deneyin.';
+    if (!EBSVosk.supported()) return 'Bu tarayıcı çevrimdışı ses tanımayı desteklemiyor (HTTPS, WebAssembly ve mikrofon gerekir).';
+    if (!offlineReady) return 'Önce "Modeli indir" düğmesine basın (bir kez, yaklaşık 35 MB).';
+    return '';
+  }
   if (!Speech) return 'Bu tarayıcı ses takibini desteklemiyor. Android’de Chrome, bilgisayarda Chrome/Edge kullanın.';
   if (isIOS && standalone) return 'iPhone/iPad’de ana ekrana eklenen uygulamada ses tanıma çalışmaz. Safari’de açın veya sabit hız modunu kullanın.';
   if (!isSecureContext) return 'Ses takibi için sayfa HTTPS ile açılmalı.';
@@ -220,7 +228,7 @@ function startVoice() {
     $('voiceInfo').textContent = '🎙 Ses algılandı, metne çevriliyor…';
     clearTimeout(r.watch);
     r.watch = setTimeout(() => {
-      if (rec === r) $('voiceInfo').textContent = '⚠ Tarayıcı sesi alıyor ama metne çeviremiyor. Bu tarayıcıda/cihazda Google ses tanıma servisi olmayabilir. Sabit hız modunu kullanın.';
+      if (rec === r) $('voiceInfo').textContent = '⚠ Tarayıcı sesi alıyor ama metne çeviremiyor. Bu tarayıcıda/cihazda Google ses tanıma servisi olmayabilir. Okuma modundan "Çevrimdışı" seçeneğini deneyin.';
     }, 8000);
   };
   r.onend = () => {                                    // Android/Chrome sessizlikte kendiliğinden kapanır: yeniden başlat
@@ -234,15 +242,27 @@ function startVoice() {
   catch (err) { fail('Ses tanıma başlatılamadı: ' + err.message); }
 }
 
+function startOffline() {
+  lastKey = '';
+  EBSVosk.start(text => {
+    if (!listening) return;
+    const heard = text.trim().split(/\s+/).map(norm).filter(Boolean).slice(-6);
+    const key = heard.join(' ');
+    if (!key || key === lastKey) return;
+    lastKey = key; match(heard);
+  }, msg => { if (listening) $('voiceInfo').textContent = msg; })
+  .catch(err => { if (listening) fail('Çevrimdışı ses tanıma başlatılamadı: ' + (err.name === 'NotAllowedError' ? 'mikrofon izni verilmedi.' : err.message)); });
+}
+
 function play() {
   if (running) { stop(); status('Duraklatıldı.'); return; }
   if (!editor.value.trim()) { status('Önce metin ekleyin.', true); return; }
-  const voice = $('mode').value === 'voice';
+  const offline = $('mode').value === 'offline', voice = isVoice();
   if (voice) { const m = voiceSupport(); if (m) { status(m, true); return; } }
   if (offset >= max() - 1) { offset = target = 0; matched = -1; paint(); }
   running = true; last = null; updateButtons(); keepAwake();
   status(voice ? 'Sesli takip modu etkin.' : 'Sabit hızlı okuma başladı.');
-  if (voice) { listening = true; lastAdvance = performance.now(); startVoice(); }
+  if (voice) { listening = true; lastAdvance = performance.now(); offline ? startOffline() : startVoice(); }
   if (running) raf = requestAnimationFrame(tick);
 }
 
@@ -280,8 +300,8 @@ for (const id of settingIds) {
   $(id).addEventListener('input', () => {
     if (id === 'mode') {
       reset();
-      const m = $('mode').value === 'voice' ? voiceSupport() : '';
-      $('voiceInfo').textContent = m || ($('mode').value === 'voice' ? 'Başlat düğmesiyle mikrofonu açın.' : 'Sabit hızlı otomatik kaydırma seçildi.');
+      const m = isVoice() ? voiceSupport() : '';
+      $('voiceInfo').textContent = m || (isVoice() ? 'Başlat düğmesiyle mikrofonu açın.' : 'Sabit hızlı otomatik kaydırma seçildi.');
     }
     render(false);
   });
@@ -327,7 +347,7 @@ window.addEventListener('resize', () => {
   rt = setTimeout(() => {
     if (innerWidth !== lastW && screen.clientHeight) {          // satırlar yeniden dizildi: konumu kelimeye göre düzelt
       lastW = innerWidth;
-      if ($('mode').value === 'voice' && words.length) offset = target = pos(bound(matched + 1, 0, words.length - 1));
+      if (isVoice() && words.length) offset = target = pos(bound(matched + 1, 0, words.length - 1));
     }
     render(false);
   }, 120);
@@ -358,16 +378,55 @@ screen.addEventListener('pointerup', e => {
 for (const name of ['pointercancel', 'lostpointercapture']) screen.addEventListener(name, () => { drag = null; });
 
 // ---------- Açılış ----------
+const offOpt = new Option('Sesimi takip et · Çevrimdışı (cihazda, Google gerekmez)', 'offline'); $('mode').add(offOpt);
 const hadSaved = restore();
 if (!hadSaved && innerWidth < 700) $('font').value = 34;         // küçük ekranda makul başlangıç yazı boyutu
 const vm = voiceSupport();
 if (vm) {
   $('mode').querySelector('option[value=voice]').disabled = true;
   if ($('mode').value === 'voice') $('mode').value = 'auto';
-  $('voiceInfo').textContent = vm;
+  $('voiceInfo').textContent = vm + ' Alternatif: okuma modundan "Çevrimdışı" seçeneği.';
 }
 render(true); clock();
 if (!editor.value.trim() && small.matches) settingsView(true);   // ilk açılışta metin ekleme ekranı
+
+// ---------- Çevrimdışı motor: yükleme ve arayüz ----------
+function offlineUI() {
+  const box = document.createElement('div'); box.className = 'offline-box';
+  box.innerHTML = '<p class="help" id="offState"></p><progress id="offProg" max="100" hidden></progress>' +
+    '<div class="controls"><button type="button" id="offDownload">⬇ Modeli indir (bir kez)</button><button type="button" id="offRemove" hidden>🗑 Modeli sil</button></div>';
+  document.querySelector('.voicebox').append(box);
+  const st = $('offState'), mb = n => (n / 1048576).toFixed(0);
+  async function refresh() {
+    offlineReady = await EBSVosk.isCached();
+    st.textContent = offlineReady
+      ? '✓ Çevrimdışı model bu cihazda kayıtlı. Bir daha indirilmez, internetsiz de çalışır.'
+      : 'Google servisi olmayan telefonlar (Huawei vb.) için. Wi-Fi ile bir kez indirin, yaklaşık 35 MB.';
+    $('offDownload').hidden = offlineReady; $('offRemove').hidden = !offlineReady;
+  }
+  $('offDownload').onclick = async () => {
+    const b = $('offDownload'), pr = $('offProg'); b.disabled = true; pr.hidden = false; pr.removeAttribute('value');
+    try {
+      await EBSVosk.download((g, t) => {
+        if (t) pr.value = g / t * 100;
+        st.textContent = t ? `İndiriliyor… %${Math.round(g / t * 100)} (${mb(g)}/${mb(t)} MB)` : `İndiriliyor… ${mb(g)} MB`;
+      });
+      status('Çevrimdışı model indirildi ve bu cihaza kaydedildi.');
+    } catch (e) { status('Model indirilemedi: ' + e.message, true); }
+    finally { b.disabled = false; pr.hidden = true; await refresh(); }
+  };
+  $('offRemove').onclick = async () => {
+    if (confirm('Çevrimdışı model silinsin mi? Tekrar kullanmak için yeniden indirmeniz gerekir.')) { stop(); await EBSVosk.remove(); await refresh(); }
+  };
+  refresh();
+}
+function offlineOff() { offOpt.disabled = true; if ($('mode').value === 'offline') { $('mode').value = 'auto'; render(false); } }
+{
+  const eng = document.createElement('script'); eng.src = 'vosk-engine.js';
+  eng.onload = () => { if (window.EBSVosk && EBSVosk.supported()) offlineUI(); else offlineOff(); };
+  eng.onerror = offlineOff;
+  document.head.append(eng);
+}
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   const had = !!navigator.serviceWorker.controller; let reloaded = false;
