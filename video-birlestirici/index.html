@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Video Birleştirici ve MP4 Render | Ebubekir Bastama</title>
+<meta name="description" content="Videoları tarayıcıda sırala, kes ve tek MP4 dosyasında birleştir. Dikey, yatay ve kare video seçenekleriyle dosyalarını cihazında render al ve indir.">
+<meta name="author" content="Ebubekir Bastama">
+<meta name="application-name" content="Video Birleştirici Studio">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#111720">
+<link rel="canonical" href="https://www.ebubekirbastama.com.tr/video-birlestirici/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<meta property="og:site_name" content="Ebubekir Bastama">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Online Video Birleştirici ve MP4 Render | Ebubekir Bastama">
+<meta property="og:description" content="Videoları tarayıcıda sırala, kes ve tek MP4 dosyasında birleştir. Dikey, yatay ve kare video seçenekleriyle dosyalarını cihazında render al ve indir.">
+<meta property="og:url" content="https://www.ebubekirbastama.com.tr/video-birlestirici/">
+<meta property="og:image" content="https://www.ebubekirbastama.com.tr/video-birlestirici/og-image.png">
+<meta property="og:image:secure_url" content="https://www.ebubekirbastama.com.tr/video-birlestirici/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Video Birleştirici Studio — videoları sırala, birleştir ve render al">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Online Video Birleştirici ve MP4 Render | Ebubekir Bastama">
+<meta name="twitter:description" content="Videoları tarayıcıda sırala, kes ve tek MP4 dosyasında birleştir. Dikey, yatay ve kare video seçenekleriyle dosyalarını cihazında render al ve indir.">
+<meta name="twitter:image" content="https://www.ebubekirbastama.com.tr/video-birlestirici/og-image.png">
+<meta name="twitter:image:alt" content="Video Birleştirici Studio — videoları sırala, birleştir ve render al">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://www.ebubekirbastama.com.tr/video-birlestirici/#uygulama",
+  "name": "Video Birleştirici Studio",
+  "alternateName": "Online Video Birleştirici",
+  "url": "https://www.ebubekirbastama.com.tr/video-birlestirici/",
+  "description": "Videoları tarayıcıda sırala, kes ve tek MP4 dosyasında birleştir. Dikey, yatay ve kare video seçenekleriyle dosyalarını cihazında render al ve indir.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "WebAssembly destekli güncel tarayıcı; ilk render için internet bağlantısı.",
+  "inLanguage": "tr-TR",
+  "image": {
+    "@type": "ImageObject",
+    "url": "https://www.ebubekirbastama.com.tr/video-birlestirici/og-image.png",
+    "width": 1200,
+    "height": 630
+  },
+  "featureList": [
+    "Video birleştirme ve sıralama",
+    "Video kesme ve önizleme",
+    "MP4 (H.264/AAC) render",
+    "Dikey 9:16, yatay 16:9 ve kare 1:1 video",
+    "HD, Full HD ve 4K çözünürlük",
+    "Tarayıcıda yerel işlem",
+    "Masaüstüne PWA kurulumu"
+  ],
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Ebubekir Bastama",
+    "url": "https://www.ebubekirbastama.com.tr/"
+  }
+}
+</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="pwa.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><img src="icons/icon-192.png" alt="" width="44" height="44"><div><strong>Video Birleştirici</strong><span>STUDIO</span></div></div>
+ <div class="topactions"><span class="secure"><span class="dot"></span> Yerel çalışma</span><button id="install">↓ Masaüstüne yükle</button><button class="primary" id="addTop">＋ Video ekle</button></div>
+</header>
+<main>
+ <div class="intro"><div><h1>Online video birleştirici</h1><p>Videoları sırala, kes, birleştir ve tek MP4 dosyası olarak indir.</p></div><button id="clear" class="ghost">Projeyi temizle</button></div>
+ <div class="layout">
+  <section class="work">
+   <div class="card previewCard">
+     <div class="cardhead previewHead"><div class="previewTitle"><h2>Önizleme</h2><p id="previewLabel">Henüz video eklenmedi</p></div><div class="viewTabs" role="group" aria-label="Önizleme türü"><button id="sourceView" type="button" aria-pressed="true">Kaynak</button><button id="outputView" type="button" aria-pressed="false">Çıktı kadrajı</button></div></div>
+     <div class="stage" id="stage">
+       <div class="previewFrame" id="previewFrame" hidden><video id="preview" playsinline preload="metadata" hidden></video></div>
+       <div id="previewWarning" class="previewWarning" hidden>Bu video biçimi tarayıcıda önizlenemiyor. Render sırasında FFmpeg tarafından işlenebilir.</div>
+       <div id="empty" class="empty"><img src="icons/icon-192.png" alt="" width="66" height="66"><h3>Videolarını buraya ekle</h3><p>Dosyaları sürükle veya bilgisayarından seç.</p><button id="addEmpty" class="primary">Videoları seç</button><small>MP4, MOV, MKV, WebM ve diğer video biçimleri</small></div>
+     </div>
+     <div class="transport"><button id="playPause" disabled aria-label="Oynat">▶</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Video zaman konumu" disabled><span id="previewTime">00:00 / 00:00</span><button id="mutePreview" aria-label="Önizleme sesini kapat" disabled>🔊</button><button id="fullscreen" title="Tam ekran" aria-label="Tam ekran" disabled>⛶</button></div>
+     <div class="previewBar"><button id="playAll" disabled>▶ Sırayla oynat</button><button id="stopPreview" disabled>■ Durdur</button><span id="previewMode" class="pill">Klip</span><span id="frameBadge">—</span></div>
+     <div class="trimbar" id="trimbar" hidden><button id="markStart">Başlangıcı burada kes</button><button id="markEnd">Bitişi burada kes</button><button id="resetTrim">Kesimi sıfırla</button></div>
+   </div>
+   <div class="card timelineCard">
+    <div class="cardhead"><div><h2>Birleştirme sırası</h2><p>Videolar yukarıdan aşağıya birleştirilir.</p></div><button id="addList">＋ Ekle</button></div>
+    <div id="timeline" class="timeline"><span>Videoların zaman çizelgesi burada görünecek.</span></div>
+    <div class="stats"><span><strong id="clipCount">0</strong> video</span><span><strong id="totalTime">00:00</strong> toplam süre</span><span><strong id="totalSize">0 MB</strong> kaynak dosya</span></div>
+    <div id="clips" class="clips"><div class="placeholder">Henüz birleştirme listesi boş.</div></div>
+    <div class="listfoot"><button id="sortName">A → Z sırala</button><button id="reverse">⇅ Sırayı tersine çevir</button></div>
+   </div>
+  </section>
+  <aside class="settings">
+   <div class="card exportCard">
+    <div class="cardhead"><div><h2>Render ayarları</h2><p>Çıktının görüntü ve ses özellikleri</p></div><span class="pill accent">MP4</span></div>
+    <label>Dosya adı<input id="filename" type="text" value="birlestirilmis-video" maxlength="100"></label>
+    <label>Çözünürlük<select id="resolution"><option value="first">İlk videonun boyutu</option><option value="1920x1080">1920 × 1080 · Full HD (16:9)</option><option value="1280x720">1280 × 720 · HD (16:9)</option><option value="3840x2160">3840 × 2160 · 4K (16:9)</option><option value="1080x1920">1080 × 1920 · Dikey (9:16)</option><option value="720x1280">720 × 1280 · Dikey (9:16)</option><option value="1080x1080">1080 × 1080 · Kare (1:1)</option></select></label>
+    <label>Görüntü yerleşimi<select id="fit"><option value="contain">Tam görüntü · siyah boşluk</option><option value="cover">Ekranı doldur · merkezden kırp</option><option value="stretch">Boyuta esnet</option></select></label>
+    <div class="twocol"><label>Kare hızı<select id="fps"><option value="25">25 FPS</option><option value="30" selected>30 FPS</option><option value="50">50 FPS</option><option value="60">60 FPS</option><option value="24">24 FPS</option></select></label><label>Kalite<select id="quality"><option value="22">Dengeli</option><option value="18">Yüksek</option><option value="28">Küçük dosya</option></select></label></div>
+    <label>Render hızı<select id="preset"><option value="veryfast">Hızlı</option><option value="medium">Dengeli</option><option value="ultrafast">Çok hızlı</option><option value="slow">Kalite odaklı</option></select></label>
+    <label>Ses<select id="audio"><option value="keep">Orijinal sesleri koru</option><option value="mute">Tüm sesleri kaldır</option></select></label>
+    <div class="engineNote"><span class="dot"></span><div><strong>Tarayıcıda render</strong><p>İlk çalıştırmada FFmpeg motoru indirilir. Videolar cihazından çıkmaz.</p></div></div>
+    <div class="divider"></div>
+    <button class="primary render" id="render" disabled>▶ Render al</button>
+    <button id="cancel" class="danger" hidden>Renderı iptal et</button>
+    <div id="progressBox" hidden aria-live="polite"><div class="progressText"><strong id="status">Hazırlanıyor…</strong><span id="percent">0%</span></div><progress id="progress" max="100" value="0"></progress><p id="detail" class="hint"></p></div>
+    <div id="result" hidden class="result"><strong>✓ Video hazır</strong><span id="resultInfo"></span><a id="download" class="download" download>↓ MP4 indir</a><button id="watchResult">Sonucu önizle</button></div>
+   </div>
+   <div class="card help"><h2>Hızlı ipuçları</h2><p>• Klipleri sürükleyerek veya oklarla sırala.</p><p>• Başlangıç ve bitiş alanlarıyla her klibi kısalt.</p><p>• Ses seviyesini klip başına ayarla.</p><p>• Farklı boyutlu videolar otomatik olarak uyumlandırılır.</p><p>• Çok büyük videolarda cihazın bellek sınırı etkili olabilir.</p><button id="helpInstall" class="ghost">Masaüstü kurulum yardımı</button></div>
+  </aside>
+ </div>
+ <section class="card seoHelp" aria-labelledby="about-tool">
+  <h2 id="about-tool">Video birleştirme nasıl yapılır?</h2>
+  <p>Bilgisayarındaki videoları ekleyip birleştirme sırasını belirle. Klipleri kısaltabilir, ses seviyelerini ayarlayabilir ve önizlemeden kontrol edebilirsin. Ardından çözünürlük ve kare hızını seçip MP4 olarak render al.</p>
+  <div class="seoFaq">
+   <details><summary>Dikey ve yatay videolar birleştirilebilir mi?</summary><p>Evet. 16:9, 9:16 ve 1:1 çıktı seçenekleriyle klipleri ortak bir kadraja uyarlayabilirsin. Kaynak görüntüyü korumak için tam görüntü seçeneğini kullan. İstersen merkezden kırpma veya esnetme de yapabilirsin.</p></details>
+   <details><summary>Videolar internet üzerinden yükleniyor mu?</summary><p>Hayır. FFmpeg WebAssembly dosyaları tarayıcıya indirilir; seçtiğin medya dosyaları cihazında işlenir. İlk render için internet bağlantısı gerekir.</p></details>
+   <details><summary>Hangi video formatları ve çözünürlükler destekleniyor?</summary><p>MP4, MOV, MKV, WebM ve FFmpeg'in okuyabildiği diğer video biçimleri kullanılabilir. Çıktı MP4 (H.264/AAC) olarak oluşturulur. HD, Full HD, 4K ve ilk videonun çözünürlüğü seçenekleri vardır. Bazı kaynaklar tarayıcıda oynatılamasa da render edilebilir.</p></details>
+  </div>
+ </section>
+ <footer>Video Birleştirici Studio · <a href="https://www.ebubekirbastama.com.tr/">Ebubekir Bastama</a> · H.264 / AAC</footer>
+</main>
+<input id="files" type="file" accept="video/*,.mkv,.mov,.avi,.mxf,.mts,.m2ts,.ts,.flv,.wmv" multiple hidden>
+<div id="notice" role="status" hidden></div>
+<dialog id="installDialog"><h2>Masaüstüne yükleme</h2><p>GitHub Pages adresini Chrome veya Edge ile aç. Tarayıcı menüsünden <b>Uygulamayı yükle / Bu siteyi uygulama olarak yükle</b> seçeneğini kullan.</p><p>Masaüstü yüklemesi için yayımlanan HTTPS adresini kullan. İlk render internet bağlantısı gerektirir; motor dosyaları daha sonra tarayıcı önbelleğinden kullanılabilir.</p><form method="dialog"><button class="primary">Tamam</button></form></dialog>
+</body>
+</html>
