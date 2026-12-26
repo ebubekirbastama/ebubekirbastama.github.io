@@ -28,18 +28,48 @@ export function reactionGeometry(opts){
  const cellW=opts.vertical?w-2*b:even((w-2*b-g)/2),cellH=opts.vertical?even((height-2*b-g)/2):height-2*b;
  return {w,h:height,cellW,cellH,b,g,theme};
 }
+export function reactionDuration(own,target,policy='longest'){
+ return policy==='shortest'?Math.min(own,target):policy==='own'?own:policy==='target'?target:Math.max(own,target);
+}
+export function reactionPlayback(opts,targetDuration){
+ const mode=['hold','loop','stop'].includes(opts.targetEnd)?opts.targetEnd:'hold';
+ const freeze=opts.freezeEnabled?clamp(Number(opts.freezeAt)||0,0,Math.max(0,targetDuration-1/30)):null;
+ const mute=opts.muteEnabled?Math.max(0,Number(opts.muteAt)||0):null;
+ return {mode,freeze,mute};
+}
+export function reactionPosition(t,targetDuration,opts={}){
+ const {mode,freeze,mute}=reactionPlayback(opts,targetDuration),elapsed=Math.max(0,t),frozen=freeze!==null&&elapsed>=freeze;
+ const ended=elapsed>=targetDuration,blank=!frozen&&mode==='stop'&&ended;
+ const at=frozen?freeze:mode==='loop'&&targetDuration>0?elapsed%targetDuration:Math.min(elapsed,Math.max(0,targetDuration-1/30));
+ return {time:at,play:!frozen&&!blank&&!(ended&&mode!=='loop'),blank,muted:frozen||blank||(mute!==null&&elapsed>=mute)||(ended&&mode!=='loop')};
+}
+function targetVideo(w,h,d,opts,m){
+ const {mode,freeze}=reactionPlayback(opts,m.duration);
+ const fit=opts.fit==='cover',norm=`[1:V:0]scale=${w}:${h}:force_original_aspect_ratio=${fit?'increase':'decrease'}:force_divisible_by=2,${fit?`crop=${w}:${h}`:`pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2`},setsar=1,fps=30,format=yuv420p`;
+ // Stop presents a black cell; freeze or hold repeats the last decoded picture.
+ const before=freeze!==null?`,trim=duration=${sec(freeze+1/30)}`:'';
+ const pad=freeze===null&&mode==='stop'?'add:color=black':'clone';
+ return norm+before+`,tpad=stop_mode=${pad==='clone'?'clone':'add'}:stop_duration=${sec(d)}${pad==='clone'?'':':color=black'},trim=duration=${sec(d)},settb=AVTB,setpts=PTS-STARTPTS`;
+}
+function targetAudio(m,d,opts){
+ const {freeze,mute}=reactionPlayback(opts,m.duration),cut=Math.min(d,freeze??d,mute??d);
+ if(!m.audio||cut<=0)return `anullsrc=r=48000:cl=stereo,atrim=duration=${sec(d)},asetpts=PTS-STARTPTS`;
+ return `[1:a:0]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=duration=${sec(cut)},apad,atrim=duration=${sec(d)},asetpts=PTS-STARTPTS`;
+}
 export async function renderReaction(engine,records,opts,settings={}){
  if(records.length!==2)throw Error('İki ayrı video seçin.');
  return engine.mount(records,async paths=>{
  const ms=[await engine.probe(paths[0]),await engine.probe(paths[1])];if(ms.some(m=>!m.video))throw Error('İki kaynak da video olmalı.');
- const duration=opts.durationPolicy==='shortest'?Math.min(...ms.map(m=>m.duration)):Math.max(...ms.map(m=>m.duration));
+ const duration=reactionDuration(ms[0].duration,ms[1].duration,opts.durationPolicy);
  const {w,h,cellW,cellH,b,g,theme}=reactionGeometry(opts);guard(w,h,duration,settings);
+ const playback=reactionPlayback(opts,ms[1].duration);
  const order=opts.swap?[1,0]:[0,1],x1=b,y1=b,x2=opts.vertical?b:b+cellW+g,y2=opts.vertical?b+cellH+g:b;
- const graph=[vid(0,cellW,cellH,duration,opts.fit)+'[v0]',vid(1,cellW,cellH,duration,opts.fit)+'[v1]',`color=c=0x${theme.color}:s=${w}x${h}:r=30:d=${sec(duration)}[bg]`,`[bg][v${order[0]}]overlay=${x1}:${y1}:shortest=1[mid]`,`[mid][v${order[1]}]overlay=${x2}:${y2}:shortest=1[v]`];
- if(opts.audio==='both'){graph.push(aud(0,ms[0],duration)+'[a0]',aud(1,ms[1],duration)+'[a1]','[a0][a1]amix=inputs=2:duration=longest:normalize=1[a]')}else if(opts.audio!=='mute'){const i=opts.audio==='target'?1:0;graph.push(aud(i,ms[i],duration)+'[a]')}
+ const graph=[vid(0,cellW,cellH,duration,opts.fit)+'[v0]',targetVideo(cellW,cellH,duration,opts,ms[1])+'[v1]',`color=c=0x${theme.color}:s=${w}x${h}:r=30:d=${sec(duration)}[bg]`,`[bg][v${order[0]}]overlay=${x1}:${y1}:shortest=1[mid]`,`[mid][v${order[1]}]overlay=${x2}:${y2}:shortest=1[v]`];
+ if(opts.audio==='both'){graph.push(aud(0,ms[0],duration)+'[a0]',targetAudio(ms[1],duration,opts)+'[a1]','[a0][a1]amix=inputs=2:duration=longest:normalize=1[a]')}else if(opts.audio!=='mute'){graph.push((opts.audio==='target'?targetAudio(ms[1],duration,opts):aud(0,ms[0],duration))+'[a]')}
  const maps=['-map','[v]',...(opts.audio==='mute'?['-an']:['-map','[a]'])];
- await engine.exec([...paths.flatMap(p=>['-i',p]),'-filter_complex_threads','1','-filter_complex',graph.join(';'),...maps,'-t',sec(duration),...codec('mp4',opts.mode),'reaction.mp4'],{duration,label:'İki videolu stüdyo kompozisyonu işleniyor…'});
- return {blob:await engine.take('reaction.mp4','video/mp4'),ext:'mp4',duration,method:opts.vertical?'Dikey · 9:16 stüdyo':'Yatay · 16:9 stüdyo',meta:{width:w,height:h}};
+ const inputs=['-i',paths[0],...(playback.mode==='loop'&&playback.freeze===null?['-stream_loop','-1']:[]),'-i',paths[1]];
+ await engine.exec([...inputs,'-filter_complex_threads','1','-filter_complex',graph.join(';'),...maps,'-t',sec(duration),...codec('mp4',opts.mode),'reaction.mp4'],{duration,label:'İki videolu stüdyo kompozisyonu işleniyor…'});
+ return {blob:await engine.take('reaction.mp4','video/mp4'),ext:'mp4',duration,method:(opts.vertical?'Dikey · 9:16':'Yatay · 16:9')+' · '+(playback.freeze!==null?'Dondur':playback.mode==='loop'?'Döngü':playback.mode==='stop'?'Bitince dur':'Son kareyi tut')+(playback.mute!==null?' · '+playback.mute+' sn sonra sessiz':''),meta:{width:w,height:h}};
  });
 }
 export async function optimizeLossless(engine,source,settings={}){
@@ -54,3 +84,11 @@ export async function jpegPdf(blob,width,height){
  push('%PDF-1.4\n');object(1,['<< /Type /Catalog /Pages 2 0 R >>']);object(2,['<< /Type /Pages /Kids [3 0 R] /Count 1 >>']);object(3,[`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w.toFixed(3)} ${h.toFixed(3)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`]);object(4,[`<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`,jpeg,'\nendstream']);object(5,[`<< /Length ${encoder.encode(content).length} >>\nstream\n`,content,'endstream']);const xref=pos;push('xref\n0 6\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');return new Blob(pieces,{type:'application/pdf'});
 }
 export async function captureFrame(engine,source,opts){return engine.mount([source],async([path])=>{const m=await engine.probe(path);if(!m.video)throw Error('Video seçin.');const ext=opts.frame.format;if(!FRAME_FORMATS.some(([e])=>e===ext))throw Error('Desteklenmeyen kare biçimi.');const actual=ext==='pdf'?'jpg':ext,out='frame.'+actual;await engine.exec(['-ss',sec(clamp(opts.frame.at,0,Math.max(0,m.duration-.05))),'-i',path,'-map','0:V:0','-frames:v','1',...(actual==='jpg'?['-q:v','2']:actual==='webp'?['-lossless','1']:actual==='ico'?['-vf','scale=256:256:force_original_aspect_ratio=decrease,pad=256:256:(ow-iw)/2:(oh-ih)/2','-c:v','png','-pix_fmt','rgba']:[]),out],{label:'Kare yakalanıyor…'});let blob=await engine.take(out,mime(actual));if(ext==='pdf')blob=await jpegPdf(blob,m.width,m.height);return {blob,ext,duration:0,method:'Kare yakalama · '+ext.toUpperCase()}})}
+
+export async function convertStill(engine,source,format){
+ if(!FRAME_FORMATS.some(([f])=>f===format)||format==='pdf')throw Error('Bu kare dönüşümü desteklenmiyor.');
+ const out='snapshot.'+format;return engine.mount([source],async([path])=>{
+ await engine.exec(['-i',path,'-frames:v','1',...(format==='jpg'?['-q:v','2']:format==='webp'?['-lossless','1']:format==='ico'?['-vf','scale=256:256:force_original_aspect_ratio=decrease,pad=256:256:(ow-iw)/2:(oh-ih)/2','-c:v','png','-pix_fmt','rgba']:[]),out],{label:'Kare çıktı biçimine dönüştürülüyor…'});
+ return {blob:await engine.take(out,mime(format)),ext:format,duration:0,method:'Bağlantıdan kare · '+format.toUpperCase()};
+ });
+}

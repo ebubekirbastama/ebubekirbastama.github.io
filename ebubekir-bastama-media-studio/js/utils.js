@@ -8,6 +8,19 @@ export function parseTime(v){const s=String(v).trim().replace(',','.');if(!/^\d+
 export function mergeRanges(ranges,duration){const valid=ranges.map(r=>({start:clamp(r.start,0,duration),end:clamp(r.end,0,duration)})).filter(r=>r.end-r.start>=.001).sort((a,b)=>a.start-b.start);const out=[];for(const r of valid){if(out.length&&r.start<=out.at(-1).end)out.at(-1).end=Math.max(r.end,out.at(-1).end);else out.push({...r})}return out}
 export function keepRanges(ranges,duration){let p=0;const out=[];for(const r of mergeRanges(ranges,duration)){if(r.start-p>=.001)out.push({start:p,end:r.start});p=r.end}if(duration-p>=.001)out.push({start:p,end:duration});return out}
 export function validateRanges(items,duration){if(!Array.isArray(items)||!items.length)throw Error('En az bir zaman aralığı ekleyin.');if(items.length>1000)throw Error('Bir çalışmada en fazla 1000 aralık.');return items.map((r,i)=>{const start=parseTime(r.start??r.start_time??r.startTime??r.baslangic),end=parseTime(r.end??r.end_time??r.endTime??r.bitis);if(!Number.isFinite(start)||!Number.isFinite(end)||start<0||end<=start||duration&&end>duration+.02)throw Error((i+1)+'. aralık geçersiz: başlangıç, bitiş ve medya süresini kontrol edin.');return {start,end:duration?Math.min(end,duration):end}})}
+// Reconcile the browser timeline with the actual demuxed media duration.
+export function reconcileCutRanges(items,actual,reference=0){
+ const parsed=validateRanges(items,0);if(!Number.isFinite(actual)||actual<=0)return parsed;
+ const ref=Number(reference)||0,tolerance=.15;
+ return parsed.map((r,i)=>{
+  // A selector dragged to the end is an endpoint, not an absolute duration.
+  // Browser and FFprobe may report different stream/container end times.
+  const atEnd=ref>0&&Math.abs(r.end-ref)<=.002;
+  const end=atEnd?actual:r.end>actual&&r.end<=actual+tolerance?actual:r.end;
+  if(r.start>=actual||end<=r.start||end>actual)throw Error((i+1)+'. aralık geçersiz: kaynak süresi '+time(actual)+'; başlangıç '+time(r.start)+', bitiş '+time(r.end)+'.');
+  return {start:r.start,end};
+ });
+}
 export function el(tag,attrs={},...children){const e=document.createElement(tag);for(const [key,v] of Object.entries(attrs)){if(v==null)continue;if(key==='class')e.className=v;else if(key==='text')e.textContent=v;else if(key.startsWith('on'))e.addEventListener(key.slice(2),v);else if(key==='checked')e.checked=!!v;else if(key==='disabled')e.disabled=!!v;else if(key==='value')e.value=v;else if(key==='hidden')e.hidden=!!v;else e.setAttribute(key,v)}for(const c of children.flat())if(c!=null)e.append(c instanceof Node?c:document.createTextNode(String(c)));return e}
 export function icons(root=document){for(const e of root.querySelectorAll('[data-icon]')){if(e.querySelector('img.icon'))continue;const i=el('img',{class:'icon',src:'./assets/icons/'+e.dataset.icon+'.svg',alt:'','aria-hidden':'true'});e.prepend(i)}}
 export function button(text,icon,action,cls='',attrs={}){return el('button',{type:'button',class:cls,onclick:action,...attrs},icon?el('span',{'data-icon':icon}):null,text)}

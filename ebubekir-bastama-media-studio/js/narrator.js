@@ -1,12 +1,12 @@
 // Local browser speech synthesis. Text remains available if speech is unsupported.
 const guides={
  cut:'Video kes: Silme seçicisi kırmızı bölümleri kaldırır. Klip seçicisi renkli aralıkları ayrı dosyalara çıkarır. I ve O ile başlangıç ve bitiş işaretle. En alttaki Kesimi başlat düğmesi gerçek çıktıyı oluşturur.',
- join:'Video birleştir: Kaynak klipleri sırala. İki klip arasındaki geçişi ve süresini seç. Birleşmiş önizleme oluştur veya tam çözünürlükte kaydet.',
+ join:'Video birleştir: Kaynak klipleri sırala. Geçiş seçince iki klip arasındaki efekti render beklemeden izle. Tam çözünürlükte kaydet.',
  crop:'Kadraj: Oran, yakınlaştırma ve konum ayarlarıyla görüntüyü yeniden çerçevele.',
  audio:'Ses çıkar: MP3 küçük dosya, WAV ise sıkıştırılmamış ses üretir.',
  compress:'Video sıkıştır: Varsayılan kayıpsız mod akışları değiştirmeden kapsayıcıyı düzenler. Daha küçük dosya oluşmazsa kaynak korunur.',
  frame:'Kare yakala: Zamanı ve çıktı biçimini seç. Doğrudan HTTPS medya bağlantısı da kullanılabilir.',
- logo:'Logo: Görseli seç, videonun üzerinde sürükle. Köşedeki tutamaçla boyutlandır.',
+ logo:'Logo: Görseli seç, videonun üzerinde sürükle. Köşedeki tutamaçla boyutlandır. Arka planı kaldırmak için renk, tolerans ve yumuşatma ayarlarını kullan.',
  subtitle:'Deşifre: Modeli seç, önbelleğe indir ve CPU veya GPU ile konuşmayı Türkçe metne dönüştür.',
  batch:'Toplu işlem: Tüm kaynaklara aynı ayarları uygula.',
  json:'JSON ile kes: Zaman aralıklarını gir. Ayrı klipler çıkar veya aralıkları silip kalanları birleştir.',
