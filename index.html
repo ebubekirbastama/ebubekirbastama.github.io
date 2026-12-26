@@ -633,306 +633,413 @@
 
   <script>
 const toolData = [
-  
-{
-  key: 'prompter',
-  title: 'Prompter ve Sunum Araçları',
-  icon: '🎤',
-  description: 'Ses takipli teleprompter, haber sunumu, konuşma ve profesyonel metin okuma araçları.',
-  tools: [
-    {
-      name: 'EBS Prompter Pro – Akıllı Teleprompter',
-      url: 'https://ebubekirbastama.com.tr/ebs-prompter/',
-      emoji: '🎙️',
-      keywords: [
-        'prompter',
-        'teleprompter',
-        'sesli takip',
-        'ses takipli prompter',
-        'haber spikeri',
-        'haber sunumu',
-        'otomatik kaydırma',
-        'metin okuma',
-        'word',
-        'txt',
-        'full screen',
-        'tam ekran',
-        'ayna modu',
-        'mikrofon',
-        'konuşma'
-      ],
-      featured: true,
-      description: 'Ses takibi, otomatik metin kaydırma, tam ekran, ayna modu ve Word/TXT desteğiyle profesyonel teleprompter.'
-    }
-  ]
-},
+  {
+    key: 'prompter',
+    title: 'Sunum ve Teleprompter',
+    icon: '🎤',
+    description: 'Ses takipli teleprompter, haber sunumu ve profesyonel metin okuma araçları.',
+    tools: [
+      {
+        name: 'Ses Takipli Teleprompter',
+        url: 'https://ebubekirbastama.com.tr/ebs-prompter/',
+        emoji: '🎙️',
+        keywords: ['ebs prompter', 'prompter', 'teleprompter', 'sesli takip', 'haber spikeri', 'haber sunumu', 'otomatik kaydırma', 'metin okuma', 'word', 'txt', 'full screen', 'tam ekran', 'ayna modu', 'mikrofon', 'konuşma'],
+        featured: true,
+        description: 'Ses takibi, otomatik metin kaydırma, tam ekran, ayna modu ve Word/TXT desteğiyle profesyonel teleprompter.'
+      }
+    ]
+  },
 
   {
-  key: 'forensic',
-  title: 'Forensic Araçları',
-  icon: '🕵️',
-  description: 'Adli bilişim ve analiz araçları.',
-  tools: [
-    {
-      name: 'EBS Forensic',
-      url: 'https://ebubekirbastama.com.tr/ebsforensic/',
-      emoji: '🧪',
-      keywords: ['forensic', 'adli', 'analiz', 'ebs']
-    },
-    {
-        name: 'EBS Criminal AI',
-        url: 'https://ebubekirbastama.com.tr/ebssuclutespitsistemi/',
-        emoji: '🚨',
-        keywords: ['suçlu tespit', 'yüz tanıma', 'biyometrik', 'forensic', 'ai']
-    }
-  ]
+    key: 'forensic',
+    title: 'Adli Bilişim',
+    icon: '🕵️',
+    description: 'Adli bilişim ve biyometrik analiz araçları.',
+    tools: [
+      { name: 'Adli Bilişim Analiz Aracı', url: 'https://ebubekirbastama.com.tr/ebsforensic/', emoji: '🧪', keywords: ['forensic', 'adli', 'analiz', 'ebs'] },
+      { name: 'Yüz ve Biyometrik Analiz Aracı', url: 'https://ebubekirbastama.com.tr/ebssuclutespitsistemi/', emoji: '🚨', keywords: ['suçlu tespit', 'yüz tanıma', 'biyometrik', 'forensic', 'ai', 'criminal ai'] }
+    ]
   },
+
   {
     key: 'sifreleme',
-    title: 'Şifreleme Araçları',
+    title: 'Şifreleme ve Güvenlik',
     icon: '🔐',
-    description: 'Hash, encode ve güvenlik odaklı yardımcı araçlar.',
+    description: 'Şifreleme, kodlama, hash hesaplama ve güvenlik araçları.',
     tools: [
-      { name: 'API Key Generator', url: 'https://ebubekirbastama.com.tr/ebsapikeygenerater.html', emoji: '🔒', keywords: ['api', 'key', 'generator'] },
-      { name: 'PBKDF2 Encode', url: 'https://ebubekirbastama.com.tr/PBKDF2.html', emoji: '🔐', keywords: ['pbkdf2', 'hash'] },
-      { name: 'HMAC-SHA256 Encode', url: 'https://ebubekirbastama.com.tr/HMAC256.html', emoji: '🛡️', keywords: ['hmac', 'sha256'] },
-      { name: 'Aes Encode & Decode', url: 'aesencode_decode.html', emoji: '🔏', keywords: ['aes', 'encode', 'decode', 'sifreleme'] },
-      { name: 'Base64 Encode', url: 'https://www.ebubekirbastama.com.tr/base64encoder.html', emoji: '🧬', keywords: ['base64', 'encode'] },
-      { name: 'Base64 Decode', url: 'https://www.ebubekirbastama.com.tr/base64decode.html', emoji: '🔓', keywords: ['base64', 'decode'] },
-      { name: 'Sha1 Encoder', url: 'https://www.ebubekirbastama.com.tr/sha1encode.html', emoji: '🗝️', keywords: ['sha1', 'encoder'] },
-      { name: 'Md5 Encoder', url: 'https://www.ebubekirbastama.com.tr/md5.html', emoji: '🧿', keywords: ['md5', 'encoder'] },
-      { name: 'Exe Hash (SHA-256)', url: 'https://ebubekirbastama.com.tr/EbsSHA-256exeHashhesaplayici.html', emoji: '📦', keywords: ['exe', 'sha256', 'hash'] },
-      { name: 'Bcrypt Encoder', url: 'https://ebubekirbastama.com.tr/EBSbcrypt.html', emoji: '🔐', keywords: ['bcrypt'] }
+      { name: 'API Anahtarı Oluşturucu', url: 'https://ebubekirbastama.com.tr/ebsapikeygenerater.html', emoji: '🔒', keywords: ['api', 'key', 'generator', 'anahtar'] },
+      { name: 'PBKDF2 Anahtar Türetme', url: 'https://ebubekirbastama.com.tr/PBKDF2.html', emoji: '🔐', keywords: ['pbkdf2', 'hash'] },
+      { name: 'HMAC-SHA256 Oluşturucu', url: 'https://ebubekirbastama.com.tr/HMAC256.html', emoji: '🛡️', keywords: ['hmac', 'sha256'] },
+      { name: 'AES Şifreleme ve Çözme', url: 'aesencode_decode.html', emoji: '🔏', keywords: ['aes', 'encode', 'decode', 'şifreleme'] },
+      { name: 'Base64 Kodlayıcı', url: 'https://www.ebubekirbastama.com.tr/base64encoder.html', emoji: '🧬', keywords: ['base64', 'encode'] },
+      { name: 'Base64 Kod Çözücü', url: 'https://www.ebubekirbastama.com.tr/base64decode.html', emoji: '🔓', keywords: ['base64', 'decode'] },
+      { name: 'SHA-1 Hash Hesaplayıcı', url: 'https://www.ebubekirbastama.com.tr/sha1encode.html', emoji: '🗝️', keywords: ['sha1', 'encoder', 'hash'] },
+      { name: 'MD5 Hash Hesaplayıcı', url: 'https://www.ebubekirbastama.com.tr/md5.html', emoji: '🧿', keywords: ['md5', 'encoder', 'hash'] },
+      { name: 'Dosya SHA-256 Hesaplayıcı', url: 'https://ebubekirbastama.com.tr/EbsSHA-256exeHashhesaplayici.html', emoji: '📦', keywords: ['exe', 'sha256', 'hash', 'dosya'] },
+      { name: 'Bcrypt Parola Hash Oluşturucu', url: 'https://ebubekirbastama.com.tr/EBSbcrypt.html', emoji: '🔐', keywords: ['bcrypt', 'parola', 'hash'] }
     ]
   },
+
   {
     key: 'donusturucu',
-    title: 'Dönüştürücü Araçları',
+    title: 'Dosya ve Format Dönüştürme',
     icon: '🔄',
-    description: 'Dosya, metin ve format dönüşümü için pratik araçlar.',
+    description: 'Dosya, metin, görsel ve veri formatlarını dönüştürme araçları.',
     tools: [
-      { name: 'EBS URL Studio – XML & Sitemap Oluşturucu', url: 'https://ebubekirbastama.com.tr/url-studio/index.html', emoji: '🔗', keywords: [ 'ebs', 'url studio', 'url', 'xml', 'sitemap', 'rss', 'seo', 'link', 'url çıkarıcı', 'link çıkarıcı', 'xml oluşturucu', 'sitemap oluşturucu', 'url to xml', 'txt to xml', 'csv to xml', 'excel to xml', 'word to xml', 'xlsx', 'xls', 'docx', 'csv', 'txt', 'toplu url dönüştürme', 'dosyadan link çıkarma', 'tekrarlanan linkleri temizleme', 'online xml dönüştürücü', 'ücretsiz sitemap oluşturucu', 'url extractor', 'xml generator', 'sitemap generator' ], featured: true, horizontal: true, description: 'TXT, CSV, Excel, Word, HTML ve XML dosyalarından otomatik URL çıkarın. Tekrarlanan bağlantıları temizleyin, düzenleyin ve Sitemap XML, RSS 2.0 veya standart XML formatında dışa aktarın. Dosyalarınızı sunucuya yüklemeden, doğrudan tarayıcınızda ücretsiz ve güvenli şekilde işleyin.' },
-      { name: 'Resimden Vektöre Dönüştürücü', url: 'https://ebubekirbastama.com.tr/GoldenTrace-Pro', emoji: '🖼️', keywords: ['resim', 'vektör', 'svg', 'dönüştürme'] },
-      { name: 'Resim Format Dönüştürücü', url: 'https://ebubekirbastama.com.tr/gorsel-donusturucu', emoji: '🖼️', keywords: ['resim', 'png', 'format'] },
-      { name: 'Ascii Art Oluşturucu', url: 'asciiartolusturucu.html', emoji: '🎨', keywords: ['ascii', 'art'] },
-      { name: 'OpenAI To Text', url: 'rich_text_to.html', emoji: '✍️', keywords: ['text', 'openai'] },
-      { name: 'Ters Resim Renk Dönüştürücü', url: 'tersresimdonusturucu.html', emoji: '🌗', keywords: ['resim', 'renk'] },
-      { name: 'PDF’den Resim Dönüştürücü', url: 'ebspdftoimage.html', emoji: '📄', keywords: ['pdf', 'image'] },
-      { name: 'Txt Birleştirici', url: 'ebstxtbirlestirici.html', emoji: '📄', keywords: ['txt', 'merge'] },
-      { name: 'Link İşleme Uygulaması', url: 'ebsotolinkolusturucu.html', emoji: '🔗', keywords: ['link','birleştir','birleştirici'] },
-      { name: 'Csv To Excel Dönüştürücü', url: 'ebscsvtoexcel.html', emoji: '📑', keywords: ['csv', 'excel'] },
-      { name: 'Image Webp Dönüştürücü', url: 'https://www.ebubekirbastama.com.tr/EBSWebpConvert.html', emoji: '🧊', keywords: ['webp', 'image'] },
-      { name: 'Sitemap XML to Text', url: 'https://www.ebubekirbastama.com.tr/ebsxmltotext.html', emoji: '🗺️', keywords: ['xml', 'sitemap', 'text'] },
-      { name: 'Görsel Boyut Küçültme', url: 'https://www.ebubekirbastama.com.tr/ebsultragorselboyutdusurme.html', emoji: '📉', keywords: ['gorsel', 'boyut'] }
+      {
+        name: 'URL ve Sitemap XML Oluşturucu',
+        url: 'https://ebubekirbastama.com.tr/url-studio/index.html',
+        emoji: '🔗',
+        keywords: ['ebs', 'url studio', 'url', 'xml', 'sitemap', 'rss', 'seo', 'link', 'url çıkarıcı', 'link çıkarıcı', 'xml oluşturucu', 'sitemap oluşturucu', 'url to xml', 'txt to xml', 'csv to xml', 'excel to xml', 'word to xml', 'xlsx', 'xls', 'docx', 'csv', 'txt', 'toplu url dönüştürme', 'dosyadan link çıkarma', 'tekrarlanan linkleri temizleme', 'url extractor', 'xml generator', 'sitemap generator'],
+        featured: true,
+        horizontal: true,
+        description: 'TXT, CSV, Excel, Word, HTML ve XML dosyalarından bağlantıları çıkarın, düzenleyin ve Sitemap XML veya RSS formatında dışa aktarın.'
+      },
+      { name: 'Görselden Vektöre Dönüştürücü', url: 'https://ebubekirbastama.com.tr/GoldenTrace-Pro', emoji: '🖼️', keywords: ['resim', 'vektör', 'svg', 'dönüştürme'] },
+      { name: 'Görsel Format Dönüştürücü', url: 'https://ebubekirbastama.com.tr/gorsel-donusturucu', emoji: '🖼️', keywords: ['resim', 'png', 'format', 'görsel'] },
+      { name: 'ASCII Sanat Oluşturucu', url: 'asciiartolusturucu.html', emoji: '🎨', keywords: ['ascii', 'art'] },
+      { name: 'OpenAI Metin Dönüştürücü', url: 'rich_text_to.html', emoji: '✍️', keywords: ['text', 'openai', 'metin'] },
+      { name: 'Görsel Renklerini Ters Çevirme', url: 'tersresimdonusturucu.html', emoji: '🌗', keywords: ['resim', 'renk', 'negatif'] },
+      { name: "PDF'den Görsele Dönüştürücü", url: 'ebspdftoimage.html', emoji: '📄', keywords: ['pdf', 'image', 'resim'] },
+      { name: 'TXT Dosyası Birleştirici', url: 'ebstxtbirlestirici.html', emoji: '📄', keywords: ['txt', 'merge', 'birleştirme'] },
+      { name: 'Toplu Bağlantı Düzenleyici', url: 'ebsotolinkolusturucu.html', emoji: '🔗', keywords: ['link', 'birleştir', 'birleştirici'] },
+      { name: "CSV'den Excel'e Dönüştürücü", url: 'ebscsvtoexcel.html', emoji: '📑', keywords: ['csv', 'excel'] },
+      { name: 'WebP Görsel Dönüştürücü', url: 'https://www.ebubekirbastama.com.tr/EBSWebpConvert.html', emoji: '🧊', keywords: ['webp', 'image', 'görsel'] },
+      { name: "Sitemap XML'den Metne Dönüştürücü", url: 'https://www.ebubekirbastama.com.tr/ebsxmltotext.html', emoji: '🗺️', keywords: ['xml', 'sitemap', 'text'] },
+      { name: 'Görsel Sıkıştırma', url: 'https://www.ebubekirbastama.com.tr/ebsultragorselboyutdusurme.html', emoji: '📉', keywords: ['görsel', 'boyut', 'sıkıştırma'] }
     ]
   },
+
   {
     key: 'multimedyagorsel',
-    title: 'Multimedya Görsel Araçları',
+    title: 'Fotoğraf ve Grafik Tasarım',
     icon: '🖼️',
-    description: 'Görsel işleme araçları tek alanda.',
-    tools:[
-      { name: 'EBS Studio 2026 – Profesyonel Haber Görseli Tasarım Editörü', url: 'https://ebubekirbastama.com.tr/haber-tasarim-studio/index.html', emoji: '📰', keywords: [ 'ebs studio 2026', 'ebubekir bastama', 'haber tasarım', 'haber görseli', 'haber şablonları', 'manşet oluşturucu', 'son dakika', 'gazetecilik', 'fotoğraf düzenleme', 'kolaj', 'canva alternatifi', 'sosyal medya tasarımı', 'reels', 'youtube thumbnail', 'logo', 'png', 'jpg', 'webp', 'webm', 'responsive', 'ücretsiz haber editörü' ], featured: true, horizontal: true, description: '84 özgün ve modern haber şablonuyla profesyonel haber görselleri, son dakika grafikleri, manşetler, röportaj kapakları ve sosyal medya tasarımları oluşturun. Fotoğraf, logo, metin, animasyon ve kurumsal renk düzenleme özellikleriyle 16:9, 9:16, 1:1 ve 4:5 formatlarında içerik hazırlayın. PNG, JPG, WebP ve desteklenen tarayıcılarda WebM olarak dışa aktarın.' },
-       { name: 'EBS Görsel Düzenleyici', url: 'https://ebubekirbastama.com.tr/EBS-Gorsel-Duzenleyici/', emoji: '✂️', keywords: ['görsel', 'resim', 'düzenleyici', 'editör', 'manşet', 'webp', 'seo'] },
-       { name: 'EBS Instagram Studio Pro', url: 'instagram_gorsel_video_tasarim_araci.html', emoji: '📱', keywords: ['instagram', 'post', 'gönderi', 'sosyal medya', 'tasarım', 'görsel', 'logo', 'png', 'mp4', 'video', 'müzik', 'render'] },
-       { name: 'Online Görsel Bölme Aracı', url: 'https://ebubekirbastama.com.tr/ebs-gorsel-bolme-araci.html', emoji: '✂️', keywords: [ 'görsel bölme', 'fotoğraf kesme', 'resim kesme', 'image splitter', 'crop', 'png', 'zip', 'ızgara', 'manuel kesim', 'otomatik bölme' ] },
-       { name: 'EXIF Metadata Düzenleyici', url: 'https://www.ebubekirbastama.com.tr/tools/exif-editor/', emoji: '📸', keywords: [ 'exif', 'metadata', 'editor', 'jpeg', 'jpg', 'png', 'webp', 'tiff', 'heic', 'gps', 'iptc', 'xmp', 'copyright', 'artist', 'fotoğraf', 'resim', 'metadata düzenleme', 'exif temizleme' ] },
-       { name: 'Yüz Bulanıklaştırma Aracı', url: 'https://ebubekirbastama.com.tr/yuzgizleme/', emoji: '🙈', keywords: [ 'yüz bulanıklaştırma', 'face blur', 'fotoğraf sansürleme', 'fotoğraf gizleme', 'yüz gizleme', 'blur face', 'privacy', 'kvkk', 'resim düzenleme', 'fotoğraf editörü', 'ai yüz tespiti', 'otomatik yüz bulanıklaştırma', 'online yüz gizleme', 'ücretsiz yüz bulanıklaştırma', 'photo blur', 'image editor' ], featured: true, horizontal: true, description: 'Fotoğraflardaki yüzleri yapay zeka ile otomatik tespit edip tarayıcıda güvenli şekilde bulanıklaştırın. Görselleriniz cihazınızdan dışarı çıkmaz.' },
-       { name: 'EBS ProLight Studio ColorLab', url: 'https://ebubekirbastama.com.tr/EBS-ProLight-Studio-ColorLab/', emoji: '🌈', keywords: [ 'fotoğraf düzenleme', 'fotoğraf editörü', 'renk düzenleme', 'color lab', 'lightroom', 'hsl', 'lut', 'color grading', 'rgb curve', 'beyaz dengesi', 'renk değiştirme', 'gamut', 'soft proof', 'sRGB', 'Display P3', 'Adobe RGB' ], featured: true, horizontal: true, description: 'Fotoğrafları tarayıcıda HSL, LUT, RGB eğrileri, Color Grading, renk maskeleri ve profesyonel renk araçlarıyla düzenleyin.' },
-       { name: 'Resimden Eskiz Çıkarma', url: 'eskiz.html', emoji: '✏️', keywords: ['eskiz', 'karakalem', 'çizim', 'fotoğraf', 'sketch'], featured: true, description: 'Fotoğrafları profesyonel karakalem eskiz efektine dönüştür.' },
-       { name: 'Köşe Yazısı Tasarım Editörü', url: 'kose-yazisi-tasarim-editoru-haber-basligi-olusturucu.html', emoji: '📰', keywords: ['köşe yazısı', 'haber', 'başlık', 'tasarım', 'editör'] },
-       { name: 'EBS HABER v4.5', url: 'https://ebubekirbastama.com.tr/ebs-haber-tasarim-araci.html', emoji: '🎨', keywords: ['pastel', 'çizim', 'sketch', 'resim efekti', 'fotoğraf düzenleme', 'kuru boya', 'illüstrasyon'], featured: true, description: 'Görsellerinizi tarayıcı üzerinde gelişmiş piksel işleme teknolojisiyle profesyonel pastel, kuru boya ve illüstrasyon efektine dönüştürün.' },
-       { name: 'EBS HABER v5.0', url: 'ebs-haber-resim-olusturucu/ebs-haber-tasarim-araci.html', emoji: '🎨', keywords: ['pastel', 'çizim', 'sketch', 'resim efekti', 'fotoğraf düzenleme', 'kuru boya', 'illüstrasyon'], featured: true, description: 'Görsellerinizi tarayıcı üzerinde gelişmiş piksel işleme teknolojisiyle profesyonel pastel, kuru boya ve illüstrasyon efektine dönüştürün.' },
-       { name: 'Pastel Çizim Efekti', url: 'ebubekirbastama-pastel-studio.html', emoji: '🎨', keywords: ['pastel', 'çizim', 'sketch', 'resim efekti', 'fotoğraf düzenleme'], featured: true, description: 'Fotoğrafları pastel çizim / illüstrasyon efektine dönüştür.' },
-       { name: 'EBS News Studio Pro', url: 'ebs-news-studio-pro.html', emoji: '📺', keywords: ['haber', 'alt bant', 'manset', 'tv', 'ebs', 'studio'], featured: true, horizontal: true, description: 'Profesyonel TV alt bantları ve haber görselleri oluşturun.' },
-       { name: 'Instagram Grid Oluşturucu', url: 'https://www.ebubekirbastama.com.tr/instagram-grid-olusturucu.html', emoji: '🟪', keywords: ['instagram', 'grid', 'kolaj'] },
-       { name: 'Kesişime Göre Resim Birleştir', url: 'feather-blend-images.html', emoji: '🧩', keywords: ['resim', 'merge'] },
-       { name: 'Vektör Analyzer Oluşturucu', url: 'ebs-vektor-analyzer-olusturucu.html', emoji: '📐', keywords: ['vektor'] },
-       { name: 'Profesyonel Resim Düzenleyici', url: 'ebsrenkanalizindirmeotomasyonu/index.html', emoji: '🎨', keywords: ['editor', 'resim'] },
-       { name: 'Kolaj Oluşturucu', url: 'ebskolajolusturucu.html', emoji: '🖼️', keywords: ['kolaj'] },
-       { name: 'Random Kolaj Oluşturucu', url: 'ebsrandomkolajolusturucu.html', emoji: '🎲', keywords: ['kolaj', 'random'] },
-       { name: 'SVG Parçala & Tek Dosya', url: 'svg-parcala-tek-dosya.html', emoji: '✂️', keywords: ['svg'] },
-       { name: 'Resim Parçala & Renk Analiz', url: 'resim-parcala-renk-analiz.html', emoji: '🧠', keywords: ['resim', 'analiz'] },
-       { name: 'PDF Sayfalarını Resme Dönüştür', url: 'EBSpdftoimage/index.html', emoji: '📄', keywords: ['pdf', 'zip'] },
-       { name: 'PDF Flipbook Oluşturucu', url: 'EBSFlipbook/index.html', emoji: '📚', keywords: ['pdf', 'flipbook'] },
-       { name: 'WebP Toplu Dönüştürücü', url: 'ebsallwep.html', emoji: '🗂️', keywords: ['webp', 'toplu'] },
-       { name: 'Filigran Aracı Ultimate', url: 'filigran_araci_ultimate_ebubekirbastama.html', emoji: '💧', keywords: ['filigran'] },
-       { name: 'Photoshop Aracı', url: 'ebsphotoshop.html', emoji: '🪄', keywords: ['photoshop'] },
-       { name: 'Görüntü Yeniden Boyutlandırma', url: 'ebsimageresize.html', emoji: '📐', keywords: ['resize', 'image'] },
-       { name: 'Resim Görüntüleyici', url: 'image-goruntuleyici.html', emoji: '🖼️', keywords: ['image'] },
-       { name: 'Manşet Oluşturucu', url: 'ebsmansetolusturici.html', emoji: '📰', keywords: ['manset'] },
-       { name: 'Image OCR', url: 'ebsocr.html', emoji: '🔎', keywords: ['ocr'] },
-       { name: 'Resim Eşleştirme', url: 'ebstemplatematching.html', emoji: '🧷', keywords: ['template', 'matching'] },
-       { name: 'Resim Karşılaştırma', url: 'ebsssim.html', emoji: '📸', keywords: ['ssim', 'karsilastirma'] },
-       { name: 'Responsive Img Oluşturucu', url: 'ebsrspnimg.html', emoji: '📱', keywords: ['responsive', 'img'] },
-       { name: 'PDF Görüntüleyici', url: 'ebspdfgoruntuleyici.html', emoji: '📘', keywords: ['pdf'] },
-       { name: 'PDF Görüntüleyici (Profesyonel)', url: 'ebspdftotextpro.html', emoji: '📗', keywords: ['pdf', 'pro'] },
-       { name: 'PDF Okuyucu', url: 'EBSPDFOkuyucu.html', emoji: '📑', keywords: ['pdf', 'okuyucu'] },
-    ]
-  },
-  {
-   key: 'multimedyavideo',
-   title: 'Video & Ses Araçları',
-   icon: '🎬',
-   description: 'Video ve ses düzenleme, temizleme, dönüştürme ve multimedya işleme araçları.',
+    description: 'Fotoğraf düzenleme, haber görseli, grafik tasarım ve görsel işleme araçları.',
     tools: [
-      { name: 'EBS Video Birleştirici Studio – Online Video Birleştirme', url: 'https://ebubekirbastama.com.tr/video-birlestirici/', emoji: '🎬', keywords: [ 'video birleştirme', 'video birleştirici', 'online video birleştirici', 'mp4 birleştirme', 'video kesme', 'video render', '4k', 'full hd', 'dikey video', 'yatay video', '9:16', '16:9', 'ffmpeg', 'webassembly', 'pwa', 'video merger' ], featured: true, horizontal: true, description: 'Videolarınızı sıralayın, kesin ve tek bir MP4 dosyasında birleştirin. HD, Full HD ve 4K render, dikey ve yatay video desteği, ses ayarları, zaman çizelgesi ve PWA masaüstü kurulumu. Videolarınızı sunucuya yüklemeden doğrudan tarayıcınızda işleyin.' },
-      { name: 'EBS Shorts Studio – Online Video Bölme ve Reels Oluşturucu', url: 'https://ebubekirbastama.com.tr/shorts-studio.html', emoji: '🎬', keywords: [ 'ebs shorts studio', 'shorts studio', 'youtube shorts', 'instagram reels', 'tiktok', 'video bölme', 'video kesme', 'otomatik video kesme', 'kısa video oluşturma', 'yapay zeka video kesme', 'ai video editor', 'haber videosu', 'röportaj videosu', 'basın açıklaması', 'milletvekili konuşması', 'srt', 'vtt', 'deşifre', 'transkript', 'json', 'zaman kodu', 'dikey video', '9:16', '1080x1920', 'mp4', 'ffmpeg', 'webassembly', 'toplu video kesme', 'zip indirme', 'shorts maker', 'reels maker', 'online video editor', 'ücretsiz video kesme' ], featured: true, horizontal: true, description: 'Uzun röportajları, basın açıklamalarını, milletvekili konuşmalarını ve haber videolarını YouTube Shorts, Instagram Reels ve TikTok için kısa videolara dönüştürün. SRT/VTT deşifre desteği, yapay zekâ destekli JSON kesim planı, video ön izleme, manuel zaman kodu düzenleme, 9:16 Full HD (1080 × 1920) MP4 render ve toplu ZIP indirme özelliklerini kullanın. API anahtarı gerektirmeden, videolarınızı sunucuya yüklemeden doğrudan tarayıcınızda işleyin.' },
-      { name: 'EBS Media Studio V2 – Profesyonel Video & Ses Kesici', url: 'https://ebubekirbastama.com.tr/Ebubekir-Bastama-Media-Studio-V2/', emoji: '🎬', keywords: [ 'ebs media studio', 'ebubekir bastama', 'media studio v2', 'video oynatıcı', 'ses oynatıcı', 'video görüntüleyici', 'ses görüntüleyici', 'milisaniye video kesme', 'hassas video kesme', 'video kırpma', 'ses kesme', 'online video kesici', 'ücretsiz video kesici', 'canva tarzı video editör', 'timeline', 'waveform', 'zaman çizelgesi', 'hızlı video kesme', 'video dönüştürme', 'ses dönüştürme', 'mp4', 'mkv', 'avi', 'mov', 'webm', 'mp3', 'wav', 'flac', 'aac', 'ffmpeg', 'webassembly', 'pwa', 'progressive web app', 'responsive', 'offline', 'video trimmer', 'audio cutter', 'media player', 'video editor', 'multimedia', 'tools' ], featured: true, horizontal: true, description: 'Video ve ses dosyalarınızı profesyonel medya oynatıcısıyla görüntüleyin. Milisaniye cinsinden başlangıç ve bitiş noktalarını belirleyin, Canva tarzı zaman çizelgesiyle istediğiniz bölümü kesin ve indirin. FFmpeg WebAssembly, hızlı kesim, format dönüştürme, ses dalga formu, modern Metro UI, responsive tasarım ve PWA desteği sunar. Medya dosyalarınız sunucuya yüklenmeden doğrudan cihazınızda işlenir.' },
-      { name: 'EBS AI Studio PWA – Video & Ses İşleme', url: 'https://ebubekirbastama.com.tr/EBS_AI_Studio_PWA/', emoji: '🤖', keywords: [ 'ebs ai studio', 'ai studio', 'yapay zeka', 'video stüdyosu', 'ses işleme', 'video düzenleme', 'ses temizleme', 'gürültü giderme', 'video dönüştürme', 'ffmpeg', 'pwa', 'multimedya', 'video', 'audio' ], featured: true, horizontal: true, description: 'Video düzenleme, ses işleme, ses temizleme ve multimedya araçlarını tek platformda sunan EBS AI Studio.' },
-      { name: 'EBS Profesyonel Reels Studio', url: 'https://ebubekirbastama.com.tr/ebs_prof_reals_studio_clear/', emoji: '🎞️', keywords: [ 'reels studio', 'ebs reels studio', 'profesyonel reels', 'reels oluşturucu', 'reels yapma', 'haber videosu oluşturma', 'son dakika video', 'haber tasarımı', 'haber şablonları', 'hazır video şablonları', 'milletvekili konuşması', 'röportaj videosu', 'magazin videosu', 'instagram reels', 'instagram gönderi', 'youtube shorts', 'youtube video', 'facebook reels', 'facebook video', 'twitter video', 'x video', 'tiktok video', 'dikey video', 'yatay video', 'kare video', 'video editör', 'online video hazırlama', 'video tasarım', 'video katmanları', 'animasyon', 'logo ekleme', 'metin ekleme', 'video çerçevesi', 'json tema', 'png çerçeve', 'mp4 video oluşturma', 'webm video', 'sosyal medya içerik üretimi', 'reels editor', 'shorts maker', 'video templates', 'social media video', 'tools' ], featured: true, horizontal: true, description: 'Instagram Reels, YouTube Shorts, TikTok, Facebook ve X için profesyonel haber, son dakika, milletvekili konuşması, röportaj ve sosyal medya videoları hazırlayın. Hazır taslaklar, 175+ tasarım öğesi, katman düzenleme, logo, metin, video ve müzik desteğiyle içerik oluşturun. JSON temaları içe aktarın; MP4, WebM veya PNG olarak dışa aktarın.' },
-      { name: 'EBS Reels Studio', url: 'https://ebubekirbastama.com.tr/ebs_prof_reals_studio/', emoji: '🎞️', keywords: [ 'reels studio', 'ebs reels studio', 'profesyonel reels', 'reels oluşturucu', 'reels yapma', 'haber videosu oluşturma', 'son dakika video', 'haber tasarımı', 'haber şablonları', 'hazır video şablonları', 'milletvekili konuşması', 'röportaj videosu', 'magazin videosu', 'instagram reels', 'instagram gönderi', 'youtube shorts', 'youtube video', 'facebook reels', 'facebook video', 'twitter video', 'x video', 'tiktok video', 'dikey video', 'yatay video', 'kare video', 'video editör', 'online video hazırlama', 'video tasarım', 'video katmanları', 'animasyon', 'logo ekleme', 'metin ekleme', 'video çerçevesi', 'json tema', 'png çerçeve', 'mp4 video oluşturma', 'webm video', 'sosyal medya içerik üretimi', 'reels editor', 'shorts maker', 'video templates', 'social media video', 'tools' ], featured: true, horizontal: true, description: 'Instagram Reels, YouTube Shorts, TikTok, Facebook ve X için profesyonel haber, son dakika, milletvekili konuşması, röportaj ve sosyal medya videoları hazırlayın. Hazır taslaklar, 175+ tasarım öğesi, katman düzenleme, logo, metin, video ve müzik desteğiyle içerik oluşturun. JSON temaları içe aktarın; MP4, WebM veya PNG olarak dışa aktarın.' },
-      { name: 'Ses Temizleyici Stüdyo', url: 'https://ebubekirbastama.com.tr/ses_temizleyici.html', emoji: '🎙️', keywords: [ 'ses temizleme', 'ses temizleyici', 'gürültü temizleme', 'gürültü giderme', 'arka plan gürültüsü', 'dip ses temizleme', 'cızırtı temizleme', 'hışırtı temizleme', 'ses netleştirme', 'video ses temizleme', 'audio noise reduction', 'noise remover', 'ses düzenleme', 'mp3 temizleme', 'wav temizleme', 'mp4 ses temizleme', 'podcast ses temizleme', 'röportaj ses temizleme', 'ffmpeg', 'audio', 'tools' ], featured: true, horizontal: true, description: 'Video ve ses dosyalarındaki arka plan gürültüsü, dip ses, hışırtı ve cızırtıyı tarayıcı üzerinden analiz edip temizleyin. MP4, MOV, WAV, MP3 ve M4A dosyalarını destekler.' },
-      { name: 'Video Render Stüdyosu Pro', url: 'ebs-render-studio-pro.html', emoji: '🎬', keywords: ['video', 'render', 'mp4', 'logo', 'editor', 'reels', 'shorts', 'tiktok', 'ai', 'background', 'ses', 'fade'] },
-      { name: 'Vidagrade GPU Video Renk & Ses Stüdyosu', url: 'https://ebubekirbastama.com.tr/vidagrade-gpu/', emoji: '🎬', keywords: [ 'vidagrade', 'video editör', 'gpu', 'renk düzenleme', 'color grading', 'ses düzenleme', 'webgl', 'histogram', '4k', '8k', 'mp4', 'mov', 'webm' ] },
-      { name: 'EBS Blur Studio Pro (AI)', url: 'https://ebubekirbastama.com.tr/video-blur-studio.html', emoji: '🎭', keywords: [ 'video blur', 'yüz bulanıklaştırma', 'ai face blur', 'face tracking', 'video sansür', 'plaka sansürleme', 'gizlilik', 'ffmpeg', 'mp4', 'video editor', 'video düzenleyici', 'ses yükseltme', 'ses düzenleme', 'video ses', 'blur studio', 'otomatik yüz takibi', 'manuel blur', 'kvkk', 'gdpr' ] },
-      { name: 'Milisaniye Hassasiyetli Video Bölüm Kesme ve Silme Stüdyosu', url: 'https://ebubekirbastama.com.tr/ebs-milisaniye-video-kesme-araci-duzeltilmis/video-kesme-araci.html', emoji: '⏱️', keywords: [ 'milisaniye video kesme', 'hassas video kesme', 'video bölüm silme', 'videodan bölüm çıkarma', 'istenmeyen video bölümünü silme', 'saniyelik video kesme', 'video zaman aralığı silme', 'video kırpma', 'video trim', 'frame hassasiyetli video kesme', 'online video kesme', 'ücretsiz video kesme', 'tarayıcıda video düzenleme', 'video klip oluşturma', 'çoklu video kesme', 'mp4 kesme', 'webm kesme', 'video editör', 'video cutter', 'video trimmer', 'remove video segment', 'cut video online', 'ffmpeg', 'webassembly', 'klavye kısayolu', 'multimedia', 'tools' ], featured: true, description: 'Videonun başlangıç ve bitiş zamanını saniye ile milisaniye hassasiyetinde belirleyin; istediğiniz bölümü ayrı klip olarak indirin veya istenmeyen zaman aralıklarını videodan çıkarın.' },
-      { name: 'Profesyonel Video Renk Düzenleme ve Efekt Aracı', url: 'https://ebubekirbastama.com.tr/ebs_video_sestemzileme/video_renk_araci.html', emoji: '🎨', keywords: [ 'video', 'video renk düzenleme', 'video color editor', 'video efekt', 'video filtre', 'brightness', 'contrast', 'saturation', 'hue', 'blur', 'vignette', 'grain', 'sharpen', 'video sharpen', 'video stabilize', 'video sabitleme', 'video renk değiştirme', 'chroma replace', 'green screen', 'video editör', 'video editor', 'video enhancement', 'video enhancement tool', '4k video', '8k video', 'webm', 'mp4', 'ffmpeg', 'canvas', 'video processing', 'multimedia', 'tools' ] },
-      { name: 'Haber Özetleyici', url: 'https://ebubekirbastama.com.tr/haber-ozetleyici.html', emoji: '📰', keywords: ['haber', 'özet', 'özetleme', 'sesli okuma', 'text to speech', 'tts', 'metin seslendirme', 'okuyucu'], featured: true, description: 'Haber metnini yapıştırın, otomatik özetlesin ve isterseniz sesli olarak dinleyin.' },
-      { name: 'Canlı Mikrofon Temizleme ve Podcast Stüdyosu', url: 'https://www.ebubekirbastama.com.tr/podcast-studio.html', emoji: '🎙️', keywords: [ 'canlı mikrofon temizleme', 'podcast', 'röportaj', 'ses temizleme', 'gürültü azaltma', 'nefes sesi', 'altyazı', 'transkript', 'speech to text', 'haber röportajı', 'mikrofon filtreleme', 'canlı altyazı' ] },
-      { name: 'Video Ses Gürültüsü Temizleme', url: 'https://ebubekirbastama.com.tr/ebs_dip_ses_temizleme/video-ses-temizleme-mikser-waveform.html', emoji: '🎚️', keywords: [ 'video', 'ses', 'gürültü', 'dip ses', 'cızırtı', 'tıslama', 'sss', 'audio', 'noise', 'temizleme', 'mikser', 'waveform', 'ses düzenleme', 'video edit', 'tools' ] },
-      { name: 'Video Blur ve Ses Yükseltme Aracı', url: 'https://ebubekirbastama.com.tr/video-ses-yukseltici-ve-blur-editor.html', emoji: '🎬', keywords: [ 'video', 'blur', 'sansür', 'yüz bulanıklaştırma', 'ses yükseltme', 'video editör', '4k', '8k', 'video düzenleme', 'face blur', 'audio boost', 'tools' ] },
-      { name: 'Videodan Sesi Yazıya Çevirme', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/ebsvideototext.html', emoji: '📝', keywords: ['video', 'ses', 'yazı', 'metin', 'transkript', 'tools'] },
-      { name: 'Video Format Dönüştürücü', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/ebsconverter.html', emoji: '🎬', keywords: ['video', 'format', 'dönüştürücü', 'converter', 'mp4', 'avi'] },
-      { name: 'Dikey Yatay Video Dönüştürücü', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/dikey_yatay.html', emoji: '📱', keywords: ['video', 'kesme', 'dikey', 'yatay', 'format'] },
-      { name: 'EBS Video Kesme Aracı', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/ebsvidoekesme.html', emoji: '✂️', keywords: ['video', 'kesme', 'trim', 'editor'] },
-      { name: 'EBS Video Kesici', url: 'https://ebubekirbastama.com.tr/ebsvideokesici/', emoji: '✂️', keywords: ['video', 'kesici', 'kesme', 'trim', 'editor'] },
-      { name: 'EBS Video & Ses Düzenleyici', url: 'ebs-video-ses-duzenleyici.html', emoji: '🎬', keywords: ['video', 'ses', 'duzenleyici', 'kesme', 'trim', 'editor'] },    
-      { name: 'Metin Seslendirme Aracı', url: 'https://ebubekirbastama.com.tr/metin-seslendirme-araci.html', emoji: '🗣️', keywords: ['metin', 'seslendirme', 'text to speech', 'tts', 'kadın sesi', 'erkek sesi', 'yazı takip', 'sesli okuma'] },
-      { name: 'Youtube Videodan Ses Çıkarma', url: 'EBSYoutubeCanlıYayin.html', emoji: '🎤', keywords: ['youtube', 'ses'] },
-      { name: 'Videodan Resim Çıkartıcı', url: 'videodanresimcikarma.html', emoji: '🎥', keywords: ['video', 'resim'] },
-      { name: 'Videodan 4K Resim Çıkartıcı', url: 'ebsvideo_face_4k_zip_preview.html', emoji: '🌟', keywords: ['4k', 'video'] }
+      {
+        name: 'Haber Tasarım Stüdyosu 2026',
+        url: 'https://ebubekirbastama.com.tr/haber-tasarim-studio/index.html',
+        emoji: '📰',
+        keywords: ['ebs studio 2026', 'haber tasarım', 'haber görseli', 'haber şablonları', 'manşet oluşturucu', 'son dakika', 'gazetecilik', 'fotoğraf düzenleme', 'kolaj', 'canva alternatifi', 'sosyal medya tasarımı', 'reels', 'youtube thumbnail', 'logo', 'png', 'jpg', 'webp', 'webm', 'responsive', 'ücretsiz haber editörü'],
+        featured: true,
+        horizontal: true,
+        description: '84 farklı haber şablonuyla profesyonel haber görselleri, manşetler, son dakika grafikleri ve sosyal medya tasarımları oluşturun.'
+      },
+      { name: 'Görsel Düzenleyici', url: 'https://ebubekirbastama.com.tr/EBS-Gorsel-Duzenleyici/', emoji: '✂️', keywords: ['görsel', 'resim', 'düzenleyici', 'editör', 'manşet', 'webp', 'seo'] },
+      { name: 'Instagram Tasarım Stüdyosu', url: 'instagram_gorsel_video_tasarim_araci.html', emoji: '📱', keywords: ['instagram', 'post', 'gönderi', 'sosyal medya', 'tasarım', 'görsel', 'logo', 'png', 'mp4', 'video', 'müzik', 'render'] },
+      { name: 'Görsel Bölme ve Kesme', url: 'https://ebubekirbastama.com.tr/ebs-gorsel-bolme-araci.html', emoji: '✂️', keywords: ['görsel bölme', 'fotoğraf kesme', 'resim kesme', 'image splitter', 'crop', 'png', 'zip', 'ızgara', 'manuel kesim', 'otomatik bölme'] },
+      { name: 'Fotoğraf Metadata Düzenleyici (EXIF)', url: 'https://www.ebubekirbastama.com.tr/tools/exif-editor/', emoji: '📸', keywords: ['exif', 'metadata', 'editor', 'jpeg', 'jpg', 'png', 'webp', 'tiff', 'heic', 'gps', 'iptc', 'xmp', 'copyright', 'artist', 'fotoğraf', 'resim', 'metadata düzenleme', 'exif temizleme'] },
+      {
+        name: 'Otomatik Yüz Bulanıklaştırma',
+        url: 'https://ebubekirbastama.com.tr/yuzgizleme/',
+        emoji: '🙈',
+        keywords: ['yüz bulanıklaştırma', 'face blur', 'fotoğraf sansürleme', 'fotoğraf gizleme', 'yüz gizleme', 'privacy', 'kvkk', 'resim düzenleme', 'fotoğraf editörü', 'ai yüz tespiti', 'otomatik yüz bulanıklaştırma', 'photo blur', 'image editor'],
+        featured: true,
+        horizontal: true,
+        description: 'Fotoğraflardaki yüzleri otomatik olarak tespit edin ve bulanıklaştırın.'
+      },
+      {
+        name: 'Profesyonel Fotoğraf Renk Editörü',
+        url: 'https://ebubekirbastama.com.tr/EBS-ProLight-Studio-ColorLab/',
+        emoji: '🌈',
+        keywords: ['fotoğraf düzenleme', 'fotoğraf editörü', 'renk düzenleme', 'color lab', 'lightroom', 'hsl', 'lut', 'color grading', 'rgb curve', 'beyaz dengesi', 'renk değiştirme', 'gamut', 'soft proof', 'sRGB', 'Display P3', 'Adobe RGB'],
+        featured: true,
+        horizontal: true,
+        description: 'HSL, LUT, RGB eğrileri, renk maskeleri ve Color Grading araçlarıyla fotoğraf renklerini düzenleyin.'
+      },
+      { name: 'Fotoğraftan Karakalem Oluşturucu', url: 'eskiz.html', emoji: '✏️', keywords: ['eskiz', 'karakalem', 'çizim', 'fotoğraf', 'sketch'], featured: true, description: 'Fotoğrafları karakalem çizim efektine dönüştürün.' },
+      { name: 'Köşe Yazısı Görsel Tasarımı', url: 'kose-yazisi-tasarim-editoru-haber-basligi-olusturucu.html', emoji: '📰', keywords: ['köşe yazısı', 'haber', 'başlık', 'tasarım', 'editör'] },
+      { name: 'Fotoğraf Efektleri v4.5', url: 'https://ebubekirbastama.com.tr/ebs-haber-tasarim-araci.html', emoji: '🎨', keywords: ['ebs haber v4.5', 'pastel', 'çizim', 'sketch', 'resim efekti', 'fotoğraf düzenleme', 'kuru boya', 'illüstrasyon'], featured: true, description: 'Fotoğraflara pastel, kuru boya ve illüstrasyon efektleri uygulayın.' },
+      { name: 'Fotoğraf Efektleri v5.0', url: 'ebs-haber-resim-olusturucu/ebs-haber-tasarim-araci.html', emoji: '🎨', keywords: ['ebs haber v5.0', 'pastel', 'çizim', 'sketch', 'resim efekti', 'fotoğraf düzenleme', 'kuru boya', 'illüstrasyon'], featured: true, description: 'Gelişmiş piksel işleme araçlarıyla fotoğraf efektleri oluşturun.' },
+      { name: 'Fotoğraftan Pastel Çizim', url: 'ebubekirbastama-pastel-studio.html', emoji: '🎨', keywords: ['pastel', 'çizim', 'sketch', 'resim efekti', 'fotoğraf düzenleme'], featured: true, description: 'Fotoğrafları pastel çizim ve illüstrasyon efektine dönüştürün.' },
+      { name: 'TV Haber Grafikleri ve Alt Bant', url: 'ebs-news-studio-pro.html', emoji: '📺', keywords: ['haber', 'alt bant', 'manşet', 'tv', 'ebs', 'studio'], featured: true, horizontal: true, description: 'Profesyonel televizyon haber grafikleri ve alt bantları oluşturun.' },
+      { name: 'Instagram Izgara Oluşturucu', url: 'https://www.ebubekirbastama.com.tr/instagram-grid-olusturucu.html', emoji: '🟪', keywords: ['instagram', 'grid', 'kolaj', 'ızgara'] },
+      { name: 'Yumuşak Geçişli Görsel Birleştirici', url: 'feather-blend-images.html', emoji: '🧩', keywords: ['resim', 'merge', 'birleştirme', 'feather blend'] },
+      { name: 'Vektör Analiz Aracı', url: 'ebs-vektor-analyzer-olusturucu.html', emoji: '📐', keywords: ['vektör', 'analiz', 'svg'] },
+      { name: 'Profesyonel Görsel Düzenleyici', url: 'ebsrenkanalizindirmeotomasyonu/index.html', emoji: '🎨', keywords: ['editor', 'resim', 'renk'] },
+      { name: 'Kolaj Oluşturucu', url: 'ebskolajolusturucu.html', emoji: '🖼️', keywords: ['kolaj', 'fotoğraf'] },
+      { name: 'Rastgele Kolaj Oluşturucu', url: 'ebsrandomkolajolusturucu.html', emoji: '🎲', keywords: ['kolaj', 'random'] },
+      { name: 'SVG Bölme ve Birleştirme', url: 'svg-parcala-tek-dosya.html', emoji: '✂️', keywords: ['svg', 'parçalama', 'birleştirme'] },
+      { name: 'Görsel Bölme ve Renk Analizi', url: 'resim-parcala-renk-analiz.html', emoji: '🧠', keywords: ['resim', 'analiz', 'renk'] },
+      { name: 'PDF Sayfalarını Görsele Dönüştürme', url: 'EBSpdftoimage/index.html', emoji: '📄', keywords: ['pdf', 'zip', 'görsel'] },
+      { name: 'PDF Flipbook Oluşturucu', url: 'EBSFlipbook/index.html', emoji: '📚', keywords: ['pdf', 'flipbook', 'kitap'] },
+      { name: 'Toplu WebP Dönüştürücü', url: 'ebsallwep.html', emoji: '🗂️', keywords: ['webp', 'toplu', 'dönüştürme'] },
+      { name: 'Profesyonel Filigran Editörü', url: 'filigran_araci_ultimate_ebubekirbastama.html', emoji: '💧', keywords: ['filigran', 'watermark', 'logo'] },
+      { name: 'Gelişmiş Fotoğraf Editörü', url: 'ebsphotoshop.html', emoji: '🪄', keywords: ['photoshop', 'fotoğraf', 'editör'] },
+      { name: 'Görsel Yeniden Boyutlandırma', url: 'ebsimageresize.html', emoji: '📐', keywords: ['resize', 'image', 'boyutlandırma'] },
+      { name: 'Görsel Görüntüleyici', url: 'image-goruntuleyici.html', emoji: '🖼️', keywords: ['image', 'resim', 'görüntüleyici'] },
+      { name: 'Manşet Görseli Oluşturucu', url: 'ebsmansetolusturici.html', emoji: '📰', keywords: ['manşet', 'haber', 'görsel'] },
+      { name: 'Görselden Metin Çıkarma (OCR)', url: 'ebsocr.html', emoji: '🔎', keywords: ['ocr', 'metin', 'resimden yazı'] },
+      { name: 'Görsel Eşleştirme', url: 'ebstemplatematching.html', emoji: '🧷', keywords: ['template', 'matching', 'eşleştirme'] },
+      { name: 'Görsel Karşılaştırma (SSIM)', url: 'ebsssim.html', emoji: '📸', keywords: ['ssim', 'karşılaştırma'] },
+      { name: 'Mobil Uyumlu Görsel Oluşturucu', url: 'ebsrspnimg.html', emoji: '📱', keywords: ['responsive', 'img', 'mobil'] },
+      { name: 'PDF Görüntüleyici', url: 'ebspdfgoruntuleyici.html', emoji: '📘', keywords: ['pdf'] },
+      { name: 'Gelişmiş PDF Görüntüleyici', url: 'ebspdftotextpro.html', emoji: '📗', keywords: ['pdf', 'pro', 'metin'] },
+      { name: 'PDF Okuyucu', url: 'EBSPDFOkuyucu.html', emoji: '📑', keywords: ['pdf', 'okuyucu'] }
     ]
   },
+
+  {
+    key: 'multimedyavideo',
+    title: 'Video ve Ses Düzenleme',
+    icon: '🎬',
+    description: 'Video kesme, birleştirme, montaj, deşifre, renk düzenleme ve ses temizleme araçları.',
+    tools: [
+      {
+        name: 'Video Birleştirici',
+        url: 'https://ebubekirbastama.com.tr/video-birlestirici/',
+        emoji: '🎬',
+        keywords: ['video birleştirme', 'video birleştirici', 'online video birleştirici', 'mp4 birleştirme', 'video kesme', 'video render', '4k', 'full hd', 'dikey video', 'yatay video', '9:16', '16:9', 'ffmpeg', 'webassembly', 'pwa', 'video merger'],
+        featured: true,
+        horizontal: true,
+        description: 'Videolarınızı sıralayın, kesin ve HD, Full HD veya 4K MP4 formatında birleştirin.'
+      },
+      {
+        name: 'Shorts ve Reels Oluşturucu',
+        url: 'https://ebubekirbastama.com.tr/shorts-studio.html',
+        emoji: '🎬',
+        keywords: ['ebs shorts studio', 'shorts studio', 'youtube shorts', 'instagram reels', 'tiktok', 'video bölme', 'video kesme', 'otomatik video kesme', 'kısa video oluşturma', 'yapay zeka video kesme', 'ai video editor', 'haber videosu', 'röportaj videosu', 'basın açıklaması', 'milletvekili konuşması', 'srt', 'vtt', 'deşifre', 'transkript', 'json', 'zaman kodu', 'dikey video', '9:16', '1080x1920', 'mp4', 'ffmpeg', 'webassembly', 'toplu video kesme', 'zip indirme', 'shorts maker', 'reels maker'],
+        featured: true,
+        horizontal: true,
+        description: 'Uzun haber videolarından, röportajlardan ve konuşmalardan Shorts, Reels ve TikTok videoları oluşturun.'
+      },
+      {
+        name: 'Video ve Ses Kesme Stüdyosu V2',
+        url: 'https://ebubekirbastama.com.tr/Ebubekir-Bastama-Media-Studio-V2/',
+        emoji: '🎬',
+        keywords: ['ebs media studio', 'media studio v2', 'video oynatıcı', 'ses oynatıcı', 'milisaniye video kesme', 'hassas video kesme', 'video kırpma', 'ses kesme', 'online video kesici', 'timeline', 'waveform', 'zaman çizelgesi', 'hızlı video kesme', 'video dönüştürme', 'ses dönüştürme', 'mp4', 'mkv', 'avi', 'mov', 'webm', 'mp3', 'wav', 'flac', 'aac', 'ffmpeg', 'webassembly', 'pwa', 'offline', 'video trimmer', 'audio cutter'],
+        featured: true,
+        horizontal: true,
+        description: 'Video ve ses dosyalarını milisaniye hassasiyetinde kesin, önizleyin ve farklı formatlarda dışa aktarın.'
+      },
+      { name: 'Yapay Zekâ Medya Stüdyosu', url: 'https://ebubekirbastama.com.tr/EBS_AI_Studio_PWA/', emoji: '🤖', keywords: ['ebs ai studio', 'ai studio', 'yapay zeka', 'video stüdyosu', 'ses işleme', 'video düzenleme', 'ses temizleme', 'gürültü giderme', 'video dönüştürme', 'ffmpeg', 'pwa', 'multimedya', 'video', 'audio'], featured: true, horizontal: true, description: 'Video, ses ve multimedya işleme araçlarını tek platformda kullanın.' },
+      {
+        name: 'Profesyonel Reels Editörü',
+        url: 'https://ebubekirbastama.com.tr/ebs_prof_reals_studio_clear/',
+        emoji: '🎞️',
+        keywords: ['reels studio', 'ebs reels studio', 'profesyonel reels', 'reels oluşturucu', 'haber videosu', 'son dakika video', 'haber şablonları', 'milletvekili konuşması', 'röportaj videosu', 'magazin videosu', 'instagram reels', 'instagram gönderi', 'youtube shorts', 'facebook reels', 'twitter video', 'x video', 'tiktok video', 'dikey video', 'yatay video', 'kare video', 'video editör', 'video tasarım', 'video katmanları', 'animasyon', 'logo ekleme', 'metin ekleme', 'video çerçevesi', 'json tema', 'png çerçeve', 'mp4 video', 'webm video', 'müzik', 'video templates', 'shorts maker'],
+        featured: true,
+        horizontal: true,
+        description: '175+ tasarım öğesi, hazır şablonlar, katmanlar, logo, metin ve animasyonlarla profesyonel sosyal medya videoları hazırlayın.'
+      },
+      {
+        name: 'Reels Tasarım Editörü',
+        url: 'https://ebubekirbastama.com.tr/ebs_prof_reals_studio/',
+        emoji: '🎞️',
+        keywords: ['reels studio', 'ebs reels studio', 'profesyonel reels', 'reels oluşturucu', 'haber videosu', 'son dakika video', 'haber tasarımı', 'haber şablonları', 'milletvekili konuşması', 'röportaj videosu', 'instagram reels', 'youtube shorts', 'facebook video', 'x video', 'tiktok', 'dikey video', 'yatay video', 'kare video', 'video editör', 'video katmanları', 'animasyon', 'logo ekleme', 'metin ekleme', 'json tema', 'mp4', 'webm', 'video templates', 'müzik'],
+        featured: true,
+        horizontal: true,
+        description: 'Hazır video tasarımları ve düzenleme araçlarıyla sosyal medya içerikleri oluşturun.'
+      },
+      {
+        name: 'Ses ve Gürültü Temizleyici',
+        url: 'https://ebubekirbastama.com.tr/ses_temizleyici.html',
+        emoji: '🎙️',
+        keywords: ['ses temizleme', 'ses temizleyici', 'gürültü temizleme', 'gürültü giderme', 'arka plan gürültüsü', 'dip ses temizleme', 'cızırtı temizleme', 'hışırtı temizleme', 'ses netleştirme', 'video ses temizleme', 'audio noise reduction', 'noise remover', 'ses düzenleme', 'mp3 temizleme', 'wav temizleme', 'mp4 ses temizleme', 'podcast ses temizleme', 'röportaj ses temizleme', 'ffmpeg', 'audio'],
+        featured: true,
+        horizontal: true,
+        description: 'Video ve ses kayıtlarındaki arka plan gürültüsünü, cızırtıyı ve dip sesleri azaltın.'
+      },
+      { name: 'Video Render Stüdyosu', url: 'ebs-render-studio-pro.html', emoji: '🎬', keywords: ['video', 'render', 'mp4', 'logo', 'editor', 'reels', 'shorts', 'tiktok', 'ai', 'background', 'ses', 'fade'] },
+      { name: 'GPU Destekli Video Renk ve Ses Editörü', url: 'https://ebubekirbastama.com.tr/vidagrade-gpu/', emoji: '🎬', keywords: ['vidagrade', 'video editör', 'gpu', 'renk düzenleme', 'color grading', 'ses düzenleme', 'webgl', 'histogram', '4k', '8k', 'mp4', 'mov', 'webm'] },
+      { name: 'Yapay Zekâ Video Sansürleme', url: 'https://ebubekirbastama.com.tr/video-blur-studio.html', emoji: '🎭', keywords: ['video blur', 'yüz bulanıklaştırma', 'ai face blur', 'face tracking', 'video sansür', 'plaka sansürleme', 'gizlilik', 'ffmpeg', 'mp4', 'video editor', 'video düzenleyici', 'ses yükseltme', 'ses düzenleme', 'video ses', 'blur studio', 'otomatik yüz takibi', 'manuel blur', 'kvkk', 'gdpr'] },
+      { name: 'Hassas Video Kesme ve Bölüm Silme', url: 'https://ebubekirbastama.com.tr/ebs-milisaniye-video-kesme-araci-duzeltilmis/video-kesme-araci.html', emoji: '⏱️', keywords: ['milisaniye video kesme', 'hassas video kesme', 'video bölüm silme', 'videodan bölüm çıkarma', 'istenmeyen video bölümünü silme', 'saniyelik video kesme', 'video zaman aralığı silme', 'video kırpma', 'video trim', 'frame hassasiyetli video kesme', 'online video kesme', 'ücretsiz video kesme', 'çoklu video kesme', 'mp4 kesme', 'webm kesme', 'video cutter', 'video trimmer', 'remove video segment', 'ffmpeg', 'webassembly'], featured: true, description: 'Videolardaki bölümleri milisaniye hassasiyetinde kesin veya istenmeyen zaman aralıklarını silin.' },
+      { name: 'Video Renk ve Efekt Editörü', url: 'https://ebubekirbastama.com.tr/ebs_video_sestemzileme/video_renk_araci.html', emoji: '🎨', keywords: ['video', 'video renk düzenleme', 'video color editor', 'video efekt', 'video filtre', 'brightness', 'contrast', 'saturation', 'hue', 'blur', 'vignette', 'grain', 'sharpen', 'video sharpen', 'video stabilize', 'video sabitleme', 'video renk değiştirme', 'chroma replace', 'green screen', 'video editor', 'video enhancement', '4k video', '8k video', 'webm', 'mp4', 'ffmpeg', 'canvas'] },
+      { name: 'Haber Özetleyici', url: 'https://ebubekirbastama.com.tr/haber-ozetleyici.html', emoji: '📰', keywords: ['haber', 'özet', 'özetleme', 'sesli okuma', 'text to speech', 'tts', 'metin seslendirme', 'okuyucu'], featured: true, description: 'Haber metinlerini özetleyin ve sesli olarak dinleyin.' },
+      { name: 'Podcast ve Mikrofon Stüdyosu', url: 'https://www.ebubekirbastama.com.tr/podcast-studio.html', emoji: '🎙️', keywords: ['canlı mikrofon temizleme', 'podcast', 'röportaj', 'ses temizleme', 'gürültü azaltma', 'nefes sesi', 'altyazı', 'transkript', 'speech to text', 'haber röportajı', 'mikrofon filtreleme', 'canlı altyazı'] },
+      { name: 'Video Dip Ses Temizleyici', url: 'https://ebubekirbastama.com.tr/ebs_dip_ses_temizleme/video-ses-temizleme-mikser-waveform.html', emoji: '🎚️', keywords: ['video', 'ses', 'gürültü', 'dip ses', 'cızırtı', 'tıslama', 'sss', 'audio', 'noise', 'temizleme', 'mikser', 'waveform', 'ses düzenleme', 'video edit'] },
+      { name: 'Video Sansürleme ve Ses Yükseltme', url: 'https://ebubekirbastama.com.tr/video-ses-yukseltici-ve-blur-editor.html', emoji: '🎬', keywords: ['video', 'blur', 'sansür', 'yüz bulanıklaştırma', 'ses yükseltme', 'video editör', '4k', '8k', 'video düzenleme', 'face blur', 'audio boost'] },
+      { name: 'Video Deşifre Aracı', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/ebsvideototext.html', emoji: '📝', keywords: ['video', 'ses', 'yazı', 'metin', 'transkript', 'deşifre'] },
+      { name: 'Video Format Dönüştürücü', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/ebsconverter.html', emoji: '🎬', keywords: ['video', 'format', 'dönüştürücü', 'converter', 'mp4', 'avi'] },
+      { name: 'Dikey ve Yatay Video Dönüştürücü', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/dikey_yatay.html', emoji: '📱', keywords: ['video', 'kesme', 'dikey', 'yatay', 'format', '9:16', '16:9'] },
+      { name: 'Hızlı Video Kesici', url: 'https://ebubekirbastama.com.tr/ebs_video_kesme/ebsvidoekesme.html', emoji: '✂️', keywords: ['video', 'kesme', 'trim', 'editor'] },
+      { name: 'Video Kesme Editörü', url: 'https://ebubekirbastama.com.tr/ebsvideokesici/', emoji: '✂️', keywords: ['video', 'kesici', 'kesme', 'trim', 'editor'] },
+      { name: 'Video ve Ses Editörü', url: 'ebs-video-ses-duzenleyici.html', emoji: '🎬', keywords: ['video', 'ses', 'düzenleyici', 'kesme', 'trim', 'editor'] },
+      { name: 'Metinden Sese Dönüştürücü', url: 'https://ebubekirbastama.com.tr/metin-seslendirme-araci.html', emoji: '🗣️', keywords: ['metin', 'seslendirme', 'text to speech', 'tts', 'kadın sesi', 'erkek sesi', 'yazı takip', 'sesli okuma'] },
+      { name: 'YouTube Ses Çıkarıcı', url: 'EBSYoutubeCanlıYayin.html', emoji: '🎤', keywords: ['youtube', 'ses'] },
+      { name: 'Videodan Kare Yakalama', url: 'videodanresimcikarma.html', emoji: '🎥', keywords: ['video', 'resim', 'kare', 'fotoğraf'] },
+      { name: 'Videodan 4K Kare Yakalama', url: 'ebsvideo_face_4k_zip_preview.html', emoji: '🌟', keywords: ['4k', 'video', 'kare', 'fotoğraf'] }
+    ]
+  },
+
   {
     key: 'yazilim',
-    title: 'Yazılım Araçları',
+    title: 'Yazılım ve Geliştirici Araçları',
     icon: '💻',
-    description: 'Geliştirici ve analiz iş akışları için teknik araçlar.',
+    description: 'Yazılım geliştirme, kod düzenleme, analiz ve otomasyon araçları.',
     tools: [
-      { name: 'EBS Ücretsiz Kütüphane Otomasyonu', url: 'https://ebubekirbastama.com.tr/EBS_Kutuphane_Otomasyonu/', emoji: '📚', keywords: [ 'ebs', 'kütüphane', 'kütüphane otomasyonu', 'kitap', 'kitap takip', 'üye', 'ödünç', 'iade', 'rezervasyon', 'isbn', 'barkod', 'katalog', 'raf', 'envanter', 'json', 'ücretsiz', 'library' ] },
-      { name: 'EBS QR Code ile Dosya Taşıma', url: 'https://www.ebubekirbastama.com.tr/CipherQR.html', emoji: '📲', keywords: [ 'qr', 'qr code', 'dosya taşıma', 'dosya transferi', 'dosya gönderme', 'telefon', 'bilgisayar', 'file transfer', 'cipherqr' ], featured: true, description: 'QR Code kullanarak telefon ve bilgisayar arasında hızlı ve kolay dosya transferi yapın.' },
-      { name: 'EBS Ücretsiz Stok Takip Sistemi', url: 'https://ebubekirbastama.com.tr/Ebs_Stok_Takip_Sistemi/index.html', emoji: '📦', keywords: [ 'ebs', 'stok', 'stok takip', 'envanter', 'depo', 'barkod', 'ürün', 'veresiye', 'cari', 'json', 'ücretsiz', 'stock' ] },
-      { name: 'Eğitilebilir AI Asistan (Mini LLM)', url: 'egitilebilir-ai-asistan.html', emoji: '🤖', keywords: ['ai', 'llm', 'chatbot', 'egitim', 'rag', 'yapay zeka'], featured: true, horizontal: true, description: 'Kendi yapay zeka asistanını eğit, JSON olarak kaydet ve yükleyerek soru-cevap sistemi oluştur.' },
-      { name: 'Google PrintScreen', url: 'ebsgoogleprintscreen.html', emoji: '📜', keywords: ['google', 'printscreen'] },
-      { name: 'CNC G-code Görüntüleyici', url: 'https://ebubekirbastama.com.tr/cnc_gcode_viewer.html', emoji: '⚙️', keywords: ['cnc', 'gcode', 'g-code', 'tap', 'nc', 'toolpath', 'takım yolu', 'cnc görüntüleyici'], featured: true, horizontal: true, description: 'TAP, NC, GCODE, CNC ve TXT dosyalarındaki CNC takım yollarını tarayıcıda görüntüle; G0, G1, G2 ve G3 hareketlerini analiz et.' },
-      { name: 'TBMM Tutanak Ayıklayıcı', url: 'tutanakayiklayici.html', emoji: '🏛️', keywords: ['tbmm', 'tutanak'] },
-      { name: 'TBMM Tutanak Ayıklayıcı1', url: 'tutanakayiklayicii.html', emoji: '🏛️', keywords: ['tbmm', 'tutanak'] },
-      { name: '.htaccess Toplu Güncelleme', url: 'htaccess-toplu-guncelleme-araci.html', emoji: '🛠️', keywords: ['htaccess'] },
-      { name: 'UUID Çıkarıcı', url: 'ebsUUIDcikarici.html', emoji: '🆔', keywords: ['uuid'] },
-      { name: 'x.com Takip Etmeyenleri Bulma', url: 'ebstakipetmeyenleribulma.html', emoji: '🐦', keywords: ['x', 'takip'] },
-      { name: 'Google Önizleme Aracı', url: 'https://ebubekirbastama.com.tr/ebsgoogleonizleme.html', emoji: '🔍', keywords: ['google', 'onizleme'] },
+      { name: 'Kütüphane Yönetim Sistemi', url: 'https://ebubekirbastama.com.tr/EBS_Kutuphane_Otomasyonu/', emoji: '📚', keywords: ['ebs', 'kütüphane', 'kütüphane otomasyonu', 'kitap', 'kitap takip', 'üye', 'ödünç', 'iade', 'rezervasyon', 'isbn', 'barkod', 'katalog', 'raf', 'envanter', 'json', 'ücretsiz', 'library'] },
+      { name: 'QR Kod ile Dosya Transferi', url: 'https://www.ebubekirbastama.com.tr/CipherQR.html', emoji: '📲', keywords: ['qr', 'qr code', 'dosya taşıma', 'dosya transferi', 'dosya gönderme', 'telefon', 'bilgisayar', 'file transfer', 'cipherqr'], featured: true, description: 'QR kod kullanarak telefon ve bilgisayar arasında dosya transferi yapın.' },
+      { name: 'Stok ve Envanter Yönetimi', url: 'https://ebubekirbastama.com.tr/Ebs_Stok_Takip_Sistemi/index.html', emoji: '📦', keywords: ['ebs', 'stok', 'stok takip', 'envanter', 'depo', 'barkod', 'ürün', 'veresiye', 'cari', 'json', 'ücretsiz', 'stock'] },
+      { name: 'Eğitilebilir Yapay Zekâ Asistanı', url: 'egitilebilir-ai-asistan.html', emoji: '🤖', keywords: ['ai', 'llm', 'chatbot', 'eğitim', 'rag', 'yapay zeka'], featured: true, horizontal: true, description: 'Kendi yapay zekâ asistanınızı eğitin ve JSON formatında kaydedin.' },
+      { name: 'Google Ekran Görüntüsü Aracı', url: 'ebsgoogleprintscreen.html', emoji: '📜', keywords: ['google', 'printscreen'] },
+      { name: 'CNC G-Code Analiz Aracı', url: 'https://ebubekirbastama.com.tr/cnc_gcode_viewer.html', emoji: '⚙️', keywords: ['cnc', 'gcode', 'g-code', 'tap', 'nc', 'toolpath', 'takım yolu', 'cnc görüntüleyici'], featured: true, horizontal: true, description: 'CNC takım yollarını görüntüleyin ve G-Code hareketlerini analiz edin.' },
+      { name: 'TBMM Tutanak Ayıklayıcı', url: 'tutanakayiklayici.html', emoji: '🏛️', keywords: ['tbmm', 'tutanak', 'meclis'] },
+      { name: 'TBMM Tutanak Ayıklayıcı 2', url: 'tutanakayiklayicii.html', emoji: '🏛️', keywords: ['tbmm', 'tutanak', 'meclis'] },
+      { name: 'Toplu .htaccess Düzenleyici', url: 'htaccess-toplu-guncelleme-araci.html', emoji: '🛠️', keywords: ['htaccess'] },
+      { name: 'UUID Ayıklama Aracı', url: 'ebsUUIDcikarici.html', emoji: '🆔', keywords: ['uuid'] },
+      { name: 'X Takip Etmeyenleri Bulma', url: 'ebstakipetmeyenleribulma.html', emoji: '🐦', keywords: ['x', 'takip', 'twitter'] },
+      { name: 'Google Arama Önizlemesi', url: 'https://ebubekirbastama.com.tr/ebsgoogleonizleme.html', emoji: '🔍', keywords: ['google', 'önizleme', 'seo'] },
       { name: 'EBS Test Aracı', url: 'https://ebubekirbastama.com.tr/ebstestaraci.html', emoji: '🚀', keywords: ['test'] },
-      { name: 'Toplu IP Yasaklama Scripti', url: 'https://ebubekirbastama.com.tr/ebsiptplbanscript.html', emoji: '🚫', keywords: ['ip', 'ban'] },
-      { name: 'Beautify Javascript', url: 'https://ebubekirbastama.com.tr/code-beautifier.html', emoji: '✨', keywords: ['beautify', 'javascript'] },
-      { name: 'Regex Test Aracı', url: 'https://ebubekirbastama.com.tr/ebsregex.html', emoji: '🧩', keywords: ['regex'] },
-      { name: 'Json Test Aracı', url: 'https://ebubekirbastama.com.tr/ebsformatjson.html', emoji: '📜', keywords: ['json'] },
-      { name: 'Code Editör', url: 'ebscodeeditor.html', emoji: '🖥️', keywords: ['html', 'css', 'javascript'] },
+      { name: 'Toplu IP Engelleme Kodu Oluşturucu', url: 'https://ebubekirbastama.com.tr/ebsiptplbanscript.html', emoji: '🚫', keywords: ['ip', 'ban', 'engelleme'] },
+      { name: 'JavaScript Kod Biçimlendirici', url: 'https://ebubekirbastama.com.tr/code-beautifier.html', emoji: '✨', keywords: ['beautify', 'javascript', 'kod'] },
+      { name: 'Regex Test Aracı', url: 'https://ebubekirbastama.com.tr/ebsregex.html', emoji: '🧩', keywords: ['regex', 'düzenli ifade'] },
+      { name: 'JSON Doğrulama ve Biçimlendirme', url: 'https://ebubekirbastama.com.tr/ebsformatjson.html', emoji: '📜', keywords: ['json', 'format', 'doğrulama'] },
+      { name: 'HTML, CSS ve JavaScript Editörü', url: 'ebscodeeditor.html', emoji: '🖥️', keywords: ['html', 'css', 'javascript', 'kod'] },
       { name: 'Tam Sayfa Kod Görüntüleyici', url: 'ebs-code-viewer.html', emoji: '🧾', keywords: ['code', 'viewer'] },
-      { name: 'Curl-To-Php', url: 'https://www.ebubekirbastama.com.tr/CurltoPhp/index.html', emoji: '🐘', keywords: ['curl', 'php'] },
-      { name: 'Luhn Algoritması', url: 'https://www.ebubekirbastama.com.tr/EBSLuhn.html', emoji: '🔢', keywords: ['luhn'] },
-      { name: 'Url Decode Parçalama', url: 'https://www.ebubekirbastama.com.tr/urlencodedecode/Url_Detayli_Decode.html', emoji: '🔗', keywords: ['url', 'decode'] },
-      { name: 'Url Encode & Decode', url: 'https://www.ebubekirbastama.com.tr/urlencodedecode/Url_Encode_Decode.html', emoji: '🔗', keywords: ['url', 'encode', 'decode'] },
-      { name: 'Html Attribute Temizleyici', url: 'ebshtmlclear.html', emoji: '🧹', keywords: ['html', 'clear'] },
-      { name: 'Link Açıcı', url: 'LinkAcici.html', emoji: '🌐', keywords: ['link'] },
-      { name: 'Makale Dizayn Tool', url: 'ebs_makale_dizay.html', emoji: '📰', keywords: ['makale'] },
-      { name: 'EBS Karıştırıcı', url: 'ebskaristirici.html', emoji: '🔀', keywords: ['karistirici'] },
-      { name: 'FTP Log Analiz Sistemi', url: 'https://ebubekirbastama.com.tr/ebslog.html', emoji: '📊', keywords: ['ftp', 'log'] },
-      { name: 'Txt Dosyaları Parçalama Programı', url: 'https://github.com/ebubekirbastama/TexttxtDosyasi-Bolme-Programi/raw/main/EBS%20Txt%20Par%C3%A7alama.zip', emoji: '📂', keywords: ['txt', 'parcalama'] }
+      { name: "cURL'den PHP'ye Dönüştürücü", url: 'https://www.ebubekirbastama.com.tr/CurltoPhp/index.html', emoji: '🐘', keywords: ['curl', 'php'] },
+      { name: 'Luhn Algoritması Aracı', url: 'https://www.ebubekirbastama.com.tr/EBSLuhn.html', emoji: '🔢', keywords: ['luhn'] },
+      { name: 'URL Parametre Analizi', url: 'https://www.ebubekirbastama.com.tr/urlencodedecode/Url_Detayli_Decode.html', emoji: '🔗', keywords: ['url', 'decode', 'parametre'] },
+      { name: 'URL Kodlama ve Kod Çözme', url: 'https://www.ebubekirbastama.com.tr/urlencodedecode/Url_Encode_Decode.html', emoji: '🔗', keywords: ['url', 'encode', 'decode'] },
+      { name: 'HTML Öznitelik Temizleyici', url: 'ebshtmlclear.html', emoji: '🧹', keywords: ['html', 'clear'] },
+      { name: 'Toplu Bağlantı Açıcı', url: 'LinkAcici.html', emoji: '🌐', keywords: ['link'] },
+      { name: 'Makale Biçimlendirme Editörü', url: 'ebs_makale_dizay.html', emoji: '📰', keywords: ['makale', 'dizayn', 'metin'] },
+      { name: 'Karıştırma Aracı', url: 'ebskaristirici.html', emoji: '🔀', keywords: ['karıştırıcı'] },
+      { name: 'FTP Kayıt Analizi', url: 'https://ebubekirbastama.com.tr/ebslog.html', emoji: '📊', keywords: ['ftp', 'log'] },
+      { name: 'TXT Dosyası Bölücü', url: 'https://github.com/ebubekirbastama/TexttxtDosyasi-Bolme-Programi/raw/main/EBS%20Txt%20Par%C3%A7alama.zip', emoji: '📂', keywords: ['txt', 'parçalama'] }
     ]
   },
+
   {
     key: 'goruntuleyici',
-    title: 'Görüntüleyici Araçları',
+    title: 'Belge ve Dosya Araçları',
     icon: '📂',
-    description: 'Belge, veri ve içerik görüntüleme odaklı araçlar.',
+    description: 'Belge, veri ve dosya görüntüleme araçları.',
     tools: [
-      { name: 'Panasonic AG-X20 SCN / P2S Düzenleyici', url: 'https://ebubekirbastama.com.tr/panasonic_agx20_file_analyzer.html', emoji: '🎥', keywords: [ 'panasonic', 'ag-x20', 'ag-x20ed', 'kamera', 'video kamera', 'scn', 'p2s', 'scene file', 'kamera ayarları', 'kamera profil', 'gamma', 'matrix', 'detail', 'white balance', 'rtmp', 'stream', 'canlı yayın', 'ip ayarları', 'panasonic scene', 'panasonic setup', 'scn düzenleyici', 'p2s düzenleyici' ], featured: true, horizontal: true, description: 'Panasonic AG-X20 ve AG-X20ED kameraların SCN ve P2S ayar dosyalarını tarayıcıda okuyun, sınıflandırın, düzenleyin ve yeniden kaydedin. Scene profilleri, görüntü ayarları, RTMP, IP ve yayın parametrelerini analiz edin.' },
-      { name: 'EBS Belge Masası', url: 'https://www.ebubekirbastama.com.tr/ebs-belge-masasi/ebs-belge-masasi.html', emoji: '🗂️', keywords: [ 'ebs', 'belge masası', 'belge görüntüleyici', 'dosya görüntüleyici', 'word', 'docx', 'excel', 'xlsx', 'xls', 'pdf', 'pptx', 'powerpoint', 'csv', 'odt', 'ods', 'odp', 'office', 'ofis', 'doküman', 'document viewer' ], featured: true, horizontal: true, description: 'PDF, Word, Excel, PowerPoint, CSV ve OpenDocument dosyalarını doğrudan tarayıcıda görüntüleyin. Dosyalar sunucuya yüklenmeden cihazınızda işlenir.' },
+      {
+        name: 'Panasonic AG-X20 Kamera Ayar Editörü',
+        url: 'https://ebubekirbastama.com.tr/panasonic_agx20_file_analyzer.html',
+        emoji: '🎥',
+        keywords: ['panasonic', 'ag-x20', 'ag-x20ed', 'kamera', 'video kamera', 'scn', 'p2s', 'scene file', 'kamera ayarları', 'kamera profil', 'gamma', 'matrix', 'detail', 'white balance', 'rtmp', 'stream', 'canlı yayın', 'ip ayarları', 'panasonic scene', 'panasonic setup', 'scn düzenleyici', 'p2s düzenleyici'],
+        featured: true,
+        horizontal: true,
+        description: 'Panasonic AG-X20 kamera SCN ve P2S ayar dosyalarını inceleyin, düzenleyin ve yeniden kaydedin.'
+      },
+      {
+        name: 'Çok Formatlı Belge Görüntüleyici',
+        url: 'https://www.ebubekirbastama.com.tr/ebs-belge-masasi/ebs-belge-masasi.html',
+        emoji: '🗂️',
+        keywords: ['ebs', 'belge masası', 'belge görüntüleyici', 'dosya görüntüleyici', 'word', 'docx', 'excel', 'xlsx', 'xls', 'pdf', 'pptx', 'powerpoint', 'csv', 'odt', 'ods', 'odp', 'office', 'ofis', 'doküman', 'document viewer'],
+        featured: true,
+        horizontal: true,
+        description: 'PDF, Word, Excel, PowerPoint, CSV ve OpenDocument dosyalarını tarayıcıda görüntüleyin.'
+      },
       { name: 'Metin Dönüştürücü', url: 'metin-donusturucu.html', emoji: '🔤', keywords: ['metin'] },
-      { name: 'Word Dosyası Okuma / Düzenleme', url: 'ebswordacici.html', emoji: '📄', keywords: ['word'] },
-      { name: 'Zengin Belge Oluşturucu', url: 'ebsword.html', emoji: '📝', keywords: ['belge'] },
-      { name: 'Rss Listeleyici', url: 'ebsrsslisteleyici.html', emoji: '📡', keywords: ['rss'] },
-      { name: 'Csv Görüntüleyici', url: 'ebscsvparsertext.html', emoji: '📊', keywords: ['csv'] },
-      { name: 'Csv Görüntüleyici (Zengin)', url: 'ebscsvparser.html', emoji: '📈', keywords: ['csv'] },
-      { name: 'Zip Görüntüleyicisi', url: 'ebszipgoruntuleyici.html', emoji: '📁', keywords: ['zip'] },
-      { name: 'Youtube Link Açıcı', url: 'EbsYoutubeAcici/EbsYoutubeAcici.html', emoji: '📺', keywords: ['youtube'] },
-      { name: 'YouTube Shorts Toplu Önizleme', url: 'https://ebubekirbastama.com.tr/youtube-shorts-onizleme-araci.html', emoji: '🎞️', keywords: [ 'youtube', 'youtube shorts', 'shorts', 'video', 'video önizleme', 'youtube önizleme', 'toplu video', 'toplu önizleme', 'iframe', 'short video', 'youtube araçları' ], featured: true, horizontal: true, description: 'YouTube Shorts bağlantılarını toplu olarak iframe ile önizleyin, videoları seçin, yönetin ve istemediğiniz bağlantıları listeden kolayca kaldırın.' },
-      { name: 'Binance Canlı Veri Listeleme', url: 'https://ebubekirbastama.com.tr/binance.html', emoji: '📈', keywords: ['binance'] },
-      { name: 'Vcard Oluşturucu', url: 'https://github.com/ebubekirbastama/EBSvCardReading/raw/main/bin/Debug/EBSVcard%20Olu%C5%9Fturucu.zip', emoji: '📇', keywords: ['vcard'] },
-      { name: 'Csv Birleştirme ve İndirme', url: 'https://www.ebubekirbastama.com.tr/ebscsvmarge.html', emoji: '📅', keywords: ['csv', 'birlestirme'] },
-      { name: 'YouTube Responsive Video Aracı', url: 'https://www.ebubekirbastama.com.tr/youtube_responsive_link_creater.html', emoji: '🎬', keywords: ['youtube', 'responsive'] }
+      { name: 'Word Belgesi Okuma ve Düzenleme', url: 'ebswordacici.html', emoji: '📄', keywords: ['word', 'docx', 'belge'] },
+      { name: 'Zengin Metin Belgesi Oluşturucu', url: 'ebsword.html', emoji: '📝', keywords: ['belge', 'word'] },
+      { name: 'RSS Akış Görüntüleyici', url: 'ebsrsslisteleyici.html', emoji: '📡', keywords: ['rss'] },
+      { name: 'CSV Görüntüleyici', url: 'ebscsvparsertext.html', emoji: '📊', keywords: ['csv'] },
+      { name: 'Gelişmiş CSV Görüntüleyici', url: 'ebscsvparser.html', emoji: '📈', keywords: ['csv'] },
+      { name: 'ZIP Dosyası Görüntüleyici', url: 'ebszipgoruntuleyici.html', emoji: '📁', keywords: ['zip', 'arşiv'] },
+      { name: 'YouTube Bağlantı Açıcı', url: 'EbsYoutubeAcici/EbsYoutubeAcici.html', emoji: '📺', keywords: ['youtube'] },
+      { name: 'YouTube Shorts Toplu Önizleme', url: 'https://ebubekirbastama.com.tr/youtube-shorts-onizleme-araci.html', emoji: '🎞️', keywords: ['youtube', 'youtube shorts', 'shorts', 'video', 'video önizleme', 'youtube önizleme', 'toplu video', 'toplu önizleme', 'iframe', 'short video', 'youtube araçları'], featured: true, horizontal: true, description: 'Birden fazla YouTube Shorts bağlantısını toplu olarak önizleyin ve yönetin.' },
+      { name: 'Binance Canlı Veri Görüntüleyici', url: 'https://ebubekirbastama.com.tr/binance.html', emoji: '📈', keywords: ['binance'] },
+      { name: 'vCard Oluşturucu', url: 'https://github.com/ebubekirbastama/EBSvCardReading/raw/main/bin/Debug/EBSVcard%20Olu%C5%9Fturucu.zip', emoji: '📇', keywords: ['vcard', 'kişi kartı'] },
+      { name: 'CSV Dosyası Birleştirici', url: 'https://www.ebubekirbastama.com.tr/ebscsvmarge.html', emoji: '📅', keywords: ['csv', 'birleştirme'] },
+      { name: 'Mobil Uyumlu YouTube Video Bağlantısı', url: 'https://www.ebubekirbastama.com.tr/youtube_responsive_link_creater.html', emoji: '🎬', keywords: ['youtube', 'responsive'] }
     ]
   },
+
   {
     key: 'ekran-kayit',
-    title: 'Ekran Kayıt Araçları',
+    title: 'Ekran Kaydı ve Canlı Yayın',
     icon: '🎥',
-    description: 'Ekran ve ses kayıt işlevleri için hızlı erişim.',
+    description: 'Ekran kaydı, ses kaydı, canlı yayın ve iletişim araçları.',
     tools: [
-      { name: 'EBS Güvenli WhatsApp', url: 'https://ebubekirbastama.com.tr/ebs-guvenli-whatsapp/', emoji: '🔒', keywords: [ 'ebs güvenli whatsapp', 'güvenli whatsapp', 'güvenli mesajlaşma', 'şifreli mesajlaşma', 'uçtan uca şifreli', 'uçtan uca şifreleme', 'özel mesajlaşma', 'güvenli chat', 'özel chat', 'grup sohbeti', 'özel grup sohbeti', 'anlık mesajlaşma', 'canlı mesajlaşma', 'webrtc', 'webrtc chat', 'webrtc mesajlaşma', 'aes-256-gcm', 'aes 256', 'şifreli oda', 'güvenli oda', 'parolalı oda', 'özel oda', 'davet bağlantısı', 'görüntülü görüşme', 'sesli görüşme', 'grup görüşmesi', 'kamera', 'mikrofon', 'p2p', 'peer to peer', 'dosya paylaşımı', 'fotoğraf paylaşımı', 'video paylaşımı', 'sesli mesaj', 'mp3 sesli mesaj', 'görüntülü mesaj', 'gif paylaşımı', 'ekran görüntüsü', 'moderatör', 'admin', 'katılımcı yönetimi', 'gizli mesajlaşma', 'tarayıcıdan mesajlaşma', 'web tabanlı mesajlaşma' ], featured: true, description: 'AES-256-GCM şifreleme ve WebRTC teknolojisiyle çalışan güvenli mesajlaşma ve iletişim platformu. Parola korumalı özel odalar oluşturun; anlık grup sohbeti, fotoğraf, video, GIF ve dosya paylaşımı, MP3 sesli mesaj, görüntülü mesaj, sesli ve görüntülü grup görüşmesi ile moderatör ve katılımcı yönetimi özelliklerini doğrudan tarayıcı üzerinden kullanın.' },
-      { name: 'EBS Live Studio', url: 'https://ebubekirbastama.com.tr/ebs-live-studio/', emoji: '🎛️', keywords: [ 'ebs live studio', 'webrtc', 'canlı yayın', 'canlı yayın stüdyosu', 'web konferans', 'online toplantı', 'ekran paylaşımı', 'kamera paylaşımı', 'mikrofon', 'canlı mesajlaşma', 'chat', 'görüntülü görüşme', 'sesli görüşme', 'bekleme odası', 'moderatör', 'konuşmacı', 'izleyici', 'el kaldırma', 'anket', 'canlı reaksiyon', 'dosya paylaşımı', 'yayın kaydı', 'webrtc studio', 'screen share', 'video conference', 'peer to peer', 'p2p' ], featured: true, description: 'WebRTC tabanlı gelişmiş canlı yayın ve iletişim stüdyosu. Ekran, kamera ve mikrofon paylaşımı; bekleme odası, moderatör ve konuşmacı rolleri, canlı mesajlaşma, el kaldırma, anket, reaksiyonlar, dosya paylaşımı, yayın kaydı ve interaktif katılımcı yönetimi özelliklerini tek platformda kullanın.' },
-      { name: 'EBS Live WebRTC Mesajlı', url: 'https://ebubekirbastama.com.tr/ebs-WebRTC-mesajli/', emoji: '💬', keywords: [ 'webrtc', 'webrtc mesajlaşma', 'canlı yayın', 'canlı mesajlaşma', 'anlık mesajlaşma', 'mesajlaşma', 'chat', 'canlı chat', 'ekran paylaşımı', 'ekran paylaş', 'kamera', 'mikrofon', 'sesli görüşme', 'görüntülü görüşme', 'canlı ekran', 'screen share', 'video call', 'peer to peer', 'p2p', 'p2p chat', 'tarayıcıdan mesajlaşma' ], featured: true, description: 'WebRTC ile ekranınızı, kameranızı ve mikrofonunuzu gerçek zamanlı paylaşırken karşı tarafla anlık mesajlaşın. Özel bağlantı oluşturarak tarayıcı üzerinden görüntülü, sesli ve yazılı iletişim kurun.' },
-      { name: 'EBS Live WebRTC', url: 'https://ebubekirbastama.com.tr/ebs-live-webrtc/', emoji: '📡', keywords: [ 'webrtc', 'canlı yayın', 'ekran paylaşımı', 'ekran paylaş', 'kamera', 'mikrofon', 'sesli görüşme', 'görüntülü görüşme', 'canlı ekran', 'screen share', 'video call', 'peer to peer', 'p2p' ], featured: true, description: 'WebRTC ile ekranınızı, kameranızı ve mikrofonunuzu gerçek zamanlı olarak paylaşın. Özel bağlantı oluşturarak karşı tarafın tarayıcı üzerinden canlı yayına katılmasını sağlayın.' },
-      { name: 'Ekran Sesi Kaydet', url: 'ebstarayıcısesikaydetme.html', emoji: '🎙️', keywords: ['ses', 'kayit'] },
-      { name: 'Ekran Videosu Çek (Sesli)', url: 'EBSScreenVideoSaveSound.html', emoji: '🎥', keywords: ['ekran', 'video', 'sesli'] },
-      { name: 'Ekran Videosu Çek', url: 'EBSScreenVideoSave.html', emoji: '🎬', keywords: ['ekran', 'video'] }
+      {
+        name: 'Şifreli Mesajlaşma ve Görüşme',
+        url: 'https://ebubekirbastama.com.tr/ebs-guvenli-whatsapp/',
+        emoji: '🔒',
+        keywords: ['ebs güvenli whatsapp', 'güvenli whatsapp', 'güvenli mesajlaşma', 'şifreli mesajlaşma', 'uçtan uca şifreleme', 'özel mesajlaşma', 'güvenli chat', 'özel chat', 'grup sohbeti', 'anlık mesajlaşma', 'canlı mesajlaşma', 'webrtc', 'webrtc chat', 'aes-256-gcm', 'aes 256', 'şifreli oda', 'güvenli oda', 'parolalı oda', 'özel oda', 'davet bağlantısı', 'görüntülü görüşme', 'sesli görüşme', 'grup görüşmesi', 'kamera', 'mikrofon', 'p2p', 'peer to peer', 'dosya paylaşımı', 'fotoğraf paylaşımı', 'video paylaşımı', 'sesli mesaj', 'gif paylaşımı', 'ekran görüntüsü', 'moderatör', 'admin', 'katılımcı yönetimi'],
+        featured: true,
+        description: 'AES-256-GCM ve WebRTC tabanlı özel oda, mesajlaşma, sesli ve görüntülü görüşme özelliklerini kullanın.'
+      },
+      {
+        name: 'Canlı Yayın ve Toplantı Stüdyosu',
+        url: 'https://ebubekirbastama.com.tr/ebs-live-studio/',
+        emoji: '🎛️',
+        keywords: ['ebs live studio', 'webrtc', 'canlı yayın', 'canlı yayın stüdyosu', 'web konferans', 'online toplantı', 'ekran paylaşımı', 'kamera paylaşımı', 'mikrofon', 'canlı mesajlaşma', 'chat', 'görüntülü görüşme', 'sesli görüşme', 'bekleme odası', 'moderatör', 'konuşmacı', 'izleyici', 'el kaldırma', 'anket', 'canlı reaksiyon', 'dosya paylaşımı', 'yayın kaydı', 'webrtc studio', 'screen share', 'video conference', 'peer to peer', 'p2p'],
+        featured: true,
+        description: 'Kamera, mikrofon, ekran paylaşımı, toplantı ve canlı yayın araçlarını kullanın.'
+      },
+      {
+        name: 'Mesajlaşmalı Canlı Yayın (WebRTC)',
+        url: 'https://ebubekirbastama.com.tr/ebs-WebRTC-mesajli/',
+        emoji: '💬',
+        keywords: ['webrtc', 'webrtc mesajlaşma', 'canlı yayın', 'canlı mesajlaşma', 'anlık mesajlaşma', 'mesajlaşma', 'chat', 'canlı chat', 'ekran paylaşımı', 'kamera', 'mikrofon', 'sesli görüşme', 'görüntülü görüşme', 'canlı ekran', 'screen share', 'video call', 'peer to peer', 'p2p', 'p2p chat'],
+        featured: true,
+        description: 'Canlı ekran, kamera ve mikrofon paylaşımı sırasında anlık mesajlaşın.'
+      },
+      {
+        name: 'Canlı Ekran ve Kamera Paylaşımı',
+        url: 'https://ebubekirbastama.com.tr/ebs-live-webrtc/',
+        emoji: '📡',
+        keywords: ['webrtc', 'canlı yayın', 'ekran paylaşımı', 'kamera', 'mikrofon', 'sesli görüşme', 'görüntülü görüşme', 'canlı ekran', 'screen share', 'video call', 'peer to peer', 'p2p'],
+        featured: true,
+        description: 'WebRTC ile ekranınızı, kameranızı ve mikrofonunuzu anlık paylaşın.'
+      },
+      { name: 'Tarayıcı Sesi Kaydedici', url: 'ebstarayıcısesikaydetme.html', emoji: '🎙️', keywords: ['ses', 'kayıt', 'tarayıcı'] },
+      { name: 'Sesli Ekran Kaydedici', url: 'EBSScreenVideoSaveSound.html', emoji: '🎥', keywords: ['ekran', 'video', 'sesli', 'kayıt'] },
+      { name: 'Ekran Kaydedici', url: 'EBSScreenVideoSave.html', emoji: '🎬', keywords: ['ekran', 'video', 'kayıt'] }
     ]
   },
+
   {
     key: 'diger',
-    title: 'Diğer Araçlar',
+    title: 'Günlük Yaşam ve Yardımcı Araçlar',
     icon: '🧰',
-    description: 'Yardımcı, niş ve günlük kullanım araçları.',
+    description: 'Günlük kullanım ve özel amaçlara yönelik yardımcı araçlar.',
     tools: [
       { name: 'Beykoz 2026 Rayiç Bedelleri', url: 'http://ebubekirbastama.com.tr/beykoz2026/index.html', emoji: '🏘️', keywords: ['beykoz', 'rayiç', 'emlak', 'arsa', 'sokak', '2026'] },
-      { name: 'Makale Geçiş Kelime Ekleyici', url: 'ebsgeciskelimeler.html', emoji: '🔤', keywords: ['makale'] },
-      { name: 'Subdomain Takeover Kontrolü', url: 'ebssubdomaintakeover.html', emoji: '🌐', keywords: ['subdomain'] },
-      { name: 'Charcounter', url: 'ebskelimehesaplayici.html', emoji: '📝', keywords: ['kelime', 'sayac'] },
-      { name: 'Google URL Kaldırma Kod Üretici', url: 'EBS-Google-Link-Kaldirici.html', emoji: '🚫', keywords: ['google', 'url'] },
-      { name: 'Random Ad-Soyad Oluşturucu', url: 'RandomNameorSurnameCreate.html', emoji: '👤', keywords: ['random', 'ad', 'soyad'] },
+      { name: 'Makale Geçiş Kelimesi Ekleyici', url: 'ebsgeciskelimeler.html', emoji: '🔤', keywords: ['makale', 'geçiş kelimeleri'] },
+      { name: 'Alt Alan Adı Güvenlik Kontrolü', url: 'ebssubdomaintakeover.html', emoji: '🌐', keywords: ['subdomain', 'güvenlik'] },
+      { name: 'Kelime ve Karakter Sayacı', url: 'ebskelimehesaplayici.html', emoji: '📝', keywords: ['kelime', 'sayaç', 'karakter', 'charcounter'] },
+      { name: 'Google URL Kaldırma Kodu Oluşturucu', url: 'EBS-Google-Link-Kaldirici.html', emoji: '🚫', keywords: ['google', 'url'] },
+      { name: 'Rastgele Ad ve Soyad Oluşturucu', url: 'RandomNameorSurnameCreate.html', emoji: '👤', keywords: ['random', 'ad', 'soyad'] },
       { name: 'Taksi Takip Sistemi', url: 'https://www.ebubekirbastama.com.tr/taksitakip.html', emoji: '🚖', keywords: ['taksi'] },
-      { name: 'Kabe Harita', url: 'https://www.ebubekirbastama.com.tr/mekke.html', emoji: '🕌', keywords: ['kabe', 'harita'] },
-      { name: 'Pursaklar Mekanlar', url: 'https://www.ebubekirbastama.com.tr/ebstakip.html', emoji: '📍', keywords: ['pursaklar'] },
-      { name: 'Bluetooth Device Scanner', url: 'https://www.ebubekirbastama.com.tr/ebsbul.html', emoji: '📡', keywords: ['bluetooth'] },
-      { name: 'Drag Drop Örneği', url: 'https://ebubekirbastama.com.tr/darg-drop.html', emoji: '🖱️', keywords: ['drag', 'drop'] },
-      { name: 'Barcode Okuyucu', url: 'https://ebubekirbastama.com.tr/barcode.html', emoji: '📊', keywords: ['barcode'] },
-      { name: 'Pursaklar Toplanma Merkezleri', url: 'https://ebubekirbastama.com.tr/PursaklarToplanmaMerkezleri.html', emoji: '📍', keywords: ['pursaklar', 'toplanma'] }
+      { name: 'Kâbe Haritası', url: 'https://www.ebubekirbastama.com.tr/mekke.html', emoji: '🕌', keywords: ['kabe', 'harita', 'mekke'] },
+      { name: 'Pursaklar Mekân Rehberi', url: 'https://www.ebubekirbastama.com.tr/ebstakip.html', emoji: '📍', keywords: ['pursaklar', 'mekân'] },
+      { name: 'Bluetooth Cihaz Tarayıcı', url: 'https://www.ebubekirbastama.com.tr/ebsbul.html', emoji: '📡', keywords: ['bluetooth', 'scanner'] },
+      { name: 'Sürükle ve Bırak Örneği', url: 'https://ebubekirbastama.com.tr/darg-drop.html', emoji: '🖱️', keywords: ['drag', 'drop'] },
+      { name: 'Barkod Okuyucu', url: 'https://ebubekirbastama.com.tr/barcode.html', emoji: '📊', keywords: ['barcode', 'barkod'] },
+      { name: 'Pursaklar Toplanma Alanları', url: 'https://ebubekirbastama.com.tr/PursaklarToplanmaMerkezleri.html', emoji: '📍', keywords: ['pursaklar', 'toplanma'] }
     ]
   },
+
   {
-  key: 'saglik',
-  title: 'Sağlık ve Beslenme Notları',
-  icon: '🥦',
-  description: 'Diyabet, demir eksikliği ve beslenme notları.',
-  tools: [
-    {
-      name: 'Diyabet ve Demir Eksikliğinde Kullandığımız Gıdalar',
-      url: 'https://ebubekirbastama.com.tr/ebs121518.html',
-      emoji: '🥦',
-      keywords: ['diyabet', 'demir', 'ferritin', 'beslenme', 'gıda', 'şeker', 'sağlık'],
-      featured: true,
-      description: 'Şeker dengesi, demir desteği, tansiyon ve nabız kontrolü için gıda rehberi.'
-    }
-  ]
-},
+    key: 'saglik',
+    title: 'Sağlık ve Beslenme',
+    icon: '🥦',
+    description: 'Diyabet, demir eksikliği ve kişisel beslenme notları.',
+    tools: [
+      {
+        name: 'Diyabet ve Demir Eksikliği Beslenme Notları',
+        url: 'https://ebubekirbastama.com.tr/ebs121518.html',
+        emoji: '🥦',
+        keywords: ['diyabet', 'demir', 'ferritin', 'beslenme', 'gıda', 'şeker', 'sağlık'],
+        featured: true,
+        description: 'Diyabet ve demir eksikliğiyle ilgili kişisel beslenme notları.'
+      }
+    ]
+  },
+
   {
     key: 'assembly-akademi',
-    title: 'Assembly & Siber Akademi',
+    title: 'Yazılım ve Siber Güvenlik Akademisi',
     icon: '🧠',
-    description: 'Canlı Assembly ve Tersine Mühendislik Eğitim Platformu.',
+    description: 'Assembly programlama ve tersine mühendislik eğitim araçları.',
     tools: [
-      { 
-        name: 'EBS Assembly Eğitim Merkezi (Canlı Başlat)', 
-        url: 'https://ebubekirbastama.com.tr/ebs_assembly_egitimi/', 
-        emoji: '⚡', 
-        keywords: ['assembly', 'eğitim', 'akademi', 'reverse', 'asm', 'ebs'] 
+      {
+        name: 'Assembly Eğitim Merkezi',
+        url: 'https://ebubekirbastama.com.tr/ebs_assembly_egitimi/',
+        emoji: '⚡',
+        keywords: ['assembly', 'eğitim', 'akademi', 'reverse', 'asm', 'ebs']
       },
-     { 
-        name: 'EBS Assembly Compile', 
-        url: 'https://ebubekirbastama.com.tr/ebs_assembly_egitimi/decompiler.html', 
-        emoji: '⚡', 
-        keywords: ['assembly', 'decompile'] 
+      {
+        name: 'Assembly Kod Analiz Aracı',
+        url: 'https://ebubekirbastama.com.tr/ebs_assembly_egitimi/decompiler.html',
+        emoji: '⚡',
+        keywords: ['assembly', 'decompile']
       }
     ]
   }
