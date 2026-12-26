@@ -1,13 +1,36 @@
 import {clamp,keepRanges,validateRanges,bytes} from './utils.js';
+import {loadRuntimeWasm} from './runtime-cache.js';
 const base=new URL('../vendor/',import.meta.url);
 const absolute=p=>new URL(p,base).href;
 const memory=()=>Math.max(1,navigator.deviceMemory||4);
 export class Engine{
- constructor(report=()=>{}){this.report=report;this.ff=null;this.cancelled=false;this.logs=[]}
+ constructor(report=()=>{}){this.report=report;this.ff=null;this.cancelled=false;this.logs=[];this.loading=null}
  check(){if(this.cancelled)throw Error('İşlem iptal edildi.')}
  cancel(){this.cancelled=true;this.dispose()}
- dispose(){if(this.ff){try{this.ff.terminate()}catch{}this.ff=null}}
- async open(){this.check();if(this.ff)return this.ff;this.report(0,'Medya motoru hazırlanıyor…');let FFmpeg;try{({FFmpeg}=await import(absolute('ffmpeg/index.js')))}catch{throw Error('FFmpeg motoru bulunamadı. Önce npm ci ve npm run build komutlarını çalıştırın veya GitHub Pages dağıtımını tamamlayın.')}this.check();const ff=this.ff=new FFmpeg();ff.on('log',({message})=>{this.logs.push(message);if(this.logs.length>16)this.logs.shift()});let timer;try{await Promise.race([ff.load({classWorkerURL:absolute('ffmpeg/worker.js'),coreURL:absolute('core/ffmpeg-core.js'),wasmURL:absolute('core/ffmpeg-core.wasm')}),new Promise((_,r)=>timer=setTimeout(()=>r(Error('Motor yükleme zaman aşımı.')),120000))]);this.check();return ff}catch(e){this.dispose();throw e}finally{clearTimeout(timer)}}
+ dispose(){this.loading?.abort();this.loading=null;if(this.ff){try{this.ff.terminate()}catch{}this.ff=null}}
+ async open(){
+  this.check();if(this.ff)return this.ff;
+  this.report(0,'Medya motoru hazırlanıyor…');
+  let FFmpeg;
+  try{({FFmpeg}=await import(absolute('ffmpeg/index.js')))}
+  catch{throw Error('FFmpeg motoru bulunamadı. GitHub Pages paketindeki vendor klasörünü index.html ile aynı dizine yükleyin.')}
+  this.check();
+  const controller=new AbortController();this.loading=controller;
+  let timer,wasmURL;
+  try{
+   const deadline=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('Motor yükleme zaman aşımı. Bağlantıyı kontrol edip tekrar deneyin.'))},360000)});
+   const open=async()=>{
+    const wasm=await loadRuntimeWasm('ffmpeg',{signal:controller.signal,onProgress:(done,total,source)=>this.report(0,source==='cache'?'Medya motoru önbellekten yükleniyor…':'Medya motoru CDN üzerinden yükleniyor · '+Math.round(100*done/total)+'%')});
+    this.check();controller.signal.throwIfAborted();wasmURL=URL.createObjectURL(wasm);
+    const ff=this.ff=new FFmpeg();
+    ff.on('log',({message})=>{this.logs.push(message);if(this.logs.length>16)this.logs.shift()});
+    await ff.load({classWorkerURL:absolute('ffmpeg/worker.js'),coreURL:absolute('core/ffmpeg-core.js'),wasmURL});
+    this.check();return ff;
+   };
+   return await Promise.race([open(),deadline]);
+  }catch(e){this.dispose();if(this.cancelled)throw Error('İşlem iptal edildi.');throw e}
+  finally{clearTimeout(timer);if(wasmURL)URL.revokeObjectURL(wasmURL);if(this.loading===controller)this.loading=null}
+ }
  async mount(records,work){const ff=await this.open();this.check();if(records.some(r=>!r.blob))throw Error('Kaynak dosya tekrar seçilmeli.');const blobs=records.map((r,i)=>({name:'input'+i+'.'+((r.name||'').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,10)||'media'),data:r.blob}));let mounted=false;const paths=blobs.map(r=>'/input/'+r.name);try{await ff.createDir('/input');try{mounted=await ff.mount('WORKERFS',{blobs},'/input')}catch{}if(!mounted){const total=blobs.reduce((n,r)=>n+r.data.size,0),limit=Math.min(1.1*1024**3,memory()*128*1024**2);if(total>limit)throw Error('Bellek güvenliği: bu tarayıcı büyük girdiyi doğrudan bağlayamadı ('+bytes(total)+'). Daha küçük dosya veya masaüstü uygulamasını kullanın.');for(let i=0;i<blobs.length;i++){this.check();await ff.writeFile(paths[i],new Uint8Array(await blobs[i].data.arrayBuffer()))}}return await work(paths,ff)}finally{if(this.ff===ff){if(mounted)try{await ff.unmount('/input')}catch{}else for(const p of paths)try{await ff.deleteFile(p)}catch{}try{await ff.deleteDir('/input')}catch{}}}}
  async probe(path){this.check();const ff=this.ff;if(!ff)throw Error('Motor hazır değil');await ff.ffprobe(['-v','error','-show_entries','format=duration,format_name,bit_rate:stream=codec_type,codec_name,width,height,duration,avg_frame_rate:stream_disposition=attached_pic','-of','json','-o','probe.json',path]);let out;try{out=JSON.parse(await ff.readFile('probe.json','utf8'))}finally{try{await ff.deleteFile('probe.json')}catch{}}const v=out.streams?.find(s=>s.codec_type==='video'&&!s.disposition?.attached_pic),a=out.streams?.find(s=>s.codec_type==='audio');const duration=Number(out.format?.duration)||Math.max(0,...(out.streams||[]).map(s=>Number(s.duration)||0));if((!v&&!a)||!duration)throw Error('Medya akışı veya süresi okunamadı.');return {duration,video:!!v,audio:!!a,width:v?.width||0,height:v?.height||0,videoCodec:v?.codec_name,audioCodec:a?.codec_name,format:out.format?.format_name}}
  async exec(args,{from=0,to=1,label='Video işleniyor…',duration=0}={}){this.check();const ff=this.ff;this.logs=[];const listener=({progress,time})=>{const p=duration&&Number.isFinite(time)?time/1e6/duration:progress;if(Number.isFinite(p))this.report(from+(to-from)*clamp(p,0,.985),label)};ff.on('progress',listener);this.report(from,label);try{const code=await ff.exec(['-hide_banner','-y',...args]);this.check();if(code!==0)throw Error(this.logs.slice(-4).join(' ').slice(-600)||'FFmpeg hata kodu '+code);this.report(to,label)}finally{ff.off('progress',listener)}}

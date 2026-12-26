@@ -1,6 +1,7 @@
 import {getModel} from './model-catalog.js';
 import {openModelCache,getModelStatus} from './model-cache.js';
-let transcriber=null,device=null;
+import {loadRuntimeWasm} from './runtime-cache.js';
+let transcriber=null,device=null,runtimeLoaded=false;
 self.onmessage=async({data:m})=>{try{
  if(m.type==='load'){
   const model=getModel(m.model),cache=await openModelCache();
@@ -13,11 +14,16 @@ self.onmessage=async({data:m})=>{try{
   env.localModelPath=new URL('../__model_cache__/',import.meta.url).href;
   env.useBrowserCache=false;env.useCustomCache=true;
   env.customCache={match:key=>cache.match(key),put:async()=>{throw Error('Model indirme işlemi yalnızca model yöneticisi tarafından yapılır.')}};
-  env.backends.onnx.wasm.wasmPaths=new URL('../vendor/transformers/',import.meta.url).href;
+  if(!runtimeLoaded){
+   const wasm=await loadRuntimeWasm('onnx',{onProgress:(done,total,source)=>self.postMessage({type:'notice',message:source==='cache'?'Altyazı motoru önbellekten yükleniyor…':'Altyazı motoru CDN üzerinden yükleniyor · '+Math.round(done/total*100)+'%'})});
+   env.backends.onnx.wasm.wasmBinary=new Uint8Array(await wasm.arrayBuffer());
+  }
+  env.backends.onnx.wasm.wasmPaths={mjs:new URL('../vendor/transformers/ort-wasm-simd-threaded.jsep.mjs',import.meta.url).href};
   env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=false;
   const options={dtype:model.dtype,revision:model.revision,local_files_only:true,progress_callback:p=>self.postMessage({type:'progress',status:p.status,file:p.file,progress:p.progress,loaded:p.loaded,total:p.total})};
   device=m.device==='webgpu'&&navigator.gpu?'webgpu':'wasm';
   try{transcriber=await pipeline('automatic-speech-recognition',model.id,{...options,device})}catch(e){if(device!=='webgpu')throw e;self.postMessage({type:'notice',message:'WebGPU kullanılamadı; CPU/WASM ile deneniyor.'});device='wasm';transcriber=await pipeline('automatic-speech-recognition',model.id,{...options,device})}
+  runtimeLoaded=true;env.backends.onnx.wasm.wasmBinary=undefined;
   self.postMessage({type:'ready',device});
  }else if(m.type==='audio'){
   if(!transcriber)throw Error('Model yüklenmedi.');
