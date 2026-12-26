@@ -1,8 +1,392 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172334"><title>Media Studio V5.2</title><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./css/style.css"></head>
-<body><div class="shell"><aside class="sidebar"><a class="brand" href="#home"><span class="brand-icon" data-icon="clapperboard"></span><span>Media Studio <small>V5.2 · Ebubekir Bastama</small></span></a><nav id="nav" aria-label="Araçlar"></nav><div class="local-info"><span class="dot"></span> Cihazda işleme<br><small>Medya dosyaları yüklenmez.</small></div></aside><main>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172334"><title>Media Studio V5.3</title><link rel="icon" href="./assets/favicon.svg"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/cut-editor.css"></head>
+<body><div class="shell"><aside class="sidebar"><a class="brand" href="#home"><span class="brand-icon" data-icon="clapperboard"></span><span>Media Studio <small>V5.3 · Ebubekir Bastama</small></span></a><nav id="nav" aria-label="Araçlar"></nav><div class="local-info"><span class="dot"></span> Cihazda işleme<br><small>Medya dosyaları yüklenmez.</small></div></aside><main>
 <header class="topbar"><button class="icon-button mobile-nav" id="menu" aria-label="Menüyü aç" data-icon="menu"></button><div class="top-text"><div class="crumb">Media Studio / <span id="crumb">Ana sayfa</span></div><h1 id="page-title">Medya araçları</h1></div><button class="secondary" id="global-history"><span data-icon="history"></span> <span>İşlem geçmişi</span><b id="history-count">0</b></button></header>
 <section id="job-banner" class="job-banner" hidden><div class="job-main"><span class="status-dot"></span><div><strong id="job-status">Hazırlanıyor</strong><small id="job-detail"></small></div><span id="job-pct">0%</span></div><progress id="job-progress" max="100" value="0"></progress><div class="job-bottom"><span id="job-eta">Süre hesaplanıyor…</span><button class="danger-outline" id="cancel-job">İptal et</button></div></section>
 <div id="view"></div>
-<footer>Media Studio V5.2 <span>·</span> Yerel medya işleme</footer>
-</main></div><input type="file" id="file-picker" accept="video/*,audio/*,.mkv,.ts,.avi,.mov,.mxf,.mpg,.wmv,.m4a,.flac" multiple hidden><div id="toast" role="status" hidden></div><dialog id="preview-dialog"><div class="dialog-head"><strong id="preview-name"></strong><button class="icon-button" id="close-preview" data-icon="x" aria-label="Kapat"></button></div><div id="preview-content"></div></dialog><script type="module" src="./js/app.js"></script></body></html>
+<footer>Media Studio V5.3 <span>·</span> Yerel medya işleme</footer>
+</main></div><input type="file" id="file-picker" accept="video/*,audio/*,.mkv,.ts,.avi,.mov,.mxf,.mpg,.wmv,.m4a,.flac" multiple hidden><div id="toast" role="status" hidden></div><dialog id="preview-dialog"><div class="dialog-head"><strong id="preview-name"></strong><button class="icon-button" id="close-preview" data-icon="x" aria-label="Kapat"></button></div><div id="preview-content"></div></dialog><template id="cut-editor-template">
+<section id="cut-editor" aria-label="Video kesme ve kurgu">
+<div class="grid">
+<div class="card card-in">
+<div class="head">
+<h2>
+<i data-icon="playSquare">
+</i> Önizleme</h2>
+<div class="row">
+<div class="cut-mode" id="viewMode" aria-label="Önizleme türü">
+<button type="button" id="viewSource" title="Orijinal dosyayı izle">
+<i data-icon="video">
+</i> Kaynak</button>
+<button type="button" id="viewEdit" class="active" title="Kesilmiş kurguyu izle">
+<i data-icon="scissors">
+</i> Kurgu</button>
+</div>
+<button class="icon quiet" id="fullscreen" title="Tam ekran" aria-label="Tam ekran">
+<i data-icon="expand">
+</i>
+</button>
+</div>
+</div>
+<div class="stage" id="stage">
+<div class="empty" id="drop">
+<div class="big">
+<i data-icon="video">
+</i>
+</div>
+<h3>Medyanı düzenlemeye başla</h3>
+<p>Video veya ses dosyasını buraya sürükle.</p>
+<button class="primary" id="pick">
+<i data-icon="folder">
+</i> Dosya seç</button>
+</div>
+<video id="media" playsinline preload="metadata" hidden>
+</video>
+<div id="cutCropOverlay" hidden>
+</div>
+<div class="empty" id="audioArt" hidden>
+<div class="big">
+<i data-icon="music">
+</i>
+</div>
+<h3 id="audioName">Ses dosyası</h3>
+</div>
+<div class="empty" id="unsupported" hidden>
+<div class="big">
+<i data-icon="alert">
+</i>
+</div>
+<h3>Önizleme desteklenmiyor</h3>
+<p>Kesim için FFmpeg kullanılabilir.</p>
+<button id="proxy">
+<i data-icon="refresh">
+</i> Uyumlu önizleme oluştur</button>
+</div>
+<div class="cut-preview-warning" id="allCutWarning" hidden>
+<div>
+<strong>Videonun tamamı kaldırıldı</strong>
+<small>Bir kesimi geri alabilir veya Kaynak önizlemesine geçebilirsin.</small>
+</div>
+</div>
+</div>
+<div class="transport">
+<button class="icon" id="back" title="1 saniye geri">
+<i data-icon="rewind">
+</i>
+</button>
+<button id="prev" title="1 milisaniye geri">−1 ms</button>
+<button class="play icon" id="play" title="Oynat / duraklat" aria-label="Oynat / duraklat">
+<i data-icon="play">
+</i>
+</button>
+<button id="next" title="1 milisaniye ileri">+1 ms</button>
+<button class="icon" id="forward" title="1 saniye ileri">
+<i data-icon="fastForward">
+</i>
+</button>
+<select id="speed" aria-label="Oynatma hızı">
+<option value=".5">0.5×</option>
+<option value="1" selected>1×</option>
+<option value="1.5">1.5×</option>
+<option value="2">2×</option>
+</select>
+<div class="fill">
+</div>
+<div class="volume">
+<i data-icon="volume">
+</i>
+<input type="range" id="volume" min="0" max="1" step=".01" value="1" aria-label="Ses">
+</div>
+</div>
+<div class="clock">
+<div>
+<strong id="clock">00:00:00.000</strong>
+<span class="preview-time-label" id="previewTimeLabel" style="margin-left:8px">Kurgu süresi</span>
+</div>
+<span id="total">00:00:00.000</span>
+</div>
+<input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Oynatma konumu">
+<div class="capture-panel" id="capturePanel">
+<div class="capture-main">
+<div class="capture-mode" aria-label="İşaretleme türü">
+<button type="button" data-capture="remove" class="active" title="Yeni silme aralığı">
+<i data-icon="scissors">
+</i> Silme</button>
+<button type="button" data-capture="extract" title="Yeni klip aralığı">
+<i data-icon="video">
+</i> Klip</button>
+<button type="button" data-capture="active" title="Aktif seçiciyi güncelle">
+<i data-icon="edit">
+</i> Aktif</button>
+</div>
+<div class="fill">
+</div>
+<button id="captureIn" class="capture-action capture-start" title="Oynatma konumunu başlangıç olarak al (I)">
+<i data-icon="markIn">
+</i> Başlangıcı al <span class="key-hint">I</span>
+</button>
+<button id="captureOut" class="capture-action capture-end" title="Oynatma konumunu bitiş olarak al (O)">
+<i data-icon="markOut">
+</i> Bitişi al <span class="key-hint">O</span>
+</button>
+<button id="captureCancel" type="button" class="icon quiet" hidden title="İşaretlemeyi iptal et" aria-label="İşaretlemeyi iptal et">
+<i data-icon="x">
+</i>
+</button>
+</div>
+<div class="capture-note" id="captureStatus" role="status">İzlerken başlangıcı al, bitişte seçiciyi tamamla.</div>
+</div>
+</div>
+<div class="stack">
+<div class="card card-in">
+<div class="head">
+<h2>
+<i data-icon="folder">
+</i> Medya havuzu</h2>
+<span class="badge" id="fileCount">0 dosya</span>
+</div>
+<div class="file-list" id="fileList">
+</div>
+<button id="addFiles" style="width:100%;margin-top:10px">
+<i data-icon="plus">
+</i> Dosya ekle</button>
+</div>
+<div class="card card-in">
+<div class="head">
+<h2>
+<i data-icon="info">
+</i> Dosya bilgileri</h2>
+</div>
+<strong class="ellipsis" id="fileName">Dosya seçilmedi</strong>
+<div class="info-grid">
+<div>
+<small>Boyut</small>
+<strong id="fileSize">—</strong>
+</div>
+<div>
+<small>Çözünürlük</small>
+<strong id="resolution">—</strong>
+</div>
+<div>
+<small>Süre</small>
+<strong id="fileDuration">—</strong>
+</div>
+<div>
+<small>Biçim</small>
+<strong id="fileType">—</strong>
+</div>
+</div>
+</div>
+<div class="tile-grid">
+<button class="tile violet" data-goto="batch">
+<i data-icon="layers">
+</i>
+<span>Toplu işlem</span>
+</button>
+<button class="tile orange" data-goto="crop">
+<i data-icon="crop">
+</i>
+<span>Video kadrajı</span>
+</button>
+</div>
+</div>
+<div class="card card-in timeline">
+<div class="head">
+<h2>
+<i data-icon="timeline">
+</i> Zaman çizelgesi</h2>
+<div class="timeline-top">
+<span class="badge" id="rangeCount">0 seçici</span>
+<button class="icon quiet" id="undoCut" title="Son düzenlemeyi geri al" aria-label="Son düzenlemeyi geri al">
+<i data-icon="undo">
+</i>
+</button>
+<button class="icon quiet" id="clearRanges" title="Tüm aralıkları kaldır">
+<i data-icon="trash">
+</i>
+</button>
+<button id="addRange">
+<i data-icon="plus">
+</i> Klip seçici</button>
+<button class="cut-btn" id="addCut">
+<i data-icon="scissors">
+</i> Silme seçicisi</button>
+</div>
+</div>
+<div class="source-label">
+<h3>Kaynak zaman çizelgesi</h3>
+<span class="mini-label">Kırmızı: kaldırılan bölüm · Renkli: klip seçimi</span>
+</div>
+<div class="ticks" id="ticks">
+<span>00:00</span>
+<span>00:00</span>
+<span>00:00</span>
+<span>00:00</span>
+<span>00:00</span>
+</div>
+<div class="track" id="track">
+<canvas id="film">
+</canvas>
+<div id="rangeLayer">
+</div>
+<div class="capture-draft" id="captureDraft" hidden>
+</div>
+<div class="needle" id="needle" style="left:0">
+</div>
+</div>
+<div class="track-help">
+<span>Uçları sürükle · başlangıç ve bitiş kaynak videoya göre ayarlanır</span>
+<span>Çift tıkla: klip seçici</span>
+</div>
+<div class="selection-fields">
+<label>Başlangıç<div class="fieldrow">
+<input id="start" type="text" value="00:00:00.000" placeholder="00:00:00.000">
+<button id="setStart" class="take-position" title="Aktif seçicinin başlangıcını oynatma konumundan al (I)">
+<i data-icon="markIn">
+</i>
+<span>Konumu al</span>
+</button>
+</div>
+</label>
+<label>Bitiş<div class="fieldrow">
+<input id="end" type="text" value="00:00:00.000" placeholder="00:00:00.000">
+<button id="setEnd" class="take-position" title="Aktif seçicinin bitişini oynatma konumundan al (O)">
+<i data-icon="markOut">
+</i>
+<span>Konumu al</span>
+</button>
+</div>
+</label>
+<div class="duration-cell">
+<small>Aktif seçici süresi</small>
+<div class="row">
+<strong id="rangeDuration">00:00:00.000</strong>
+<button id="previewRange" class="icon" title="Seçimi oynat">
+<i data-icon="play">
+</i>
+</button>
+</div>
+</div>
+</div>
+<div class="control-group" style="margin-top:12px">
+<button class="cut-btn" id="toggleCut">
+<i data-icon="scissors">
+</i> Seçili bölümü kes ve kaldır</button>
+<button id="restoreAllCuts" class="quiet">
+<i data-icon="undo">
+</i> Tüm kesimleri geri al</button>
+</div>
+<div class="montage-panel" id="montagePanel">
+<div class="montage-head">
+<h3>
+<i data-icon="timeline">
+</i> Kalan video · Kurgu zaman çizelgesi</h3>
+<span class="live-label">
+<span class="dot">
+</span> Anlık önizleme</span>
+</div>
+<div class="montage-ticks" id="montageTicks">
+<span>00:00</span>
+<span>00:00</span>
+</div>
+<div class="montage-track" id="montageTrack" role="slider" tabindex="0" aria-label="Düzenlenmiş video konumu" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+<canvas id="montageFilm" width="1000" height="72">
+</canvas>
+<div id="montageParts">
+</div>
+<div id="montageNeedle" class="needle montage-needle" style="left:0">
+</div>
+<div id="montageEmpty" class="montage-empty">Video seçin</div>
+</div>
+<div class="montage-bottom">
+<div class="cut-info">
+<span class="cut-stat removed">Kaldırılan <strong id="removedTime">00:00:00.000</strong>
+</span>
+<span class="cut-stat kept">Kalan <strong id="editedTime">00:00:00.000</strong>
+</span>
+<span class="badge" id="cutCount">0 kesim</span>
+</div>
+<button class="primary" id="exportEdited">
+<i data-icon="download">
+</i> Kurguyu dışa aktar</button>
+</div>
+<p class="montage-note">Kırmızı aralıklar oynatma ve sonuçtan çıkarılır. Kaynak dosya değişmez.</p>
+</div>
+<div class="section-title">
+<h3>Kesim aralıkları</h3>
+<button class="quiet" id="toExport">
+<i data-icon="download">
+</i> Dışa aktar</button>
+</div>
+<div class="range-list" id="rangeList">
+</div>
+</div>
+<section class="card card-in cut-export" id="cutExportPanel">
+<div class="head">
+<h2>
+<i data-icon="download">
+</i> Dışa aktar</h2>
+<span class="badge" id="cutExportSummary">0 çıktı</span>
+</div>
+<div class="export-fields">
+<label>İşlem<select id="cutExportOperation">
+<option value="edited">Düzenlenmiş kurguyu çıkar (kırmızı silmeler)</option>
+<option value="extract">Seçili klipleri ayrı çıkar</option>
+<option value="remove">İşaretli bölümleri sil, kalanları birleştir</option>
+</select>
+</label>
+<label>Dosyalar<select id="cutExportScope">
+<option value="active">Aktif dosya</option>
+<option value="all">Tüm dosyalar</option>
+</select>
+</label>
+<label>Çıktı biçimi<select id="cutExportFormat">
+<option value="auto">Otomatik</option>
+<option value="mp4">MP4</option>
+<option value="webm">WebM</option>
+<option value="mp3">MP3</option>
+<option value="wav">WAV</option>
+</select>
+</label>
+<label>Kesim modu<select id="cutExportMode">
+<option value="quality">Hassas kesim</option>
+<option value="fast">Hızlı kodlama</option>
+<option value="copy">Çok hızlı · yeniden kodlamadan</option>
+</select>
+</label>
+</div>
+<label class="export-check">
+<input type="checkbox" id="cutCombineCrop"> Kesim ile kadrajı aynı renderda yap</label>
+<div id="cutCropFields" class="export-fields" hidden>
+<label>Kadraj oranı<select id="cutCropRatio">
+<option>16:9</option>
+<option>9:16</option>
+<option>1:1</option>
+<option>4:5</option>
+<option>4:3</option>
+</select>
+</label>
+<label>Çözünürlük<select id="cutCropSize">
+<option value="native">Kaynak boyutu</option>
+<option value="480">480 px</option>
+<option value="720">720 px</option>
+<option value="1080">1080 px</option>
+</select>
+</label>
+<label>Yakınlaştır <input type="range" id="cutCropZoom" min="1" max="4" step=".05">
+</label>
+<label>Yatay konum <input type="range" id="cutCropX" min="0" max="100">
+</label>
+<label>Dikey konum <input type="range" id="cutCropY" min="0" max="100">
+</label>
+</div>
+<div class="export-bottom">
+<p class="mini-label">Hızlı kopya uyumlu MP4 ve tek aralıkta çalışır, başlangıç anahtar kareye kayabilir. Başarılı çıktılar işlem geçmişinde kalır.</p>
+<button class="primary" id="cutRun">
+<i data-icon="download">
+</i> Kesimi başlat</button>
+</div>
+</section>
+</div>
+</section>
+</template><script type="module" src="./js/app.js"></script></body></html>
