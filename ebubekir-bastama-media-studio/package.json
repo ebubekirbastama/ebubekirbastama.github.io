@@ -1,0 +1,21 @@
+{
+  "name": "media-studio-v5",
+  "version": "5.1.0",
+  "description": "Sunucusuz, tarayıcı tabanlı medya stüdyosu",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --directory dist"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@ffmpeg/core": "0.12.10",
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@huggingface/transformers": "3.8.1",
+    "@zip.js/zip.js": "2.8.11",
+    "lucide-static": "0.468.0"
+  },
+  "private": true
+}
