@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101c33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Dosya Birleştirici | Excel, Word, PDF - Ebubekir Bastama</title>
+<meta name="description" content="Excel, CSV, Word, PDF, görsel ve metin dosyalarınızı sıralayın, birleştirin ve tek dosya olarak indirin. Mobil uyumlu, ücretsiz dosya birleştirme aracı.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.ebubekirbastama.com.tr/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ebubekir Bastama">
+<meta property="og:title" content="Dosya Birleştirici | Ebubekir Bastama">
+<meta property="og:description" content="Excel, CSV, Word, PDF ve daha birçok dosya formatını tek yerde birleştirin.">
+<meta property="og:url" content="https://www.ebubekirbastama.com.tr/">
+<meta property="og:image" content="https://www.ebubekirbastama.com.tr/assets/logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dosya Birleştirici | Ebubekir Bastama">
+<meta name="twitter:description" content="Dosyalarınızı tek bir dosyada birleştirin.">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ebubekir Bastama Dosya Birleştirici","url":"https://www.ebubekirbastama.com.tr/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, Android, iOS","inLanguage":"tr","description":"Excel, CSV, Word, PDF, görsel ve metin dosyalarını birleştirme aracı.","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"publisher":{"@type":"Organization","name":"Ebubekir Bastama"}}</script>
+<script src="vendor/xlsx.js" defer></script><script src="vendor/pdf-lib.js" defer></script><script src="vendor/jszip.js" defer></script><script src="vendor/docx.js" defer></script><script src="vendor/mammoth.js" defer></script><script src="legacy-formats.js" defer></script><script src="presentation.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbol-defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3c-1 .7-2 1.2-2 3M12 17h.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 1 1 8 0v4M12 14v3"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M7 19H6a5 5 0 0 1-.6-10 7 7 0 0 1 13.2 1A4.5 4.5 0 0 1 18 19h-1M12 21V11m-4 4 4-4 4 4"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-8z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v6c0 5-5 9-9 11-4-2-9-6-9-11V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-devices" viewBox="0 0 24 24"><rect x="2" y="3" width="15" height="12" rx="1"/><path d="M6 20h7m-4-5v5"/><rect x="16" y="9" width="6" height="13" rx="1"/><path d="M18.7 19h.5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6zM15 3v6h5M9 13h8M9 17h8M3 7v13a3 3 0 0 0 3 3"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="15.5" cy="8" r="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM15 2v6h5M8 18c4-2 7-7 5-10-2-3-2 6 3 7 5 2 2-3-5 0-5 2-4 4-3 3Z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+<header class="header" id="anasayfa">
+ <div class="header-inner">
+  <a class="brand" href="#anasayfa" aria-label="Ebubekir Bastama ana sayfa"><img src="assets/logo-header.webp" alt="Ebubekir Bastama logosu"><div><span class="brand-name"><strong>ebubekirbastama</strong><span>.com.tr</span></span><span class="brand-sub">Dosya Birleştirici</span></div></a>
+  <button id="mobile-menu" class="icon-button menu-btn" aria-label="Menüyü aç" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+  <nav id="nav" aria-label="Ana menü">
+   <a class="active" href="#anasayfa"><svg><use href="#i-home"/></svg>Ana Sayfa</a>
+   <a href="#ozellikler"><svg><use href="#i-grid"/></svg>Özellikler</a>
+   <a href="#nasil"><svg><use href="#i-help"/></svg>Nasıl Kullanılır?</a>
+   <button class="login-btn" id="install-nav"><svg><use href="#i-download"/></svg><span>Uygulamayı Yükle</span></button>
+  </nav>
+ </div>
+</header>
+<main>
+ <div class="glow glow-left"></div><div class="glow glow-right"></div>
+ <section class="hero container">
+  <div class="hero-text"><h1>Tüm Dosyalarınızı Tek Yerde <span>Birleştirin</span></h1><p>Excel, Word, PDF ve daha birçok formattaki dosyalarınızı hızlı, güvenli<br class="desktop-break"> ve kolay bir şekilde tek bir dosyada birleştirin.</p></div>
+  <div class="workspace" aria-label="Dosya birleştirme aracı">
+   <div class="section-heading"><h2>Dosya türünü seçin</h2><span>6 farklı dosya kategorisi</span></div>
+   <div class="categories" role="group" aria-label="Dosya türü">
+    <button class="category selected" data-type="excel" aria-pressed="true"><span class="selection"><svg><use href="#i-check"/></svg></span><span class="file-art excel"><span class="file-back"><i></i><i></i><i></i><i></i></span><b>X</b></span><strong>Excel / CSV Birleştir</strong><small>.xlsx, .xls, .csv, .ods</small></button>
+    <button class="category" data-type="word" aria-pressed="false"><span class="selection"><svg><use href="#i-check"/></svg></span><span class="file-art word"><span class="file-back"><i></i><i></i><i></i><i></i></span><b>W</b></span><strong>Word Birleştir</strong><small>.doc, .docx, .odt, .rtf</small></button>
+    <button class="category" data-type="pdf" aria-pressed="false"><span class="selection"><svg><use href="#i-check"/></svg></span><span class="file-art pdf"><svg><use href="#i-pdf"/></svg></span><strong>PDF Birleştir</strong><small>.pdf</small></button>
+    <button class="category" data-type="presentation" aria-pressed="false"><span class="selection"><svg><use href="#i-check"/></svg></span><span class="file-art presentation"><span class="file-back"><i></i><i></i><i></i><i></i></span><b>P</b></span><strong>Sunum Birleştir</strong><small>.pptx</small></button>
+    <button class="category" data-type="image" aria-pressed="false"><span class="selection"><svg><use href="#i-check"/></svg></span><span class="file-art image"><svg><use href="#i-image"/></svg></span><strong>Görsel Birleştir</strong><small>.jpg, .png, .webp, .gif</small></button>
+    <button class="category" data-type="other" aria-pressed="false"><span class="selection"><svg><use href="#i-check"/></svg></span><span class="file-art other"><svg><use href="#i-file"/></svg></span><strong>Diğer Formatlar</strong><small>.txt, .md, .html, .json, .zip</small></button>
+   </div>
+   <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Dosya seç veya sürükle bırak">
+    <div class="upload-icon"><svg><use href="#i-upload"/></svg></div>
+    <h2>Dosyalarınızı buraya sürükleyin veya <span>seçin</span></h2>
+    <p id="upload-note">Excel, CSV ve ODS dosyalarınızı yükleyin.</p>
+    <button id="choose" class="primary" type="button"><svg><use href="#i-folder"/></svg> Dosya Seç</button>
+    <input id="file-input" type="file" multiple hidden>
+    <small id="format-note">Birden fazla dosya seçebilirsiniz · En fazla 100 MB toplam</small>
+   </div>
+   <div id="notice" class="notice" role="status" hidden></div>
+   <section class="file-panel" id="file-panel" hidden>
+    <div class="panel-heading"><div><h2>Seçilen dosyalar <span id="file-count" class="count"></span></h2><p id="file-total"></p></div><div class="panel-actions"><button id="add-more" class="subtle"><svg><use href="#i-plus"/></svg> Dosya ekle</button><button id="clear" class="subtle danger">Tümünü kaldır</button></div></div>
+    <div id="file-list" class="file-list" aria-live="polite"></div>
+    <div class="settings"><label>Çıktı biçimi<select id="output-format"></select></label><label>Birleştirme yöntemi<select id="merge-mode"></select></label><label>Dosya adı<input id="output-name" type="text" value="birlestirilmis-dosyalar" maxlength="100"></label></div>
+    <div class="option-row" id="option-row"><label class="check-label"><input type="checkbox" id="skip-header" checked> Tekrarlanan başlık satırlarını kaldır</label></div>
+    <div class="result-bar"><div><p id="merge-hint">Dosyalar seçtiğiniz sırayla birleştirilir.</p><progress id="progress" max="100" value="0" hidden></progress></div><button id="merge" class="primary merge-btn" disabled><svg><use href="#i-layers"/></svg> Dosyaları Birleştir</button></div>
+    <div id="result" class="result" hidden><span class="result-icon"><svg><use href="#i-check"/></svg></span><div><strong>Dosyanız hazır!</strong><p id="result-name"></p></div><button id="download" class="primary"><svg><use href="#i-download"/></svg> İndir</button></div>
+   </section>
+   <div class="privacy-line"><svg><use href="#i-shield"/></svg><span id="privacy-text">Dosyalarınız yalnızca cihazınızda işlenir; hiçbir sunucuya yüklenmez.</span></div>
+  </div>
+ </section>
+ <section id="ozellikler" class="feature-strip container" aria-label="Özellikler">
+  <article><svg><use href="#i-bolt"/></svg><div><h3>Hızlı Birleştirme</h3><p>Dosyalarınızı pratik biçimde birleştirin.</p></div></article>
+  <article><svg><use href="#i-shield"/></svg><div><h3>Güvenli İşlem</h3><p>Dosyalar sunucuya yüklenmez.</p></div></article>
+  <article><svg><use href="#i-layers"/></svg><div><h3>Geniş Format Desteği</h3><p>Yaygın dosya türleri tek araçta.</p></div></article>
+  <article><svg><use href="#i-devices"/></svg><div><h3>Tüm Cihazlarla Uyumlu</h3><p>Mobil, tablet ve masaüstünde.</p></div></article>
+ </section>
+ <section class="how container" id="nasil"><div class="section-title"><h2>Nasıl kullanılır?</h2><p>Dosyalarınızı üç basit adımda birleştirin.</p></div><div class="steps"><article><span class="step-icon"><svg><use href="#i-grid"/></svg></span><h3>Dosya türünü seçin</h3><p>Birleştirmek istediğiniz dosya kategorisini belirleyin.</p></article><article><span class="step-icon"><svg><use href="#i-upload"/></svg></span><h3>Dosyaları ekleyin</h3><p>Sürükleyip bırakın, sıralayın ve çıktı ayarlarını seçin.</p></article><article><span class="step-icon"><svg><use href="#i-download"/></svg></span><h3>Birleştirin ve indirin</h3><p>İşlem tamamlandığında yeni dosyanızı indirin.</p></article></div></section>
+ <section class="faq container"><div class="section-title"><h2>Sıkça sorulan sorular</h2></div><details><summary>Hangi dosya biçimleri destekleniyor?</summary><p>Excel (XLSX, XLS, XLSM, XLSB), CSV, TSV, ODS; Word DOCX, DOCM, DOTX, DOTM, ODT; klasik DOC/DOT ve RTF (metin); PDF, PPTX, PNG, JPG, WEBP, GIF ve metin biçimleri tarayıcıda işlenir. Eski PPT/ODP sunumlarını önce PPTX olarak kaydedin.</p></details><details><summary>Dosyalarım sunucuya yükleniyor mu?</summary><p>Hayır. Dosyalar tarayıcınızda işlenir. Bu GitHub Pages sürümü sunucu, üyelik veya dosya yükleme hizmeti kullanmaz.</p></details><details><summary>Belgelerdeki biçimlendirme korunuyor mu?</summary><p>PDF sayfaları aslına uygun birleştirilir. Excel verileri ve temel formüller desteklenir; karmaşık biçimler, makrolar ve grafikler taşınmayabilir. DOCX temel stilleri, tablolar ve desteklenen görseller yeniden oluşturulur. DOC/RTF biçimlerinde yalnızca metin aktarılır. PPTX slaytları kendi içerikleriyle kopyalanır; farklı slayt boyutları ve karmaşık bağlantılar değişebilir. Makrolar, şifreli belgeler ve karmaşık düzenler desteklenmeyebilir.</p></details><details><summary>Uygulama telefona kurulabilir mi?</summary><p>Evet. Desteklenen tarayıcılardan ana ekrana ekleyerek uygulamayı PWA olarak kullanabilirsiniz. İlk ziyarette uygulama dosyaları önbelleğe alındıktan sonra çevrimdışı da çalışabilir.</p></details></section>
+</main>
+<footer><div class="container footer-inner"><a class="footer-brand" href="#anasayfa"><img src="assets/logo-header.webp" alt=""> <span>Ebubekir Bastama</span></a><p>© <span id="year">2026</span> ebubekirbastama.com.tr</p><button id="install-button" class="subtle"><svg><use href="#i-download"/></svg> Uygulamayı yükle</button></div></footer>
+<dialog id="install-dialog"><button type="button" id="close-install" class="dialog-close icon-button" aria-label="Kapat"><svg><use href="#i-x"/></svg></button><div class="dialog-icon"><svg><use href="#i-download"/></svg></div><h2>Uygulamayı yükle</h2><p>Uygulamayı ana ekranınıza ekleyerek tek dokunuşla erişebilirsiniz.</p><ul class="install-instructions"><li><strong>Chrome / Edge:</strong> Adres çubuğundaki yükleme simgesini veya tarayıcı menüsündeki uygulama yükleme seçeneğini kullanın.</li><li><strong>iPhone / iPad:</strong> Safari paylaşım menüsünden Ana Ekrana Ekle seçeneğini kullanın.</li></ul><p>Kurulum seçeneği tarayıcıya ve HTTPS bağlantısına bağlıdır.</p></dialog>
+</body></html>
