@@ -1,7 +1,7 @@
-/* Reels Studio V5.2, per-repository static cache. AI model cache is untouched. */
+/* EBS Video Studio V5.3, per-repository static cache. AI model cache is untouched. */
 const PREFIX='reels-studio:'+self.registration.scope+':';
-const CACHE=PREFIX+'v5.2-pages';
-const FILES=['./','index.html','ai-whisper-worker.js','tracking-core.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
+const CACHE=PREFIX+'v5.3-pages';
+const FILES=['./','index.html','ai-whisper-worker.js','tracking-core.js','manifest.webmanifest','icons/ebs-logo.png','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
 const absolute=f=>new URL(f,self.registration.scope).href;
 const staticURLs=new Set(FILES.map(absolute));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([...staticURLs])).then(()=>self.skipWaiting())));

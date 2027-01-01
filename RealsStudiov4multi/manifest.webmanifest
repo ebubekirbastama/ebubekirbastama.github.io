@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Reels Studio V5.2 – Akıllı Kadraj Pro",
-  "short_name": "Reels Studio",
-  "description": "Yüz/vücut ve kamera geçişi takibi, manuel kadraj ve kilitler, GitHub Pages video stüdyosu.",
+  "name": "EBS Video Studio · Multi Render V5.3",
+  "short_name": "EBS Studio",
+  "description": "Çoklu video render, JSON kesitleri ve kararlı akıllı kadraj.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
