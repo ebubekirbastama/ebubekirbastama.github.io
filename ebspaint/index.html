@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111826"><meta name="description" content="Görsellerinizi tarayıcınızda kırpın, düzenleyin ve kayıpsız PNG olarak indirin.">
+<title>Görsel Düzenleyici</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/ebspaint-192.png"><link rel="apple-touch-icon" href="./assets/ebspaint-192.png">
+<link rel="stylesheet" href="./assets/bootstrap.min.css"><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon"><img src="./assets/brand-logo.webp" alt="Ebubekir Baştaamaç logosu"></div><div><h1>Görsel Düzenleyici</h1><p>Kırp · Düzenle · Boyutlandır · İndir</p></div></div>
+  <div class="top-actions d-flex align-items-center gap-2">
+    <button class="btn outline-btn install-btn" id="installBtn" title="Uygulamayı masaüstüne kur"><i data-lucide="monitor-down"></i><span>Uygulamayı kur</span></button>
+    <button class="btn outline-btn" id="newBtn"><i data-lucide="plus"></i><span>Yeni görsel</span></button>
+    <button class="btn outline-btn" id="openBtn"><i data-lucide="folder-open"></i><span>Aç</span></button>
+    <button class="btn primary-btn" id="downloadBtn" disabled><i data-lucide="download"></i><span>İndir</span></button>
+  </div>
+  <input type="file" id="fileInput" accept="image/*" hidden>
+</header>
+<main class="studio">
+  <nav class="tool-rail" aria-label="Düzenleme araçları">
+    <button class="tool active" data-tool="crop"><i data-lucide="crop"></i><span>Kırp / Boyutlandır</span></button>
+    <button class="tool" data-tool="draw"><i data-lucide="pencil"></i><span>Çizim</span></button>
+    <button class="tool" data-tool="text"><i data-lucide="type"></i><span>Metin</span></button>
+    <button class="tool" data-tool="shape"><i data-lucide="shapes"></i><span>Şekiller</span></button>
+    <button class="tool" data-tool="brush"><i data-lucide="paintbrush"></i><span>Fırça</span></button>
+    <button class="tool" data-tool="fill"><i data-lucide="paint-bucket"></i><span>Renk doldur</span></button>
+    <button class="tool" data-tool="blur"><i data-lucide="droplet"></i><span>Bulanıklaştır</span></button>
+    <button class="tool" data-tool="adjust"><i data-lucide="sliders-horizontal"></i><span>Ayarlar</span></button>
+    <div class="rail-footer"><i data-lucide="shield-check"></i><span>Yerel işleme</span></div>
+  </nav>
+  <section class="workspace">
+    <div class="workspace-top"><div class="file-info"><span class="file-icon"><i data-lucide="image"></i></span><div><strong id="filename">Görsel çalışma alanı</strong><small id="filemeta">Görsel yükleyerek başlayın</small></div></div><div class="workspace-tools"><button class="icon-btn" id="rotateBtn" title="90° sağa döndür" disabled><i data-lucide="rotate-cw"></i></button><button class="icon-btn" id="flipBtn" title="Yatay çevir" disabled><i data-lucide="flip-horizontal-2"></i></button><button class="icon-btn" id="resetBtn" title="Orijinale dön" disabled><i data-lucide="refresh-ccw"></i></button></div></div>
+    <div class="stage" id="stage">
+      <div class="empty-state" id="empty"><div class="upload-mark"><i data-lucide="image-plus"></i></div><h2>Görselinizi çalışma alanına alın</h2><p>Dosyayı sürükleyip bırakın veya cihazınızdan seçin.</p><button class="btn primary-btn" id="emptyOpen"><i data-lucide="upload"></i> Görsel seç</button><small>PNG · JPG · WEBP · GIF · BMP · AVIF</small><button class="sample-link" id="sampleBtn" hidden>Örnek görseli dene</button></div>
+      <div id="viewport" class="viewport" hidden><div id="surface" class="surface"><canvas id="imageCanvas"></canvas><canvas id="previewCanvas"></canvas><div id="cropBox" class="crop-box"><div class="grid-h h1"></div><div class="grid-h h2"></div><div class="grid-v v1"></div><div class="grid-v v2"></div><span class="crop-dimension" id="cropDimension"></span><div class="crop-handle nw" data-handle="nw"></div><div class="crop-handle n" data-handle="n"></div><div class="crop-handle ne" data-handle="ne"></div><div class="crop-handle e" data-handle="e"></div><div class="crop-handle se" data-handle="se"></div><div class="crop-handle s" data-handle="s"></div><div class="crop-handle sw" data-handle="sw"></div><div class="crop-handle w" data-handle="w"></div></div></div></div>
+      <div class="drop-overlay" id="dropOverlay"><i data-lucide="upload-cloud"></i>Görseli buraya bırakın</div>
+    </div>
+    <div class="bottom-bar"><div class="history-tools"><button class="btn compact-btn" id="undoBtn" disabled title="Geri al (Ctrl+Z)"><i data-lucide="undo-2"></i><span>Geri al</span></button><button class="btn compact-btn" id="redoBtn" disabled title="Yinele (Ctrl+Y)"><i data-lucide="redo-2"></i><span>Yinele</span></button></div><div class="view-tools"><button class="icon-btn" id="panBtn" title="Görünümü kaydır"><i data-lucide="hand"></i></button><button class="icon-btn" id="fitBtn" title="Ekrana sığdır"><i data-lucide="scan"></i></button><div class="separator"></div><button class="icon-btn" id="minusBtn" title="Uzaklaştır"><i data-lucide="minus"></i></button><select class="zoom-select" id="zoomSelect" aria-label="Yakınlaştırma"><option value=".5">50%</option><option value=".75">75%</option><option value="1" selected>Sığdır</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select><button class="icon-btn" id="plusBtn" title="Yakınlaştır"><i data-lucide="plus"></i></button><button class="icon-btn" id="fullscreenBtn" title="Tam ekran"><i data-lucide="maximize"></i></button></div></div>
+  </section>
+  <aside class="properties">
+    <section class="panel-section" id="cropPanel"><div class="section-heading"><h2>En-boy oranı</h2><i data-lucide="ratio"></i></div>
+      <div id="ratios" class="ratio-list">
+        <button class="ratio-option active" data-ratio="0"><span class="ratio-thumb free"><i data-lucide="crop"></i></span><span><strong>Serbest</strong><small>Kenarları dilediğiniz gibi kırpın</small></span><i class="selected-icon" data-lucide="check"></i></button>
+        <button class="ratio-option" data-ratio="1.7777777777777777"><span class="ratio-thumb"><b style="--w:38px;--h:22px"></b></span><span><strong>16:9</strong><small>Yatay · Haber, video</small></span><i class="selected-icon" data-lucide="check"></i></button>
+        <button class="ratio-option" data-ratio="0.5625"><span class="ratio-thumb"><b style="--w:20px;--h:35px"></b></span><span><strong>9:16</strong><small>Dikey · Reels, hikâye</small></span><i class="selected-icon" data-lucide="check"></i></button>
+        <button class="ratio-option" data-ratio="1.3333333333333333"><span class="ratio-thumb"><b style="--w:33px;--h:25px"></b></span><span><strong>4:3</strong><small>Standart</small></span><i class="selected-icon" data-lucide="check"></i></button>
+        <button class="ratio-option" data-ratio="1"><span class="ratio-thumb"><b style="--w:27px;--h:27px"></b></span><span><strong>1:1</strong><small>Kare · Sosyal medya</small></span><i class="selected-icon" data-lucide="check"></i></button>
+        <button class="ratio-option" data-ratio="1.5"><span class="ratio-thumb"><b style="--w:36px;--h:24px"></b></span><span><strong>3:2</strong><small>Fotoğraf</small></span><i class="selected-icon" data-lucide="check"></i></button>
+        <button class="ratio-option" data-ratio="2"><span class="ratio-thumb"><b style="--w:40px;--h:20px"></b></span><span><strong>2:1</strong><small>Panoramik</small></span><i class="selected-icon" data-lucide="check"></i></button>
+        <button class="ratio-option" data-ratio="custom"><span class="ratio-thumb free"><i data-lucide="scaling"></i></span><span><strong>Özel oran</strong><small>Genişlik : Yükseklik</small></span><i class="selected-icon" data-lucide="check"></i></button>
+      </div>
+      <div id="customRatio" class="input-row mt-2" hidden><input class="form-control" id="ratioW" type="number" min="1" value="5" aria-label="Oran genişliği"><span>:</span><input class="form-control" id="ratioH" type="number" min="1" value="4" aria-label="Oran yüksekliği"></div>
+      <button class="btn primary-btn full-btn mt-3" id="applyCrop" disabled><i data-lucide="check"></i>Kırpmayı uygula</button>
+    </section>
+    <section class="panel-section" id="toolPanel" hidden><div class="section-heading"><h2 id="toolTitle">Araç ayarları</h2><i data-lucide="sliders-horizontal"></i></div><div id="toolControls"></div></section>
+    <section class="panel-section output-section">
+      <div class="section-heading"><h2>Çıkış ayarları</h2><i data-lucide="download"></i></div>
+      <label for="format">Dosya formatı</label><select class="form-select" id="format"><option value="image/png">PNG (Kayıpsız kalite)</option><option value="image/jpeg">JPG (JPEG)</option><option value="image/webp">WebP</option></select>
+      <div class="range-label mt-3"><label for="quality">Kalite</label><strong id="qualityValue">%100</strong></div><input type="range" class="form-range" id="quality" min="1" max="100" value="100" disabled><small id="qualityHint" class="hint">PNG formatında sıkıştırma kayıpsızdır.</small>
+      <div class="section-subtitle mt-3">Çıkış boyutu <button class="tiny-btn" id="naturalBtn" title="Orijinal kırpım boyutuna dön">Sıfırla</button></div>
+      <div class="input-row"><div><label for="outW">Genişlik (px)</label><input type="number" class="form-control" id="outW" min="1" max="16000" placeholder="—" disabled></div><button class="icon-btn lock-btn active" id="lockBtn" title="En-boy oranını koru"><i data-lucide="link"></i></button><div><label for="outH">Yükseklik (px)</label><input type="number" class="form-control" id="outH" min="1" max="16000" placeholder="—" disabled></div></div>
+      <div class="export-caption"><i data-lucide="info"></i><span>Görseller cihazınızda işlenir; sunucuya yüklenmez.</span></div>
+    </section>
+  </aside>
+</main>
+<div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+<dialog id="installDialog"><div class="dialog-head"><h2>Masaüstüne kur</h2><button class="icon-btn" data-close="installDialog"><i data-lucide="x"></i></button></div><p>Chrome veya Edge kullanıyorsanız adres çubuğundaki kurulum simgesini ya da tarayıcı menüsündeki <strong>Uygulama olarak yükle</strong> seçeneğini kullanın.</p><p>Kurulum için site HTTPS üzerinden veya localhost üzerinden açılmalıdır.</p><button class="btn primary-btn full-btn" data-close="installDialog">Tamam</button></dialog>
+<dialog id="newDialog"><div class="dialog-head"><h2>Yeni görsel</h2><button class="icon-btn" data-close="newDialog"><i data-lucide="x"></i></button></div><p>Yeni bir dosya açabilir veya boş bir tuval oluşturabilirsiniz.</p><button class="btn outline-btn full-btn mb-3" id="newUpload"><i data-lucide="folder-open"></i> Dosya aç</button><div class="input-row"><div><label for="newW">Genişlik (px)</label><input id="newW" class="form-control" type="number" min="1" max="16000" value="1920"></div><div><label for="newH">Yükseklik (px)</label><input id="newH" class="form-control" type="number" min="1" max="16000" value="1080"></div></div><label class="mt-3" for="newBg">Arkaplan rengi</label><input type="color" id="newBg" value="#ffffff" class="form-control form-control-color"><button class="btn primary-btn full-btn mt-3" id="createBlank">Tuval oluştur</button></dialog>
+<script src="./assets/lucide.min.js"></script><script src="./app.js"></script>
+</body></html>
