@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d111b">
+<title>EBS Sanal Stüdyo | Yapay Zekâlı Canlı Yayın</title>
+<meta name="description" content="EBS Sanal Stüdyo ile kameranızdan ana kişiyi ayırın, sanal haber ve yayın sahneleri kullanın, isim bandı ekleyin ve temiz canlı yayın görüntüsü oluşturun.">
+<meta name="author" content="Ebubekir Bastama">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://www.ebubekirbastama.com.tr/">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="EBS Sanal Stüdyo">
+<meta property="og:title" content="EBS Sanal Stüdyo | Yapay Zekâlı Canlı Yayın">
+<meta property="og:description" content="EBS Sanal Stüdyo ile kameranızdan ana kişiyi ayırın, sanal haber ve yayın sahneleri kullanın, isim bandı ekleyin ve temiz canlı yayın görüntüsü oluşturun.">
+<meta property="og:url" content="https://www.ebubekirbastama.com.tr/">
+<meta property="og:image" content="https://www.ebubekirbastama.com.tr/assets/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EBS Sanal Stüdyo kırmızı haber yayın sahnesi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EBS Sanal Stüdyo | Yapay Zekâlı Canlı Yayın">
+<meta name="twitter:description" content="EBS Sanal Stüdyo ile kameranızdan ana kişiyi ayırın, sanal haber ve yayın sahneleri kullanın, isim bandı ekleyin ve temiz canlı yayın görüntüsü oluşturun.">
+<meta name="twitter:image" content="https://www.ebubekirbastama.com.tr/assets/social-preview.jpg">
+<meta name="twitter:image:alt" content="EBS Sanal Stüdyo kırmızı haber yayın sahnesi">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ebubekirbastama.com.tr/#website",
+      "url": "https://www.ebubekirbastama.com.tr/",
+      "name": "EBS Sanal Stüdyo",
+      "inLanguage": "tr-TR",
+      "publisher": {
+        "@id": "https://www.ebubekirbastama.com.tr/#publisher"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.ebubekirbastama.com.tr/#publisher",
+      "name": "EBS – Ebubekir Bastama",
+      "url": "https://www.ebubekirbastama.com.tr/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.ebubekirbastama.com.tr/assets/ebubekir-bastama-logo.webp",
+        "width": 460,
+        "height": 460
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ebubekirbastama.com.tr/#application",
+      "name": "EBS Sanal Stüdyo",
+      "url": "https://www.ebubekirbastama.com.tr/",
+      "description": "EBS Sanal Stüdyo ile kameranızdan ana kişiyi ayırın, sanal haber ve yayın sahneleri kullanın, isim bandı ekleyin ve temiz canlı yayın görüntüsü oluşturun.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web tarayıcısı",
+      "browserRequirements": "JavaScript, HTTPS veya localhost, kamera izni ve internet bağlantısı",
+      "inLanguage": "tr-TR",
+      "image": "https://www.ebubekirbastama.com.tr/assets/social-preview.jpg",
+      "creator": {
+        "@id": "https://www.ebubekirbastama.com.tr/#publisher"
+      },
+      "featureList": [
+        "Tek kişi odaklı canlı kamera ayrıştırma",
+        "Sanal yayın arka planları",
+        "16:9 ve 9:16 çıkış",
+        "Temiz program penceresi",
+        "İsim bandı oluşturma"
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img class="brand-logo" src="assets/ebs-logo-header.webp" alt="Ebubekir Bastama logosu" width="460" height="277"><div><strong>EBS <span>STÜDYO</span></strong><small>Sanal yayın stüdyosu</small></div></div>
+  <div class="topright"><span class="status-pill"><i id="topDot"></i><span id="topState">Kamera kapalı</span></span><button id="openOutput" class="primary">▣ &nbsp; Temiz çıkışı aç</button></div>
+</header>
+<main class="layout">
+  <aside class="library">
+    <div class="panel-head"><div><h2>Sahneler</h2><p>Yayın arka planınız</p></div><span class="count" id="sceneCount">4</span></div>
+    <div class="filters" id="filters"><button class="active" data-filter="all">Tümü</button><button data-filter="news">Haber</button><button data-filter="other">Diğer</button></div>
+    <div class="scenes" id="scenes"></div>
+    <label class="upload-box" for="uploadScene"><span class="plus">+</span><span><strong>Kendi sahneni ekle</strong><small>JPG, PNG, WebP veya video</small></span><input type="file" id="uploadScene" accept="image/*,video/*"></label>
+    <div class="privacy"><span class="lock">◈</span><div><strong>Yerel işleme</strong><p>Kamera görüntünüz cihazınızda işlenir.</p></div></div>
+  </aside>
+  <section class="workspace">
+    <div class="workspace-head"><div><div class="eyebrow"><i></i> PROGRAM MONİTÖRÜ</div><h1>EBS Sanal Stüdyo</h1></div><div class="format" id="formatLabel">16:9 · 1280 × 720</div></div>
+    <div class="monitor" id="monitor">
+      <div class="canvas-wrap" id="stage"><canvas id="program" width="1280" height="720" aria-label="Canlı yayın görüntüsü"></canvas>
+      <div class="stage-label"><span class="stage-dot" id="stageDot"></span><span id="stageStatus">ÖN İZLEME</span></div>
+      <div class="welcome" id="welcome"><div class="camera-symbol">◉</div><h3>Stüdyon hazır</h3><p>Kameranı aç, sanal sahneni seç ve yayına başla.</p><button class="primary" id="startCamera">Kamerayı aç</button></div>
+      <div class="busy hidden" id="busy"><div class="spinner"></div><strong id="busyText">Kamera hazırlanıyor…</strong><small>Yapay zekâ modeli yerel dosyalardan yükleniyor.</small></div>
+      </div>
+      <div class="monitor-footer"><div class="monitor-info"><i class="small-dot"></i><span id="activeScene">Kırmızı Haber Stüdyosu</span></div><div class="monitor-tools"><span id="fps">— FPS</span><button class="icon-button" id="fullScreen" title="Tam ekran" aria-label="Tam ekran">⛶</button></div></div>
+    </div>
+    <div class="control-strip">
+      <button id="toggleCamera" class="control-btn"><span class="control-icon">◉</span><span><strong>Kamera</strong><small id="cameraState">Kapalı</small></span></button>
+      <button id="toggleMic" class="control-btn"><span class="control-icon">♪</span><span><strong>Mikrofon</strong><small id="micState">Kapalı</small></span></button>
+      <button id="resetTarget" class="control-btn" disabled><span class="control-icon">◎</span><span><strong>Kişi seç</strong><small>Yeniden seç</small></span></button>
+      <button id="mirror" class="control-btn"><span class="control-icon">↔</span><span><strong>Ayna</strong><small id="mirrorState">Kapalı</small></span></button>
+    </div>
+    <div class="notice" id="notice"><span class="notice-icon">i</span><div><strong>Tek kişi modu</strong><p>İlk olarak kadrajın ortasındaki kişi algılanır. Diğer kişiler maskeden çıkarılır; seçilen kişi kaybolduğunda yeniden seçim yapabilirsiniz.</p></div></div>
+    <div class="error hidden" id="errorBox" role="alert"></div>
+  </section>
+  <aside class="settings">
+    <div class="panel-head"><div><h2>Yayın ayarları</h2><p>Görüntünü kişiselleştir</p></div></div>
+    <section class="setting-section">
+      <h3><span class="section-icon">◉</span> Kamera kaynağı</h3>
+      <label for="cameraSelect">Kamera</label><select id="cameraSelect"><option value="">Varsayılan kamera</option></select>
+      <button id="switchCamera" class="secondary small-button">↺ &nbsp; Ön / arka kamera</button>
+      <label for="quality">Algılama kalitesi</label><select id="quality"><option value="fast">Hızlı · mobil cihazlar</option><option value="balanced" selected>Dengeli · önerilen</option><option value="high">Yüksek · güçlü cihazlar</option></select>
+      <div class="inline-status"><i id="targetDot"></i><span id="targetStatus">Kamera bekleniyor</span></div>
+    </section>
+    <section class="setting-section">
+      <h3><span class="section-icon">⌗</span> Kadraj</h3>
+      <label for="aspect">Çıkış formatı</label><select id="aspect"><option value="landscape">Yatay · 16:9</option><option value="portrait">Dikey · 9:16</option></select>
+      <div class="range-label"><label for="scale">Kişi boyutu</label><output id="scaleValue">100%</output></div><input id="scale" type="range" min="50" max="160" step="1" value="100">
+      <div class="range-label"><label for="posX">Yatay konum</label><output id="posXValue">0</output></div><input id="posX" type="range" min="-40" max="40" value="0">
+      <div class="range-label"><label for="posY">Dikey konum</label><output id="posYValue">0</output></div><input id="posY" type="range" min="-35" max="35" value="0">
+      <button id="resetFrame" class="secondary small-button">Kadrajı sıfırla</button>
+    </section>
+    <section class="setting-section">
+      <div class="setting-title"><h3><span class="section-icon">▤</span> İsim bandı</h3><label class="switch" title="İsim bandını göster"><input type="checkbox" id="lowerThird"><span></span></label></div>
+      <input type="text" id="personName" value="" placeholder="Ad Soyad" maxlength="65" aria-label="Ad Soyad">
+      <input type="text" id="personRole" value="" placeholder="Muhabir / Unvan" maxlength="90" aria-label="Muhabir veya unvan">
+      <label for="bandColor">Bant rengi</label><div class="color-row" id="colors"><button data-color="#bd2436" class="swatch selected" style="--sw:#bd2436" aria-label="Kırmızı"></button><button data-color="#244ad4" class="swatch" style="--sw:#244ad4" aria-label="Mavi"></button><button data-color="#087f77" class="swatch" style="--sw:#087f77" aria-label="Turkuaz"></button><button data-color="#20283b" class="swatch" style="--sw:#20283b" aria-label="Koyu"></button></div>
+    </section>
+  </aside>
+</main>
+<footer class="footer"><span>EBS Sanal Stüdyo · V1.2</span><span>HTML + JavaScript &nbsp; · &nbsp; Tarayıcı tabanlı canlı yayın</span></footer>
+<video id="cameraVideo" muted playsinline autoplay style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;left:-10px"></video>
+<noscript><div role="alert" class="error">EBS Sanal Stüdyo’yu kullanmak için tarayıcınızda JavaScript’i etkinleştirin.</div></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
