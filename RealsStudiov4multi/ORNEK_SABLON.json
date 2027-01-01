@@ -1,0 +1,66 @@
+{
+  "kind": "reels-studio-template",
+  "version": 5,
+  "name": "Örnek haber şablonu",
+  "design": {
+    "W": 1080,
+    "H": 1920,
+    "S": {
+      "bg": "#0b1727",
+      "vv": 1,
+      "au": {
+        "hp": 90,
+        "lp": 16000
+      },
+      "vf": {
+        "c": 8,
+        "s": 10
+      }
+    },
+    "A": {},
+    "L": [
+      {
+        "k": "rect",
+        "n": "Üst vurgu",
+        "x": 70,
+        "y": 90,
+        "w": 940,
+        "h": 14,
+        "c1": "#20d4df"
+      },
+      {
+        "k": "text",
+        "n": "Başlık",
+        "newsField": "headline",
+        "t": "Haber başlığı",
+        "x": 60,
+        "y": 150,
+        "w": 960,
+        "h": 400,
+        "s": 76,
+        "c": "#ffffff",
+        "f": "Arial",
+        "b": 1,
+        "a": "center",
+        "v": "mid",
+        "af": 1,
+        "lh": 1.1
+      },
+      {
+        "k": "media",
+        "n": "Video",
+        "x": 40,
+        "y": 610,
+        "w": 1000,
+        "h": 1250,
+        "fit": "cover",
+        "r": 30,
+        "bw": 12,
+        "bc": "#20d4df",
+        "mx": 0,
+        "my": 0,
+        "ms": 1
+      }
+    ]
+  }
+}

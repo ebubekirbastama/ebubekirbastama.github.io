@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Reels Studio – Online Video Tasarım Aracı",
+  "name": "Reels Studio V5.2 – Akıllı Kadraj Pro",
   "short_name": "Reels Studio",
-  "description": "Tarayıcıda çalışan online video tasarım aracı: Instagram Reels, YouTube Shorts, TikTok, X ve Facebook için haber, milletvekili konuşması ve magazin taslakları.",
+  "description": "Yüz/vücut ve kamera geçişi takibi, manuel kadraj ve kilitler, GitHub Pages video stüdyosu.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -34,22 +34,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "screenshots/masaustu.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "Reels Studio editörü"
-    },
-    {
-      "src": "screenshots/mobil.png",
-      "sizes": "540x960",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Reels Studio mobil görünüm"
     }
   ]
 }

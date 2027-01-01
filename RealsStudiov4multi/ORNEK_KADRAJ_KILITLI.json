@@ -1,0 +1,71 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "file": "haber.mp4",
+      "start": "00:00:00.000",
+      "end": "00:00:30.000",
+      "title": "Örnek manuel kadraj ve otomatik takip",
+      "keyframes": {
+        "6": [
+          {
+            "time": 0,
+            "mx": 0,
+            "my": 0,
+            "ms": 1.5,
+            "transition": "step",
+            "origin": "auto",
+            "sceneCut": true,
+            "detector": "face"
+          },
+          {
+            "time": 7,
+            "mx": 0,
+            "my": 0,
+            "ms": 1.2,
+            "transition": "step",
+            "origin": "manual",
+            "locked": true
+          },
+          {
+            "time": 15,
+            "mx": 0,
+            "my": 0,
+            "ms": 1.5,
+            "transition": "step",
+            "origin": "auto",
+            "sceneCut": true,
+            "detector": "body"
+          }
+        ]
+      },
+      "tracking": {
+        "6": {
+          "holds": [
+            {
+              "start": 7,
+              "end": 15
+            }
+          ],
+          "ranges": [
+            {
+              "start": 7,
+              "end": 10
+            }
+          ],
+          "resumes": [
+            15
+          ],
+          "targets": [
+            {
+              "time": 16,
+              "x": 0.65,
+              "y": 0.38
+            }
+          ],
+          "manualBase": false
+        }
+      }
+    }
+  ]
+}

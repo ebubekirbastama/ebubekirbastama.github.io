@@ -1,15 +1,18 @@
-/* Reels Studio – service worker (çevrimdışı çalışma). Güncelleme için V sürümünü artırın. */
-const V='reels-studio-v4.3-timeline';
-const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
-const U=f=>new URL(f,self.registration.scope).href;
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>c.add(U(f)).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{
-  const r=e.request;
-  if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
-  if(r.mode==='navigate'){ // sayfa: önce ağ (güncel kalsın), olmazsa önbellek
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(U('index.html'),cp));return res}).catch(()=>caches.match(U('index.html'))));
-    return;
-  }
-  e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res})));
+/* Reels Studio V5.2, per-repository static cache. AI model cache is untouched. */
+const PREFIX='reels-studio:'+self.registration.scope+':';
+const CACHE=PREFIX+'v5.2-pages';
+const FILES=['./','index.html','ai-whisper-worker.js','tracking-core.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'];
+const absolute=f=>new URL(f,self.registration.scope).href;
+const staticURLs=new Set(FILES.map(absolute));
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll([...staticURLs])).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{
+ const request=event.request, url=new URL(request.url);
+ if(request.method!=='GET'||url.origin!==self.location.origin||!url.href.startsWith(self.registration.scope))return;
+ if(request.mode==='navigate'){
+  event.respondWith(fetch(request).then(async response=>{if(response.ok){const copy=response.clone();try{const cache=await caches.open(CACHE);await cache.put(absolute('index.html'),copy)}catch(e){}}return response}).catch(async()=>{const cache=await caches.open(CACHE);return await cache.match(absolute('index.html'))||Response.error()}));return;
+ }
+ if(!staticURLs.has(url.href))return;
+ // Network-first so new worker code matches a newly deployed index.
+ event.respondWith(fetch(request).then(async response=>{if(response.ok){const copy=response.clone();try{const cache=await caches.open(CACHE);await cache.put(request,copy)}catch(e){}}return response}).catch(async()=>{const cache=await caches.open(CACHE);return await cache.match(request)||Response.error()}));
 });
